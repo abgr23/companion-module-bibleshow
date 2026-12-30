@@ -1463,7 +1463,7 @@
     "bibleshow_xl_1": {
       "label": "bibleshow",
       "config": {
-        "host": "192.168.0.104",
+        "host": "127.0.0.1",
         "port": 8282,
         "fontBridgePort": 8283,
         "verseFontStep": 4,

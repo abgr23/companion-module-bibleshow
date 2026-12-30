@@ -1,6 +1,6 @@
 {
 	"name": "companion-module-bibleshow",
-	"version": "1.4.0",
+	"version": "1.4.5",
 	"description": "Bitfocus Companion module to control BibleShow 5 via its HTTP remote server (port 8282)",
 	"main": "main.js",
 	"scripts": {

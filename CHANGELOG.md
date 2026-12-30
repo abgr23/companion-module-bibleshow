@@ -2,6 +2,15 @@
 
 All notable changes to **companion-module-bibleshow** are documented here.
 
+## [1.4.5] - 2026-12-31
+
+### Changed
+- **Prepared repository for official Bitfocus Companion Module Store submission**:
+  - Updated `companion/manifest.json` maintainer contact to `Beni (abgr23) <abgr23@gmail.com>` and updated repository/bugs URLs to `https://github.com/abgr23/companion-module-bibleshow`.
+  - Added `build-config.cjs` (`extraFiles: ['data']`) so Bitfocus CI (`companion-module-build`) automatically bundles the offline TSK database `data/tsk_refs.json.gz`.
+  - Updated `src/tsk.js` to look for `tsk_refs.json.gz` in both `data/` and package root for maximum build compatibility.
+  - Replaced local LAN IP `192.168.0.104` with `127.0.0.1` in `companion/HELP.md` and the 3 example `.companionconfig` Stream Deck XL pages.
+
 ## [1.4.4] - 2026-12-30
 
 ### Reverted

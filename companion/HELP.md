@@ -6,7 +6,7 @@ Control **BibleShow 5** scripture presentation software via its built-in HTTP re
 
 1. Open **BibleShow 5** and ensure **Remote Access** is enabled (`RemoteAccess=-1` in `BibleShow.ini`, listening on port `8282`).
 2. If Companion runs on a different machine (such as a NAS or Docker host), allow inbound TCP port `8282` in Windows Firewall on the BibleShow PC.
-3. Enter the BibleShow PC's IP address (e.g. `192.168.0.104`) and port (`8282`) in the connection configuration.
+3. Enter the BibleShow PC's IP address (e.g. `127.0.0.1` if local, or your LAN IP) and port (`8282`) in the connection configuration.
 4. *(Optional)* Set **Book Name Language** to `Auto` (Tamil book names for `TAM`, English for `KJV`), `Always English`, or `Always Tamil`.
 5. *(Optional)* Set **History Save File Path** to a mounted persistent volume path if running Companion inside Docker on a NAS.
 

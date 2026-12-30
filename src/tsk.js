@@ -12,6 +12,7 @@ let tskLoadError = null
 function findTskFile() {
 	const candidates = [
 		path.join(__dirname, 'data', 'tsk_refs.json.gz'),
+		path.join(__dirname, 'tsk_refs.json.gz'),
 		path.join(__dirname, '..', 'data', 'tsk_refs.json.gz'),
 		path.join(process.cwd(), 'data', 'tsk_refs.json.gz'),
 	]
