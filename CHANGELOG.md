@@ -2,6 +2,13 @@
 
 All notable changes to **companion-module-bibleshow** are documented here.
 
+## [1.6.5] - 2026-12-31
+
+### Fixed (Exact Beta `28283` Config & Behavior Match)
+- **Switched `BibleShow5-XL-AllPages.companionconfig` back to Beta's exact `version: 6` (`type: "full"`) schema** with `size: "auto"` on all dynamic slot & reader buttons (`picker_slot_1..14`, `history_slot_1..14`, `tsk_slot_1..14`, `tsk_verse_display`) and fixed `14`/`16`/`18` on static buttons — so Companion imports it identically to `BibleShowBeta-XL-Pages51-53.companionconfig` (works on both Companion v4 and v5, automatically ticking **Shrink to fit** for `size: "auto"`).
+- **Feedbacks return `size` identically to Beta** (`src/feedbacks.js`): `picker_slot`, `history_slot`, `tsk_slot`, `tsk_verse_display`, and `tsk_verse_chunk_slot` now always return `{ text, size, color, bgcolor }` instead of omitting `size`.
+- **Picker & TSK sync matches Beta** (`main.js`): Picker now follows BibleShow when book, chapter, or verse changes; TSK reader stays synced to the active verse when unpinned and updates immediately when tapping a TSK slot.
+
 ## [1.6.4] - 2026-12-31
 
 ### Added & Aligned (Full Comparison with Beta `28283`)

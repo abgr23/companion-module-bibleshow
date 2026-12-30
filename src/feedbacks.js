@@ -218,14 +218,12 @@ function getFeedbacks(instance) {
 					showVerseText: feedback.options.showVerseText !== false,
 					snippetChars: Number(feedback.options.snippetChars) || 40,
 				})
-				const out = {
+				return {
 					text: info.text,
+					size: info.size,
 					color: info.color,
 					bgcolor: info.bgcolor,
 				}
-				// Preserve button fontsize & "Shrink to fit" (Companion v5) unless user adjusted fontOffset
-				if (Number(instance.fontOffset) !== 0) out.size = info.size
-				return out
 			},
 		},
 
@@ -303,14 +301,12 @@ function getFeedbacks(instance) {
 						snippetChars: Number(feedback.options.snippetChars) || 48,
 					}
 				)
-				const out = {
+				return {
 					text: info.text,
+					size: info.size,
 					color: info.color,
 					bgcolor: info.bgcolor,
 				}
-				// Preserve button fontsize & "Shrink to fit" (Companion v5) unless user adjusted fontOffset
-				if (Number(instance.fontOffset) !== 0) out.size = info.size
-				return out
 			},
 		},
 
@@ -366,14 +362,12 @@ function getFeedbacks(instance) {
 						snippetChars: Number(feedback.options.snippetChars) || 48,
 					}
 				)
-				const out = {
+				return {
 					text: info.text,
+					size: info.size,
 					color: info.color,
 					bgcolor: info.bgcolor,
 				}
-				// Preserve button fontsize & "Shrink to fit" (Companion v5) unless user adjusted fontOffset
-				if (Number(instance.fontOffset) !== 0) out.size = info.size
-				return out
 			},
 		},
 		tsk_pinned: {
@@ -426,13 +420,12 @@ function getFeedbacks(instance) {
 					source: feedback.options.source || 'selected',
 					maxChars: Number(feedback.options.maxChars) || 55,
 				})
-				const out = {
+				return {
 					text: info.text,
+					size: info.size,
 					color: info.color,
 					bgcolor: info.bgcolor,
 				}
-				if (Number(instance.fontOffset) !== 0) out.size = info.size
-				return out
 			},
 		},
 		tsk_verse_chunk_slot: {
@@ -487,13 +480,12 @@ function getFeedbacks(instance) {
 					source: feedback.options.source || 'selected',
 					showRefOnFirst: feedback.options.showRefOnFirst !== false,
 				})
-				const out = {
+				return {
 					text: info.text,
+					size: info.size,
 					color: info.color,
 					bgcolor: info.bgcolor,
 				}
-				if (Number(instance.fontOffset) !== 0) out.size = info.size
-				return out
 			},
 		},
 

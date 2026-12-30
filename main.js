@@ -235,12 +235,36 @@ class BibleShowInstance extends InstanceBase {
 					this.verseTextCache.delete(oldestKey)
 				}
 			}
-			// On first successful live read, seed picker book/chapter without overriding manual browsing later
+			// Seed picker on first live read, and follow BibleShow when book/chapter/verse changes (just like Beta!)
+			const prevBook = prev.book || 0
+			const prevChapter = prev.chapter || 0
+			const prevVerse = prev.verse || 0
+			const bookChanged = this.state.book > 0 && this.state.book !== prevBook
+			const chapterChanged = this.state.chapter > 0 && this.state.chapter !== prevChapter
+			const verseChanged = this.state.verse > 0 && this.state.verse !== prevVerse
 			if (!this.picker.initializedFromLive && this.state.book > 0) {
 				this.picker.selectedBook = this.state.book
 				this.picker.selectedChapter = this.state.chapter || 1
 				this.picker.initializedFromLive = true
-				ensurePickerFocusPage(this, this.picker.selectedBook)
+				if (this.picker.mode === 'verses') {
+					ensurePickerFocusPage(this, this.state.verse || 1)
+				} else if (this.picker.mode === 'chapters') {
+					ensurePickerFocusPage(this, this.state.chapter || 1)
+				} else {
+					ensurePickerFocusPage(this, this.picker.selectedBook)
+				}
+			} else if (this.picker.initializedFromLive && (bookChanged || chapterChanged || verseChanged)) {
+				if (bookChanged || chapterChanged) {
+					this.picker.selectedBook = this.state.book || this.picker.selectedBook
+					this.picker.selectedChapter = this.state.chapter || 1
+				}
+				if (this.picker.mode === 'verses') {
+					ensurePickerFocusPage(this, this.state.verse || 1)
+				} else if (this.picker.mode === 'chapters' && (bookChanged || chapterChanged)) {
+					ensurePickerFocusPage(this, this.picker.selectedChapter)
+				} else if (this.picker.mode === 'books' && bookChanged) {
+					ensurePickerFocusPage(this, this.picker.selectedBook)
+				}
 			}
 			// Auto-record history when viewing/showing a verse (including snippet text!)
 			if (
@@ -264,10 +288,18 @@ class BibleShowInstance extends InstanceBase {
 				!this.tsk.pinned &&
 				this.state.book > 0 &&
 				this.state.chapter > 0 &&
-				this.state.verse > 0 &&
-				tskKey !== this.tsk.lastKey
+				this.state.verse > 0
 			) {
-				this.setTskSource(this.state.book, this.state.chapter, this.state.verse, false)
+				if (tskKey !== this.tsk.lastKey) {
+					this.setTskSource(this.state.book, this.state.chapter, this.state.verse, false)
+				}
+				// Keep TSK verse display synced to active verse when not pinned (just like Beta!)
+				this.tsk.selectedBook = this.state.book
+				this.tsk.selectedChapter = this.state.chapter
+				this.tsk.selectedVerse = this.state.verse
+				this.tsk.selectedText = this.state.verseText || ''
+				this.tsk.textChunk = 0
+				this.tsk.stripPage = 0
 			} else if (
 				this.tsk.selectedBook === this.state.book &&
 				this.tsk.selectedChapter === this.state.chapter &&
@@ -588,6 +620,7 @@ class BibleShowInstance extends InstanceBase {
 			this.verseTextCache.get(`${info.ref.book}:${info.ref.chapter}:${info.ref.verse}`) ||
 			''
 		this.tsk.selectedText = cachedExact
+		this.updatePickerUI()
 
 		const version =
 			(this.config.defaultVersion && this.config.defaultVersion.trim()) ||

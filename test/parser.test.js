@@ -255,10 +255,10 @@ const plainSlot1 = getSlotInfo({ ...snippetMock, picker: { ...snippetMock.picker
 assert.strictEqual(plainSlot1.text, '1')
 assert.strictEqual(plainSlot1.size, '24')
 
-// 14. Verify advanced feedbacks omit `size` when fontOffset === 0 (preserves Companion v5 Shrink to fit)
+// 14. Verify advanced feedbacks return `size` just like Beta 28283
 const { getFeedbacks } = require('../src/feedbacks')
 const fbInst = {
-	config: { labelLanguage: 'english', showVerseText: true, snippetLength: 24 },
+	config: { labelLanguage: 'english', showVerseText: true, snippetLength: 40 },
 	state: { version: 'KJV', book: 43, chapter: 3, verse: 16, verseCount: 36, state: 'showing' },
 	picker: { mode: 'verses', page: 0, selectedBook: 43, selectedChapter: 3, tapMode: 'shw' },
 	history: histWithText,
@@ -270,14 +270,9 @@ const fbInst = {
 	fontOffset: 0,
 }
 const fbs0 = getFeedbacks(fbInst)
-assert.strictEqual('size' in fbs0.picker_slot.callback({ options: { slot: 1 } }), false)
-assert.strictEqual('size' in fbs0.history_slot.callback({ options: { slot: 1 } }), false)
-assert.strictEqual('size' in fbs0.tsk_slot.callback({ options: { slot: 1 } }), false)
-fbInst.fontOffset = 1
-const fbs1 = getFeedbacks(fbInst)
-assert.strictEqual('size' in fbs1.picker_slot.callback({ options: { slot: 1 } }), true)
-assert.strictEqual('size' in fbs1.history_slot.callback({ options: { slot: 1 } }), true)
-assert.strictEqual('size' in fbs1.tsk_slot.callback({ options: { slot: 1 } }), true)
+assert.strictEqual(fbs0.picker_slot.callback({ options: { slot: 1 } }).size, '24')
+assert.strictEqual(fbs0.history_slot.callback({ options: { slot: 1 } }).size, 'auto')
+assert.strictEqual('size' in fbs0.tsk_slot.callback({ options: { slot: 1 } }), true)
 
 // 15. Verify Beta-ported Tamil visualLength, TSK Verse Display & Reader Strip, is_hidden, connected
 const { visualLength, formatVerseSnippet, splitVerseIntoChunks, getTskVerseDisplayInfo, getTskVerseChunkSlotInfo } = require('../src/tsk')
@@ -302,7 +297,7 @@ assert.ok(strip1.text.startsWith('John 3:16\n'))
 const fbs2 = getFeedbacks({ ...fbInst, connected: true, state: { ...fbInst.state, display: 'hidden' }, fontOffset: 0 })
 assert.strictEqual(fbs2.is_hidden.callback(), true)
 assert.strictEqual(fbs2.connected.callback(), true)
-assert.strictEqual('size' in fbs2.tsk_verse_display.callback({ options: { mode: 'chunk', source: 'selected', maxChars: 55 } }), false)
-assert.strictEqual('size' in fbs2.tsk_verse_chunk_slot.callback({ options: { slot: 1, slotsPerPage: 7, maxChars: 38, source: 'selected', showRefOnFirst: true } }), false)
+assert.strictEqual('size' in fbs2.tsk_verse_display.callback({ options: { mode: 'chunk', source: 'selected', maxChars: 55 } }), true)
+assert.strictEqual('size' in fbs2.tsk_verse_chunk_slot.callback({ options: { slot: 1, slotsPerPage: 7, maxChars: 38, source: 'selected', showRefOnFirst: true } }), true)
 
 console.log('All BibleShow parser tests passed!')
