@@ -1106,11 +1106,14 @@
                 "up": [
                   {
                     "id": "act_0094_336cf9",
-                    "instance": "internal",
-                    "action": "set_page",
+                    "instance": "Pm2h9QUZBCRi1UVnmyRrT",
+                    "action": "key_combination",
                     "options": {
-                      "surfaceId": "self",
-                      "page": 27
+                      "key": "super",
+                      "modifiers": [
+                        "ctrl",
+                        "shift"
+                      ]
                     }
                   }
                 ]
@@ -1480,6 +1483,11 @@
       "instance_type": "bibleshow",
       "enabled": true,
       "sortOrder": 0
+    },
+    "Pm2h9QUZBCRi1UVnmyRrT": {
+      "label": "BFL-Live",
+      "instance_type": "bitfocus-listener",
+      "lastUpgradeIndex": 0
     }
   }
 }

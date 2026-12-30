@@ -2,6 +2,13 @@
 
 All notable changes to **companion-module-bibleshow** are documented here.
 
+## [1.4.3] - 2026-12-30
+
+### Changed
+- **Version Toggler Button (`(3,0)`) on Pages 31, 32, and 33**:
+  - **Short press (`< 500 ms`, `up`)**: Triggers **`BFL-Live`** (`Pm2h9QUZBCRi1UVnmyRrT`) `key_combination` with **`key: "super"`**, **`modifiers: ["ctrl", "shift"]`** (`Ctrl+Shift+Win` — BibleShow 5's global Activate BibleShow hotkey).
+  - **Long press (`≥ 500 ms`, release group `500`)**: Toggles / cycles Bible version (`TAM ↔ KJV`, `mode: "keep"`).
+
 ## [1.4.2] - 2026-12-30
 
 ### Changed
