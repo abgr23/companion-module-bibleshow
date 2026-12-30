@@ -2,6 +2,15 @@
 
 All notable changes to **companion-module-bibleshow** are documented here.
 
+## [1.3.1] - 2026-12-30
+
+### Changed
+- **Restored exact v1.2.0 button layout on Pages 31, 32, and 33** while adopting the **Pages 62–65 cyclic Column 0 pattern**:
+  - `(0,0)` = **`pagenum`** (Page Indicator — removed `2nd Home` button)
+  - `(1,0)` & `(2,0)` = Cyclic links to the other two BibleShow pages (`31 → [32, 33]`, `32 → [33, 31]`, `33 → [31, 32]`)
+  - `(3,0)` = **`VER: $(bibleshow:version)`** (restored to Row 3, Col 0 along with all original Row 3 buttons)
+  - Kept real BibleShow 5 displayed **Verse A- / A+** font controls on Pages 32 & 33.
+
 ## [1.3.0] - 2026-12-30
 
 ### Changed
