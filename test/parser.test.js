@@ -228,7 +228,9 @@ const snippetMock = {
 	fontOffset: 0,
 }
 const slot16 = getSlotInfo(snippetMock, 2) // page 1 slot 2 = verse 16
-assert.ok(slot16.text.startsWith('John 3:16\nFor God so loved'))
+assert.ok(slot16.text.startsWith('John 3:16\nFor God so'))
+assert.ok(slot16.text.includes('\n'))
+assert.strictEqual(slot16.size, 'auto')
 assert.ok(slot16.text.endsWith('…'))
 
 const histWithText = []
@@ -240,11 +242,12 @@ pushHistoryItem(histWithText, {
 	text: 'For God so loved the world',
 })
 const hSnippetInfo = getHistorySlotInfo(
-	{ config: { labelLanguage: 'english', showVerseText: true, snippetLength: 36 }, state: snippetMock.state, history: histWithText, historyPage: 0, fontOffset: 0 },
+	{ config: { labelLanguage: 'english', showVerseText: true, snippetLength: 24 }, state: snippetMock.state, history: histWithText, historyPage: 0, fontOffset: 0 },
 	1,
 	formatBookLabel,
 	adjustFontSize
 )
-assert.strictEqual(hSnippetInfo.text, 'John 3:16\nFor God so loved the world')
+assert.ok(hSnippetInfo.text.startsWith('John 3:16\nFor God so'))
+assert.strictEqual(hSnippetInfo.size, 'auto')
 
 console.log('All BibleShow parser tests passed!')

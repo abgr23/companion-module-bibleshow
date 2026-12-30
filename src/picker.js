@@ -26,21 +26,58 @@ function formatBookLabel(instance, bookNum, versionOverride) {
 }
 
 function adjustFontSize(instance, baseSize) {
-	const offset = Number(instance.fontOffset) || 0
-	const baseIdx = FONT_STEPS.indexOf(String(baseSize))
+	const offset = Number(instance && instance.fontOffset) || 0
+	if (String(baseSize) === 'auto' && offset === 0) return 'auto'
+	const effectiveBase = String(baseSize) === 'auto' ? '14' : String(baseSize)
+	const baseIdx = FONT_STEPS.indexOf(effectiveBase)
 	const startIdx = baseIdx >= 0 ? baseIdx : 2
 	const nextIdx = Math.max(0, Math.min(FONT_STEPS.length - 1, startIdx + offset))
 	return FONT_STEPS[nextIdx]
 }
 
-function formatSnippet(text, maxChars = 36) {
+function formatSnippet(text, maxChars = 24) {
 	const clean = String(text || '').replace(/\s+/g, ' ').trim()
 	if (!clean) return ''
-	const limit = Math.max(12, Math.min(100, Number(maxChars) || 36))
+	const hasTamil = /[\u0B80-\u0BFF]/.test(clean)
+	const rawLimit = Math.max(10, Math.min(100, Number(maxChars) || 24))
+	// Tamil glyphs are wider than Latin; tighten slightly when using default lengths
+	const limit = hasTamil && rawLimit <= 30 ? Math.max(10, Math.floor(rawLimit * 0.78)) : rawLimit
 	if (clean.length <= limit) return clean
 	const cut = clean.slice(0, limit - 1)
 	const lastSpace = cut.lastIndexOf(' ')
-	return `${(lastSpace > Math.floor(limit * 0.5) ? cut.slice(0, lastSpace) : cut).trim()}…`
+	return `${(lastSpace > Math.floor(limit * 0.45) ? cut.slice(0, lastSpace) : cut).trim()}…`
+}
+
+function wrapSnippetLines(snippet, lineChars = 12) {
+	if (!snippet) return ''
+	const hadEllipsis = snippet.endsWith('…')
+	const clean = hadEllipsis ? snippet.slice(0, -1).trim() : snippet
+	const words = clean.split(' ')
+	const lines = []
+	let cur = ''
+	let truncated = false
+	for (let i = 0; i < words.length; i++) {
+		const w = words[i]
+		if (!cur) {
+			cur = w
+		} else if (cur.length + 1 + w.length <= lineChars) {
+			cur += ` ${w}`
+		} else {
+			lines.push(cur)
+			if (lines.length >= 2) {
+				truncated = true
+				cur = ''
+				break
+			}
+			cur = w
+		}
+	}
+	if (cur && lines.length < 2) lines.push(cur)
+	if ((hadEllipsis || truncated) && lines.length > 0) {
+		const lastIdx = lines.length - 1
+		if (!lines[lastIdx].endsWith('…')) lines[lastIdx] = `${lines[lastIdx].replace(/[.,;:!?-]+$/, '')}…`
+	}
+	return lines.join('\n')
 }
 
 function getCachedVerseText(instance, book, chapter, verse, versionOverride) {
@@ -62,7 +99,7 @@ function shouldShowVerseText(instance) {
 }
 
 function getSnippetLength(instance) {
-	return (instance && instance.config && Number(instance.config.snippetLength)) || 36
+	return (instance && instance.config && Number(instance.config.snippetLength)) || 24
 }
 
 function getEffectiveButtonFontLabel(instance) {
@@ -293,8 +330,9 @@ function getSlotInfo(instance, slotIndex) {
 		: ''
 	const snippet = rawVerseText ? formatSnippet(rawVerseText, getSnippetLength(instance)) : ''
 	const refPrefix = formatBookLabel(instance, p.selectedBook)
-	const text = snippet ? `${refPrefix} ${p.selectedChapter}:${verse}\n${snippet}` : String(verse)
-	const size = snippet ? '14' : adjustFontSize(instance, '24')
+	const wrapped = snippet ? wrapSnippetLines(snippet, /[\u0B80-\u0BFF]/.test(snippet) ? 9 : 12) : ''
+	const text = wrapped ? `${refPrefix} ${p.selectedChapter}:${verse}\n${wrapped}` : String(verse)
+	const size = wrapped ? 'auto' : adjustFontSize(instance, 'auto')
 
 	return {
 		empty: false,
@@ -335,6 +373,7 @@ module.exports = {
 	shouldUseTamilLabels,
 	formatBookLabel,
 	formatSnippet,
+	wrapSnippetLines,
 	getCachedVerseText,
 	shouldShowVerseText,
 	getSnippetLength,

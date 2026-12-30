@@ -2,6 +2,14 @@
 
 All notable changes to **companion-module-bibleshow** are documented here.
 
+## [1.6.1] - 2026-12-31
+
+### Fixed
+- **Auto-fit button font sizing (`size: 'auto'`) & compact wrapping** across Picker, History, and TSK buttons so reference + verse snippets fit cleanly inside Stream Deck XL keys without clipping:
+  - Tightened default `snippetLength` from `36` → `24` (and automatically slightly tighter for wider Tamil glyphs).
+  - Wrapped verse snippets into up to 2 short centered lines (`wrapSnippetLines`) below the reference header.
+  - Shared snippet/wrap helpers cleanly from `src/picker.js` across `src/history.js` and `src/tsk.js`.
+
 ## [1.6.0] - 2026-12-31
 
 ### Added
