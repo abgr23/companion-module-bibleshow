@@ -1,0 +1,178 @@
+'use strict'
+
+const assert = require('assert')
+const { parseChapterHtml, parseBooksHtml, buildCommandPath } = require('../src/client')
+const { parseReference, resolveBookNumber } = require('../src/books')
+
+// 1. Test chapter parsing with active showing row (including off-by-one <tr id='42:17:2'> quirk)
+const sampleShowHtml = `
+<HTML><BODY>
+<script>
+document.title = 'BibleShow: லூக்கா 17:1 (TAM)';
+</script>
+<p class="reference">லூக்கா 17:1 (TAM)</p>
+<table class='txtbib'>
+<tr class='shwrow' id='42:17:2'><td class='col1'><span class='nrver'><span class='chpclr'>17</span> : <span class='vrsclr'>1</span></span><br><INPUT TYPE=BUTTON OnClick='window.location.href="/TAM:42:17:1:frz";' VALUE='❄' class='frzbut'><INPUT TYPE=BUTTON OnClick='window.location.href="/::::hid";' VALUE='✕' class='hidebut'></td><td><span class='txtver'>பின்பு அவர்: <span class='Isus'>இடறல்கள் வராமல்போவது கூடாதகாரியம்</span></span></td></tr>
+<tr class='bibrow' id='42:17:3'><td></td><td><a href="/TAM:42:17:2:" style='display:block;'><span class='txtver'>Second verse</span></a></td></tr>
+</table>
+<script>var target = document.getElementById('42:17:1');</script>
+</BODY></HTML>
+`
+
+const parsedShow = parseChapterHtml(sampleShowHtml)
+assert.strictEqual(parsedShow.isChapterView, true)
+assert.strictEqual(parsedShow.version, 'TAM')
+assert.strictEqual(parsedShow.book, 42)
+assert.strictEqual(parsedShow.bookName, 'Luke')
+assert.strictEqual(parsedShow.bookAbbr, 'Luk')
+assert.strictEqual(parsedShow.chapter, 17)
+assert.strictEqual(parsedShow.verse, 1) // Must be 1, NOT 2 from tr.id!
+assert.strictEqual(parsedShow.state, 'showing')
+assert.strictEqual(parsedShow.isLive, true)
+assert.strictEqual(parsedShow.verseCount, 2)
+assert.ok(parsedShow.verseText.includes('இடறல்கள்'))
+
+// 2. Test preview row parsing
+const samplePrvHtml = sampleShowHtml.replace("class='shwrow'", "class='prvrow'").replace(":frz", ":shw")
+const parsedPrv = parseChapterHtml(samplePrvHtml)
+assert.strictEqual(parsedPrv.state, 'preview')
+assert.strictEqual(parsedPrv.isLive, false)
+
+// 3. Test frozen row parsing
+const sampleFrzHtml = sampleShowHtml.replace("class='shwrow'", "class='frzrow'")
+const parsedFrz = parseChapterHtml(sampleFrzHtml)
+assert.strictEqual(parsedFrz.state, 'frozen')
+assert.strictEqual(parsedFrz.isLive, true)
+
+// 4. Test books & versions parsing
+const sampleBooksHtml = `
+<INPUT TYPE=BUTTON OnClick='window.location.href="/KJV::::kb1";' VALUE='KJV'>
+<INPUT TYPE=BUTTON OnClick='window.location.href="/TAM::::kb1";' disabled="disabled" style="cursor:default" VALUE='TAM'>
+<INPUT TYPE=BUTTON class='law bkclr' OnClick='window.location.href="/TAM:1:::kb2";' VALUE='ஆதி'>
+<INPUT TYPE=BUTTON class='gospel bkclr' OnClick='window.location.href="/TAM:43:::kb2";' VALUE='யோவா'>
+`
+const catalog = parseBooksHtml(sampleBooksHtml)
+assert.deepStrictEqual(catalog.versions, ['KJV', 'TAM'])
+assert.strictEqual(catalog.activeVersion, 'TAM')
+assert.deepStrictEqual(catalog.books, [
+	{ num: 1, label: 'ஆதி' },
+	{ num: 43, label: 'யோவா' },
+])
+
+// 5. Test command path builder
+assert.strictEqual(
+	buildCommandPath({ version: 'TAM', book: 42, chapter: 17, verse: 1, action: 'shw' }),
+	'/TAM:42:17:1:shw'
+)
+assert.strictEqual(buildCommandPath({ action: 'hid' }), '/::::hid')
+assert.strictEqual(buildCommandPath({ action: 'next' }), '/::::next')
+
+// 6. Test reference parser
+assert.deepStrictEqual(parseReference('John 3:16', catalog.books, catalog.versions), {
+	version: '',
+	book: 43,
+	chapter: 3,
+	verse: 16,
+})
+assert.deepStrictEqual(parseReference('KJV 1 Cor 13:4', catalog.books, catalog.versions), {
+	version: 'KJV',
+	book: 46,
+	chapter: 13,
+	verse: 4,
+})
+assert.deepStrictEqual(parseReference('TAM:42:17:1', catalog.books, catalog.versions), {
+	version: 'TAM',
+	book: 42,
+	chapter: 17,
+	verse: 1,
+})
+assert.deepStrictEqual(parseReference('43:3:16', catalog.books, catalog.versions), {
+	version: '',
+	book: 43,
+	chapter: 3,
+	verse: 16,
+})
+assert.strictEqual(resolveBookNumber('யோவா', catalog.books), 43)
+
+// 7. Test dynamic Book → Chapter → Verse picker & exact verse counts
+const { getChapterCount, getVerseCount } = require('../src/verse_counts')
+const { getSlotInfo, getPickerTotalPages, getPickerVariables } = require('../src/picker')
+assert.strictEqual(getChapterCount(19), 150) // Psalms
+assert.strictEqual(getVerseCount(19, 119), 176) // Psalm 119
+assert.strictEqual(getVerseCount(42, 17), 37) // Luke 17
+assert.strictEqual(getChapterCount(66), 22) // Revelation
+
+const mockInst = {
+	state: { book: 42, chapter: 17, verse: 1, verseCount: 37, state: 'showing' },
+	picker: { mode: 'books', page: 0, selectedBook: 42, selectedChapter: 17, tapMode: 'shw' },
+}
+assert.strictEqual(getPickerTotalPages(mockInst), 5) // 66 books / 14 = 5 pages
+assert.strictEqual(getSlotInfo(mockInst, 1).text, 'Gen')
+mockInst.picker.page = 2 // 29..42
+assert.strictEqual(getSlotInfo(mockInst, 14).text, 'Luke')
+assert.strictEqual(getSlotInfo(mockInst, 14).value, 42)
+mockInst.picker.mode = 'chapters'
+mockInst.picker.page = 1 // 15..24
+assert.strictEqual(getSlotInfo(mockInst, 3).text, '17')
+assert.strictEqual(getSlotInfo(mockInst, 11).empty, true)
+mockInst.picker.mode = 'verses'
+mockInst.picker.page = 0 // 1..14
+assert.strictEqual(getSlotInfo(mockInst, 1).text, '1')
+assert.strictEqual(getSlotInfo(mockInst, 1).bgcolor, (200 << 16)) // Showing red!
+const pvars = getPickerVariables(mockInst)
+assert.strictEqual(pvars.picker_mode, 'VERSE')
+assert.strictEqual(pvars.picker_page, '1/3') // 37 / 14 = 3 pages
+
+// 8. Test Tamil vs English book labels + Font sizing
+const { formatBookLabel, adjustFontSize } = require('../src/picker')
+const langInst = { config: { labelLanguage: 'auto' }, state: { version: 'TAM' }, fontOffset: 0 }
+assert.strictEqual(formatBookLabel(langInst, 43), 'யோவா')
+langInst.state.version = 'KJV'
+assert.strictEqual(formatBookLabel(langInst, 43), 'John')
+langInst.config.labelLanguage = 'tamil'
+assert.strictEqual(formatBookLabel(langInst, 19), 'சங்')
+langInst.fontOffset = 1
+assert.strictEqual(adjustFontSize(langInst, '18'), '24')
+langInst.fontOffset = -1
+assert.strictEqual(adjustFontSize(langInst, '18'), '16')
+
+// 9. Test History tracking & persistence
+const os = require('os')
+const fs = require('fs')
+const path = require('path')
+const { pushHistoryItem, saveHistoryToFile, loadHistoryFromFile, getHistorySlotInfo } = require('../src/history')
+const hist = []
+pushHistoryItem(hist, { version: 'TAM', book: 42, chapter: 17, verse: 1 })
+pushHistoryItem(hist, { version: 'KJV', book: 43, chapter: 3, verse: 16 })
+pushHistoryItem(hist, { version: 'TAM', book: 42, chapter: 17, verse: 1 }) // deduplicate to top!
+assert.strictEqual(hist.length, 2)
+assert.strictEqual(hist[0].book, 42)
+const tmpHist = path.join(os.tmpdir(), 'bs_test_history.json')
+saveHistoryToFile(tmpHist, hist)
+const loadedHist = loadHistoryFromFile(tmpHist)
+fs.unlinkSync(tmpHist)
+assert.strictEqual(loadedHist.length, 2)
+const hInfo = getHistorySlotInfo(
+	{ config: { labelLanguage: 'auto' }, state: { version: 'TAM', book: 42, chapter: 17, verse: 1, state: 'showing' }, history: loadedHist, historyPage: 0, fontOffset: 0 },
+	1,
+	formatBookLabel,
+	adjustFontSize
+)
+assert.ok(hInfo.text.includes('லூக்'))
+assert.strictEqual(hInfo.bgcolor, (200 << 16))
+
+// 10. Test offline TSK Cross-References database
+const { getCrossReferences, getTskSlotInfo } = require('../src/tsk')
+const refs = getCrossReferences(43, 3, 16) // John 3:16
+assert.ok(refs.length > 10, `Expected >10 TSK refs for John 3:16, got ${refs.length}`)
+assert.strictEqual(refs[0].book, 45) // Rom 5:8
+const tInfo = getTskSlotInfo(
+	{ config: { labelLanguage: 'auto' }, state: { version: 'KJV', book: 43, chapter: 3, verse: 16, state: 'showing' }, currentTskRefs: refs, tsk: { page: 0 }, fontOffset: 0 },
+	1,
+	formatBookLabel,
+	adjustFontSize
+)
+assert.ok(tInfo.text.includes('Rom'))
+assert.ok(tInfo.text.includes('5:8'))
+
+console.log('All BibleShow parser tests passed!')

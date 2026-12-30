@@ -1,0 +1,1394 @@
+{
+  "version": 6,
+  "type": "page",
+  "oldPageNumber": 2,
+  "page": {
+    "name": "BibleShow History",
+    "controls": {
+      "0": {
+        "0": {
+          "type": "pageup"
+        },
+        "1": {
+          "type": "button",
+          "options": {
+            "rotaryActions": false,
+            "stepAutoProgress": true
+          },
+          "style": {
+            "text": "HISTORY\n$(bibleshow:history_count) items\n$(bibleshow:history_page)",
+            "textExpression": false,
+            "size": "14",
+            "alignment": "center:center",
+            "pngalignment": "center:center",
+            "color": 16777215,
+            "bgcolor": 3419726,
+            "show_topbar": "default",
+            "png64": null
+          },
+          "feedbacks": [],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "id": "act_0053_89cf0c",
+                    "instance": "bibleshow_xl_1",
+                    "action": "history_add_current",
+                    "options": {}
+                  }
+                ],
+                "up": []
+              },
+              "options": {
+                "runWhileHeld": []
+              }
+            }
+          }
+        },
+        "2": {
+          "type": "button",
+          "options": {
+            "rotaryActions": false,
+            "stepAutoProgress": true
+          },
+          "style": {
+            "text": "◀\nPG-",
+            "textExpression": false,
+            "size": "18",
+            "alignment": "center:center",
+            "pngalignment": "center:center",
+            "color": 16777215,
+            "bgcolor": 3421246,
+            "show_topbar": "default",
+            "png64": null
+          },
+          "feedbacks": [],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "id": "act_0054_afb43c",
+                    "instance": "bibleshow_xl_1",
+                    "action": "history_prev_page",
+                    "options": {}
+                  }
+                ],
+                "up": []
+              },
+              "options": {
+                "runWhileHeld": []
+              }
+            }
+          }
+        },
+        "3": {
+          "type": "button",
+          "options": {
+            "rotaryActions": false,
+            "stepAutoProgress": true
+          },
+          "style": {
+            "text": "▶\nPG+",
+            "textExpression": false,
+            "size": "18",
+            "alignment": "center:center",
+            "pngalignment": "center:center",
+            "color": 16777215,
+            "bgcolor": 3421246,
+            "show_topbar": "default",
+            "png64": null
+          },
+          "feedbacks": [],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "id": "act_0055_3b8990",
+                    "instance": "bibleshow_xl_1",
+                    "action": "history_next_page",
+                    "options": {}
+                  }
+                ],
+                "up": []
+              },
+              "options": {
+                "runWhileHeld": []
+              }
+            }
+          }
+        },
+        "4": {
+          "type": "button",
+          "options": {
+            "rotaryActions": false,
+            "stepAutoProgress": true
+          },
+          "style": {
+            "text": "💾\nSAVE\nHIST",
+            "textExpression": false,
+            "size": "14",
+            "alignment": "center:center",
+            "pngalignment": "center:center",
+            "color": 16777215,
+            "bgcolor": 1335090,
+            "show_topbar": "default",
+            "png64": null
+          },
+          "feedbacks": [
+            {
+              "id": "fb_0057_5bec2b",
+              "instance_id": "bibleshow_xl_1",
+              "type": "history_saved",
+              "options": {},
+              "isInverted": false,
+              "style": {
+                "text": "✓\nSAVED!",
+                "bgcolor": 44870,
+                "color": 16777215
+              }
+            }
+          ],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "id": "act_0056_04c8c4",
+                    "instance": "bibleshow_xl_1",
+                    "action": "history_save",
+                    "options": {}
+                  }
+                ],
+                "up": []
+              },
+              "options": {
+                "runWhileHeld": []
+              }
+            }
+          }
+        },
+        "5": {
+          "type": "button",
+          "options": {
+            "rotaryActions": false,
+            "stepAutoProgress": true
+          },
+          "style": {
+            "text": "🗑\nCLEAR\nHIST",
+            "textExpression": false,
+            "size": "14",
+            "alignment": "center:center",
+            "pngalignment": "center:center",
+            "color": 16777215,
+            "bgcolor": 7219240,
+            "show_topbar": "default",
+            "png64": null
+          },
+          "feedbacks": [],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "id": "act_0058_748770",
+                    "instance": "bibleshow_xl_1",
+                    "action": "history_clear",
+                    "options": {}
+                  }
+                ],
+                "up": []
+              },
+              "options": {
+                "runWhileHeld": []
+              }
+            }
+          }
+        },
+        "6": {
+          "type": "button",
+          "options": {
+            "rotaryActions": false,
+            "stepAutoProgress": true
+          },
+          "style": {
+            "text": "A-\nFONT-\n$(bibleshow:font_size)",
+            "textExpression": false,
+            "size": "14",
+            "alignment": "center:center",
+            "pngalignment": "center:center",
+            "color": 16777215,
+            "bgcolor": 3623790,
+            "show_topbar": "default",
+            "png64": null
+          },
+          "feedbacks": [],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "id": "act_0059_df918d",
+                    "instance": "bibleshow_xl_1",
+                    "action": "font_decrease",
+                    "options": {}
+                  }
+                ],
+                "up": []
+              },
+              "options": {
+                "runWhileHeld": []
+              }
+            }
+          }
+        },
+        "7": {
+          "type": "button",
+          "options": {
+            "rotaryActions": false,
+            "stepAutoProgress": true
+          },
+          "style": {
+            "text": "A+\nFONT+\n$(bibleshow:font_size)",
+            "textExpression": false,
+            "size": "14",
+            "alignment": "center:center",
+            "pngalignment": "center:center",
+            "color": 16777215,
+            "bgcolor": 3623790,
+            "show_topbar": "default",
+            "png64": null
+          },
+          "feedbacks": [],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "id": "act_0060_f5e25d",
+                    "instance": "bibleshow_xl_1",
+                    "action": "font_increase",
+                    "options": {}
+                  }
+                ],
+                "up": []
+              },
+              "options": {
+                "runWhileHeld": []
+              }
+            }
+          }
+        }
+      },
+      "1": {
+        "0": {
+          "type": "pagenum"
+        },
+        "1": {
+          "type": "button",
+          "options": {
+            "rotaryActions": false,
+            "stepAutoProgress": true
+          },
+          "style": {
+            "text": "$(bibleshow:history_slot_1)",
+            "textExpression": false,
+            "size": "14",
+            "alignment": "center:center",
+            "pngalignment": "center:center",
+            "color": 16777215,
+            "bgcolor": 1579040,
+            "show_topbar": "default",
+            "png64": null
+          },
+          "feedbacks": [
+            {
+              "id": "fb_0062_0253af",
+              "instance_id": "bibleshow_xl_1",
+              "type": "history_slot",
+              "options": {
+                "slot": 1
+              },
+              "isInverted": false
+            }
+          ],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "id": "act_0061_558fdb",
+                    "instance": "bibleshow_xl_1",
+                    "action": "history_select_slot",
+                    "options": {
+                      "slot": 1,
+                      "verseAction": "picker"
+                    }
+                  }
+                ],
+                "up": []
+              },
+              "options": {
+                "runWhileHeld": []
+              }
+            }
+          }
+        },
+        "2": {
+          "type": "button",
+          "options": {
+            "rotaryActions": false,
+            "stepAutoProgress": true
+          },
+          "style": {
+            "text": "$(bibleshow:history_slot_2)",
+            "textExpression": false,
+            "size": "14",
+            "alignment": "center:center",
+            "pngalignment": "center:center",
+            "color": 16777215,
+            "bgcolor": 1579040,
+            "show_topbar": "default",
+            "png64": null
+          },
+          "feedbacks": [
+            {
+              "id": "fb_0064_2af7dd",
+              "instance_id": "bibleshow_xl_1",
+              "type": "history_slot",
+              "options": {
+                "slot": 2
+              },
+              "isInverted": false
+            }
+          ],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "id": "act_0063_a3871b",
+                    "instance": "bibleshow_xl_1",
+                    "action": "history_select_slot",
+                    "options": {
+                      "slot": 2,
+                      "verseAction": "picker"
+                    }
+                  }
+                ],
+                "up": []
+              },
+              "options": {
+                "runWhileHeld": []
+              }
+            }
+          }
+        },
+        "3": {
+          "type": "button",
+          "options": {
+            "rotaryActions": false,
+            "stepAutoProgress": true
+          },
+          "style": {
+            "text": "$(bibleshow:history_slot_3)",
+            "textExpression": false,
+            "size": "14",
+            "alignment": "center:center",
+            "pngalignment": "center:center",
+            "color": 16777215,
+            "bgcolor": 1579040,
+            "show_topbar": "default",
+            "png64": null
+          },
+          "feedbacks": [
+            {
+              "id": "fb_0066_46831e",
+              "instance_id": "bibleshow_xl_1",
+              "type": "history_slot",
+              "options": {
+                "slot": 3
+              },
+              "isInverted": false
+            }
+          ],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "id": "act_0065_63520d",
+                    "instance": "bibleshow_xl_1",
+                    "action": "history_select_slot",
+                    "options": {
+                      "slot": 3,
+                      "verseAction": "picker"
+                    }
+                  }
+                ],
+                "up": []
+              },
+              "options": {
+                "runWhileHeld": []
+              }
+            }
+          }
+        },
+        "4": {
+          "type": "button",
+          "options": {
+            "rotaryActions": false,
+            "stepAutoProgress": true
+          },
+          "style": {
+            "text": "$(bibleshow:history_slot_4)",
+            "textExpression": false,
+            "size": "14",
+            "alignment": "center:center",
+            "pngalignment": "center:center",
+            "color": 16777215,
+            "bgcolor": 1579040,
+            "show_topbar": "default",
+            "png64": null
+          },
+          "feedbacks": [
+            {
+              "id": "fb_0068_4f3864",
+              "instance_id": "bibleshow_xl_1",
+              "type": "history_slot",
+              "options": {
+                "slot": 4
+              },
+              "isInverted": false
+            }
+          ],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "id": "act_0067_653131",
+                    "instance": "bibleshow_xl_1",
+                    "action": "history_select_slot",
+                    "options": {
+                      "slot": 4,
+                      "verseAction": "picker"
+                    }
+                  }
+                ],
+                "up": []
+              },
+              "options": {
+                "runWhileHeld": []
+              }
+            }
+          }
+        },
+        "5": {
+          "type": "button",
+          "options": {
+            "rotaryActions": false,
+            "stepAutoProgress": true
+          },
+          "style": {
+            "text": "$(bibleshow:history_slot_5)",
+            "textExpression": false,
+            "size": "14",
+            "alignment": "center:center",
+            "pngalignment": "center:center",
+            "color": 16777215,
+            "bgcolor": 1579040,
+            "show_topbar": "default",
+            "png64": null
+          },
+          "feedbacks": [
+            {
+              "id": "fb_0070_ec597c",
+              "instance_id": "bibleshow_xl_1",
+              "type": "history_slot",
+              "options": {
+                "slot": 5
+              },
+              "isInverted": false
+            }
+          ],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "id": "act_0069_bdc193",
+                    "instance": "bibleshow_xl_1",
+                    "action": "history_select_slot",
+                    "options": {
+                      "slot": 5,
+                      "verseAction": "picker"
+                    }
+                  }
+                ],
+                "up": []
+              },
+              "options": {
+                "runWhileHeld": []
+              }
+            }
+          }
+        },
+        "6": {
+          "type": "button",
+          "options": {
+            "rotaryActions": false,
+            "stepAutoProgress": true
+          },
+          "style": {
+            "text": "$(bibleshow:history_slot_6)",
+            "textExpression": false,
+            "size": "14",
+            "alignment": "center:center",
+            "pngalignment": "center:center",
+            "color": 16777215,
+            "bgcolor": 1579040,
+            "show_topbar": "default",
+            "png64": null
+          },
+          "feedbacks": [
+            {
+              "id": "fb_0072_c08548",
+              "instance_id": "bibleshow_xl_1",
+              "type": "history_slot",
+              "options": {
+                "slot": 6
+              },
+              "isInverted": false
+            }
+          ],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "id": "act_0071_d3bb95",
+                    "instance": "bibleshow_xl_1",
+                    "action": "history_select_slot",
+                    "options": {
+                      "slot": 6,
+                      "verseAction": "picker"
+                    }
+                  }
+                ],
+                "up": []
+              },
+              "options": {
+                "runWhileHeld": []
+              }
+            }
+          }
+        },
+        "7": {
+          "type": "button",
+          "options": {
+            "rotaryActions": false,
+            "stepAutoProgress": true
+          },
+          "style": {
+            "text": "$(bibleshow:history_slot_7)",
+            "textExpression": false,
+            "size": "14",
+            "alignment": "center:center",
+            "pngalignment": "center:center",
+            "color": 16777215,
+            "bgcolor": 1579040,
+            "show_topbar": "default",
+            "png64": null
+          },
+          "feedbacks": [
+            {
+              "id": "fb_0074_00257d",
+              "instance_id": "bibleshow_xl_1",
+              "type": "history_slot",
+              "options": {
+                "slot": 7
+              },
+              "isInverted": false
+            }
+          ],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "id": "act_0073_a2a037",
+                    "instance": "bibleshow_xl_1",
+                    "action": "history_select_slot",
+                    "options": {
+                      "slot": 7,
+                      "verseAction": "picker"
+                    }
+                  }
+                ],
+                "up": []
+              },
+              "options": {
+                "runWhileHeld": []
+              }
+            }
+          }
+        }
+      },
+      "2": {
+        "0": {
+          "type": "pagedown"
+        },
+        "1": {
+          "type": "button",
+          "options": {
+            "rotaryActions": false,
+            "stepAutoProgress": true
+          },
+          "style": {
+            "text": "$(bibleshow:history_slot_8)",
+            "textExpression": false,
+            "size": "14",
+            "alignment": "center:center",
+            "pngalignment": "center:center",
+            "color": 16777215,
+            "bgcolor": 1579040,
+            "show_topbar": "default",
+            "png64": null
+          },
+          "feedbacks": [
+            {
+              "id": "fb_0076_dbedb3",
+              "instance_id": "bibleshow_xl_1",
+              "type": "history_slot",
+              "options": {
+                "slot": 8
+              },
+              "isInverted": false
+            }
+          ],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "id": "act_0075_2e19de",
+                    "instance": "bibleshow_xl_1",
+                    "action": "history_select_slot",
+                    "options": {
+                      "slot": 8,
+                      "verseAction": "picker"
+                    }
+                  }
+                ],
+                "up": []
+              },
+              "options": {
+                "runWhileHeld": []
+              }
+            }
+          }
+        },
+        "2": {
+          "type": "button",
+          "options": {
+            "rotaryActions": false,
+            "stepAutoProgress": true
+          },
+          "style": {
+            "text": "$(bibleshow:history_slot_9)",
+            "textExpression": false,
+            "size": "14",
+            "alignment": "center:center",
+            "pngalignment": "center:center",
+            "color": 16777215,
+            "bgcolor": 1579040,
+            "show_topbar": "default",
+            "png64": null
+          },
+          "feedbacks": [
+            {
+              "id": "fb_0078_e59a38",
+              "instance_id": "bibleshow_xl_1",
+              "type": "history_slot",
+              "options": {
+                "slot": 9
+              },
+              "isInverted": false
+            }
+          ],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "id": "act_0077_7b36de",
+                    "instance": "bibleshow_xl_1",
+                    "action": "history_select_slot",
+                    "options": {
+                      "slot": 9,
+                      "verseAction": "picker"
+                    }
+                  }
+                ],
+                "up": []
+              },
+              "options": {
+                "runWhileHeld": []
+              }
+            }
+          }
+        },
+        "3": {
+          "type": "button",
+          "options": {
+            "rotaryActions": false,
+            "stepAutoProgress": true
+          },
+          "style": {
+            "text": "$(bibleshow:history_slot_10)",
+            "textExpression": false,
+            "size": "14",
+            "alignment": "center:center",
+            "pngalignment": "center:center",
+            "color": 16777215,
+            "bgcolor": 1579040,
+            "show_topbar": "default",
+            "png64": null
+          },
+          "feedbacks": [
+            {
+              "id": "fb_0080_37dd0b",
+              "instance_id": "bibleshow_xl_1",
+              "type": "history_slot",
+              "options": {
+                "slot": 10
+              },
+              "isInverted": false
+            }
+          ],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "id": "act_0079_2e9bb1",
+                    "instance": "bibleshow_xl_1",
+                    "action": "history_select_slot",
+                    "options": {
+                      "slot": 10,
+                      "verseAction": "picker"
+                    }
+                  }
+                ],
+                "up": []
+              },
+              "options": {
+                "runWhileHeld": []
+              }
+            }
+          }
+        },
+        "4": {
+          "type": "button",
+          "options": {
+            "rotaryActions": false,
+            "stepAutoProgress": true
+          },
+          "style": {
+            "text": "$(bibleshow:history_slot_11)",
+            "textExpression": false,
+            "size": "14",
+            "alignment": "center:center",
+            "pngalignment": "center:center",
+            "color": 16777215,
+            "bgcolor": 1579040,
+            "show_topbar": "default",
+            "png64": null
+          },
+          "feedbacks": [
+            {
+              "id": "fb_0082_d3bb6d",
+              "instance_id": "bibleshow_xl_1",
+              "type": "history_slot",
+              "options": {
+                "slot": 11
+              },
+              "isInverted": false
+            }
+          ],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "id": "act_0081_49022f",
+                    "instance": "bibleshow_xl_1",
+                    "action": "history_select_slot",
+                    "options": {
+                      "slot": 11,
+                      "verseAction": "picker"
+                    }
+                  }
+                ],
+                "up": []
+              },
+              "options": {
+                "runWhileHeld": []
+              }
+            }
+          }
+        },
+        "5": {
+          "type": "button",
+          "options": {
+            "rotaryActions": false,
+            "stepAutoProgress": true
+          },
+          "style": {
+            "text": "$(bibleshow:history_slot_12)",
+            "textExpression": false,
+            "size": "14",
+            "alignment": "center:center",
+            "pngalignment": "center:center",
+            "color": 16777215,
+            "bgcolor": 1579040,
+            "show_topbar": "default",
+            "png64": null
+          },
+          "feedbacks": [
+            {
+              "id": "fb_0084_eb1d6f",
+              "instance_id": "bibleshow_xl_1",
+              "type": "history_slot",
+              "options": {
+                "slot": 12
+              },
+              "isInverted": false
+            }
+          ],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "id": "act_0083_5cc1f6",
+                    "instance": "bibleshow_xl_1",
+                    "action": "history_select_slot",
+                    "options": {
+                      "slot": 12,
+                      "verseAction": "picker"
+                    }
+                  }
+                ],
+                "up": []
+              },
+              "options": {
+                "runWhileHeld": []
+              }
+            }
+          }
+        },
+        "6": {
+          "type": "button",
+          "options": {
+            "rotaryActions": false,
+            "stepAutoProgress": true
+          },
+          "style": {
+            "text": "$(bibleshow:history_slot_13)",
+            "textExpression": false,
+            "size": "14",
+            "alignment": "center:center",
+            "pngalignment": "center:center",
+            "color": 16777215,
+            "bgcolor": 1579040,
+            "show_topbar": "default",
+            "png64": null
+          },
+          "feedbacks": [
+            {
+              "id": "fb_0086_df287f",
+              "instance_id": "bibleshow_xl_1",
+              "type": "history_slot",
+              "options": {
+                "slot": 13
+              },
+              "isInverted": false
+            }
+          ],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "id": "act_0085_289e55",
+                    "instance": "bibleshow_xl_1",
+                    "action": "history_select_slot",
+                    "options": {
+                      "slot": 13,
+                      "verseAction": "picker"
+                    }
+                  }
+                ],
+                "up": []
+              },
+              "options": {
+                "runWhileHeld": []
+              }
+            }
+          }
+        },
+        "7": {
+          "type": "button",
+          "options": {
+            "rotaryActions": false,
+            "stepAutoProgress": true
+          },
+          "style": {
+            "text": "$(bibleshow:history_slot_14)",
+            "textExpression": false,
+            "size": "14",
+            "alignment": "center:center",
+            "pngalignment": "center:center",
+            "color": 16777215,
+            "bgcolor": 1579040,
+            "show_topbar": "default",
+            "png64": null
+          },
+          "feedbacks": [
+            {
+              "id": "fb_0088_0f42d3",
+              "instance_id": "bibleshow_xl_1",
+              "type": "history_slot",
+              "options": {
+                "slot": 14
+              },
+              "isInverted": false
+            }
+          ],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "id": "act_0087_2f29d3",
+                    "instance": "bibleshow_xl_1",
+                    "action": "history_select_slot",
+                    "options": {
+                      "slot": 14,
+                      "verseAction": "picker"
+                    }
+                  }
+                ],
+                "up": []
+              },
+              "options": {
+                "runWhileHeld": []
+              }
+            }
+          }
+        }
+      },
+      "3": {
+        "0": {
+          "type": "button",
+          "options": {
+            "rotaryActions": false,
+            "stepAutoProgress": true
+          },
+          "style": {
+            "text": "VER:\n$(bibleshow:version)",
+            "textExpression": false,
+            "size": "16",
+            "alignment": "center:center",
+            "pngalignment": "center:center",
+            "color": 16777215,
+            "bgcolor": 18577,
+            "show_topbar": "default",
+            "png64": null
+          },
+          "feedbacks": [],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "id": "act_0089_e5b5d2",
+                    "instance": "bibleshow_xl_1",
+                    "action": "cycle_version",
+                    "options": {
+                      "mode": "keep"
+                    }
+                  }
+                ],
+                "up": []
+              },
+              "options": {
+                "runWhileHeld": []
+              }
+            }
+          }
+        },
+        "1": {
+          "type": "button",
+          "options": {
+            "rotaryActions": false,
+            "stepAutoProgress": true
+          },
+          "style": {
+            "text": "$(bibleshow:book_label)\n$(bibleshow:chapter):$(bibleshow:verse)\n($(bibleshow:state))",
+            "textExpression": false,
+            "size": "14",
+            "alignment": "center:center",
+            "pngalignment": "center:center",
+            "color": 16777215,
+            "bgcolor": 2763306,
+            "show_topbar": "default",
+            "png64": null
+          },
+          "feedbacks": [
+            {
+              "id": "fb_0091_979ebb",
+              "instance_id": "bibleshow_xl_1",
+              "type": "is_showing",
+              "options": {},
+              "isInverted": false,
+              "style": {
+                "bgcolor": 12779520,
+                "color": 16777215
+              }
+            },
+            {
+              "id": "fb_0092_eb00f2",
+              "instance_id": "bibleshow_xl_1",
+              "type": "is_frozen",
+              "options": {},
+              "isInverted": false,
+              "style": {
+                "bgcolor": 37305,
+                "color": 16777215
+              }
+            },
+            {
+              "id": "fb_0093_404190",
+              "instance_id": "bibleshow_xl_1",
+              "type": "is_preview",
+              "options": {},
+              "isInverted": false,
+              "style": {
+                "bgcolor": 32055,
+                "color": 16777215
+              }
+            },
+            {
+              "id": "fb_0094_54abe0",
+              "instance_id": "bibleshow_xl_1",
+              "type": "is_playing",
+              "options": {},
+              "isInverted": false,
+              "style": {
+                "bgcolor": 9175200,
+                "color": 16777215
+              }
+            }
+          ],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "id": "act_0090_820df5",
+                    "instance": "bibleshow_xl_1",
+                    "action": "toggle_show_hide",
+                    "options": {}
+                  }
+                ],
+                "up": []
+              },
+              "options": {
+                "runWhileHeld": []
+              }
+            }
+          }
+        },
+        "2": {
+          "type": "button",
+          "options": {
+            "rotaryActions": false,
+            "stepAutoProgress": true
+          },
+          "style": {
+            "text": "TAP:\nPRV",
+            "textExpression": false,
+            "size": "16",
+            "alignment": "center:center",
+            "pngalignment": "center:center",
+            "color": 16777215,
+            "bgcolor": 30770,
+            "show_topbar": "default",
+            "png64": null
+          },
+          "feedbacks": [
+            {
+              "id": "fb_0096_af44c4",
+              "instance_id": "bibleshow_xl_1",
+              "type": "picker_tap_mode_live",
+              "options": {},
+              "isInverted": false,
+              "style": {
+                "text": "TAP:\nLIVE",
+                "bgcolor": 12451840,
+                "color": 16777215
+              }
+            }
+          ],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "id": "act_0095_3ee760",
+                    "instance": "bibleshow_xl_1",
+                    "action": "picker_toggle_tap_mode",
+                    "options": {}
+                  }
+                ],
+                "up": []
+              },
+              "options": {
+                "runWhileHeld": []
+              }
+            }
+          }
+        },
+        "3": {
+          "type": "button",
+          "options": {
+            "rotaryActions": false,
+            "stepAutoProgress": true
+          },
+          "style": {
+            "text": "+ ADD\nTO HIST",
+            "textExpression": false,
+            "size": "14",
+            "alignment": "center:center",
+            "pngalignment": "center:center",
+            "color": 16777215,
+            "bgcolor": 4274035,
+            "show_topbar": "default",
+            "png64": null
+          },
+          "feedbacks": [],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "id": "act_0097_b27f24",
+                    "instance": "bibleshow_xl_1",
+                    "action": "history_add_current",
+                    "options": {}
+                  }
+                ],
+                "up": []
+              },
+              "options": {
+                "runWhileHeld": []
+              }
+            }
+          }
+        },
+        "4": {
+          "type": "button",
+          "options": {
+            "rotaryActions": false,
+            "stepAutoProgress": true
+          },
+          "style": {
+            "text": "❄\nFREEZE",
+            "textExpression": false,
+            "size": "14",
+            "alignment": "center:center",
+            "pngalignment": "center:center",
+            "color": 16777215,
+            "bgcolor": 23165,
+            "show_topbar": "default",
+            "png64": null
+          },
+          "feedbacks": [
+            {
+              "id": "fb_0099_2f662e",
+              "instance_id": "bibleshow_xl_1",
+              "type": "is_frozen",
+              "options": {},
+              "isInverted": false,
+              "style": {
+                "bgcolor": 48870,
+                "color": 0
+              }
+            }
+          ],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "id": "act_0098_b5f53a",
+                    "instance": "bibleshow_xl_1",
+                    "action": "freeze_current",
+                    "options": {}
+                  }
+                ],
+                "up": []
+              },
+              "options": {
+                "runWhileHeld": []
+              }
+            }
+          }
+        },
+        "5": {
+          "type": "button",
+          "options": {
+            "rotaryActions": false,
+            "stepAutoProgress": true
+          },
+          "style": {
+            "text": "✕\nHIDE\nLIVE",
+            "textExpression": false,
+            "size": "14",
+            "alignment": "center:center",
+            "pngalignment": "center:center",
+            "color": 16777215,
+            "bgcolor": 9175040,
+            "show_topbar": "default",
+            "png64": null
+          },
+          "feedbacks": [],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "id": "act_0100_0f48d3",
+                    "instance": "bibleshow_xl_1",
+                    "action": "hide",
+                    "options": {}
+                  }
+                ],
+                "up": []
+              },
+              "options": {
+                "runWhileHeld": []
+              }
+            }
+          }
+        },
+        "6": {
+          "type": "button",
+          "options": {
+            "rotaryActions": false,
+            "stepAutoProgress": true
+          },
+          "style": {
+            "text": "▲\nPREV\nVERSE",
+            "textExpression": false,
+            "size": "14",
+            "alignment": "center:center",
+            "pngalignment": "center:center",
+            "color": 16777215,
+            "bgcolor": 26985,
+            "show_topbar": "default",
+            "png64": null
+          },
+          "feedbacks": [],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "id": "act_0101_fcc3be",
+                    "instance": "bibleshow_xl_1",
+                    "action": "prev_verse",
+                    "options": {}
+                  }
+                ],
+                "up": []
+              },
+              "options": {
+                "runWhileHeld": []
+              }
+            }
+          }
+        },
+        "7": {
+          "type": "button",
+          "options": {
+            "rotaryActions": false,
+            "stepAutoProgress": true
+          },
+          "style": {
+            "text": "▼\nNEXT\nVERSE",
+            "textExpression": false,
+            "size": "14",
+            "alignment": "center:center",
+            "pngalignment": "center:center",
+            "color": 16777215,
+            "bgcolor": 26985,
+            "show_topbar": "default",
+            "png64": null
+          },
+          "feedbacks": [],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "id": "act_0102_5c916a",
+                    "instance": "bibleshow_xl_1",
+                    "action": "next_verse",
+                    "options": {}
+                  }
+                ],
+                "up": []
+              },
+              "options": {
+                "runWhileHeld": []
+              }
+            }
+          }
+        }
+      }
+    },
+    "gridSize": {
+      "minColumn": 0,
+      "maxColumn": 7,
+      "minRow": 0,
+      "maxRow": 3
+    }
+  },
+  "instances": {
+    "bibleshow_xl_1": {
+      "label": "bibleshow",
+      "config": {
+        "host": "192.168.0.104",
+        "port": 8282,
+        "timeout": 3000,
+        "defaultVersion": "",
+        "enablePolling": true,
+        "pollInterval": 1000,
+        "labelLanguage": "auto",
+        "autoHistory": true,
+        "historyFile": ""
+      },
+      "isFirstInit": false,
+      "lastUpgradeIndex": 0,
+      "instance_type": "bibleshow",
+      "enabled": true,
+      "sortOrder": 0
+    }
+  }
+}

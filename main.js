@@ -1,0 +1,502 @@
+'use strict'
+
+const { InstanceBase, InstanceStatus, runEntrypoint } = require('@companion-module/base')
+const { getConfigFields } = require('./src/config')
+const { BibleShowClient } = require('./src/client')
+const { getActions } = require('./src/actions')
+const { getFeedbacks } = require('./src/feedbacks')
+const { VARIABLE_DEFINITIONS, getVariableValues } = require('./src/variables')
+const { getPresets } = require('./src/presets')
+const {
+	FONT_STEPS,
+	clampPickerPage,
+	ensurePickerFocusPage,
+	getSlotInfo,
+	getPickerTotalPages,
+	formatBookLabel,
+	adjustFontSize,
+} = require('./src/picker')
+const {
+	getDefaultHistoryFilePath,
+	loadHistoryFromFile,
+	saveHistoryToFile,
+	pushHistoryItem,
+	getHistoryTotalPages,
+	getHistorySlotInfo,
+} = require('./src/history')
+const {
+	loadTskDatabase,
+	getCrossReferences,
+	getTskTotalPages,
+	getTskSlotInfo,
+} = require('./src/tsk')
+const UpgradeScripts = require('./src/upgrades')
+
+class BibleShowInstance extends InstanceBase {
+	constructor(internal) {
+		super(internal)
+		this.config = {}
+		this.client = new BibleShowClient()
+		this.pollTimer = null
+		this.pollInFlight = false
+		this.connected = false
+		this.availableVersions = []
+		this.discoveredBooks = []
+		this.fontOffset = 0
+		this.history = []
+		this.historyPage = 0
+		this.historySavedFlash = false
+		this.historySavedTimer = null
+		this.tsk = {
+			page: 0,
+			lastKey: '',
+		}
+		this.currentTskRefs = []
+		this.picker = {
+			mode: 'books', // 'books' | 'chapters' | 'verses'
+			page: 0,
+			selectedBook: 43, // John
+			selectedChapter: 1,
+			tapMode: 'shw', // 'shw' | 'prv'
+			initializedFromLive: false,
+		}
+		this.state = {
+			isChapterView: false,
+			title: '',
+			reference: '',
+			version: '',
+			book: 0,
+			bookName: '',
+			bookAbbr: '',
+			chapter: 0,
+			verse: 0,
+			verseText: '',
+			verseCount: 0,
+			state: 'idle',
+			isLive: false,
+		}
+	}
+
+	async init(config) {
+		this.config = config || {}
+		this.updateClientConfig()
+		this.history = loadHistoryFromFile(getDefaultHistoryFilePath(this.config), (lvl, msg) =>
+			this.log(lvl, msg)
+		)
+		loadTskDatabase((lvl, msg) => this.log(lvl, msg))
+		this.setVariableDefinitions(VARIABLE_DEFINITIONS)
+		this.initDefinitions()
+		this.setVariableValues(getVariableValues(this))
+
+		this.updateStatus(InstanceStatus.Connecting)
+		await this.refreshCatalog()
+		await this.refreshState()
+		this.startPolling()
+	}
+
+	async configUpdated(config) {
+		const prevHistoryFile = getDefaultHistoryFilePath(this.config)
+		this.config = config || {}
+		const nextHistoryFile = getDefaultHistoryFilePath(this.config)
+		if (nextHistoryFile !== prevHistoryFile) {
+			this.history = loadHistoryFromFile(nextHistoryFile, (lvl, msg) => this.log(lvl, msg))
+			this.historyPage = 0
+		}
+		this.stopPolling()
+		this.updateClientConfig()
+		this.updateStatus(InstanceStatus.Connecting)
+		await this.refreshCatalog()
+		await this.refreshState()
+		this.startPolling()
+	}
+
+	async destroy() {
+		this.stopPolling()
+		if (this.historySavedTimer) {
+			clearTimeout(this.historySavedTimer)
+			this.historySavedTimer = null
+		}
+		this.log('debug', 'BibleShow module destroyed')
+	}
+
+	getConfigFields() {
+		return getConfigFields()
+	}
+
+	updateClientConfig() {
+		this.client.updateConnection({
+			host: this.config.host || '127.0.0.1',
+			port: Number(this.config.port) || 8282,
+			timeoutMs: Number(this.config.timeout) || 3000,
+		})
+	}
+
+	initDefinitions() {
+		this.setActionDefinitions(getActions(this))
+		this.setFeedbackDefinitions(getFeedbacks(this))
+		this.setPresetDefinitions(getPresets(this))
+	}
+
+	startPolling() {
+		this.stopPolling()
+		if (this.config.enablePolling === false) return
+		const interval = Math.max(250, Number(this.config.pollInterval) || 1000)
+		this.pollTimer = setInterval(() => {
+			if (this.pollInFlight) return
+			this.refreshState()
+		}, interval)
+	}
+
+	stopPolling() {
+		if (this.pollTimer) {
+			clearInterval(this.pollTimer)
+			this.pollTimer = null
+		}
+	}
+
+	setConnectionState(isConnected, errorMsg) {
+		if (isConnected) {
+			if (!this.connected) {
+				this.log('info', `Connected to BibleShow at ${this.client.host}:${this.client.port}`)
+			}
+			this.connected = true
+			this.updateStatus(InstanceStatus.Ok)
+		} else {
+			if (this.connected) {
+				this.log('warn', `Lost connection to BibleShow: ${errorMsg || 'unknown error'}`)
+			}
+			this.connected = false
+			this.updateStatus(InstanceStatus.ConnectionFailure, errorMsg || 'Connection failed')
+		}
+	}
+
+	applyParsedState(parsed) {
+		if (!parsed) return
+		const prev = this.state
+
+		// When BibleShow returns a non-chapter page (like books list), preserve last known book/chapter/verse
+		if (parsed.isChapterView) {
+			this.state = {
+				...parsed,
+				version: parsed.version || prev.version,
+				book: parsed.book || prev.book,
+				bookName: parsed.bookName || prev.bookName,
+				bookAbbr: parsed.bookAbbr || prev.bookAbbr,
+				chapter: parsed.chapter || prev.chapter,
+			}
+			// On first successful live read, seed picker book/chapter without overriding manual browsing later
+			if (!this.picker.initializedFromLive && this.state.book > 0) {
+				this.picker.selectedBook = this.state.book
+				this.picker.selectedChapter = this.state.chapter || 1
+				this.picker.initializedFromLive = true
+				ensurePickerFocusPage(this, this.picker.selectedBook)
+			}
+			// Auto-record history when viewing/showing a verse
+			if (
+				this.config.autoHistory !== false &&
+				this.state.book > 0 &&
+				this.state.chapter > 0 &&
+				this.state.verse > 0 &&
+				(this.state.state === 'showing' || this.state.state === 'preview' || this.state.state === 'frozen')
+			) {
+				pushHistoryItem(this.history, {
+					version: this.state.version,
+					book: this.state.book,
+					chapter: this.state.chapter,
+					verse: this.state.verse,
+				})
+			}
+			// Refresh TSK cross-references when current verse changes
+			const tskKey = `${this.state.book}:${this.state.chapter}:${this.state.verse}`
+			if (this.state.book > 0 && this.state.chapter > 0 && this.state.verse > 0 && tskKey !== this.tsk.lastKey) {
+				this.tsk.lastKey = tskKey
+				this.tsk.page = 0
+				this.currentTskRefs = getCrossReferences(
+					this.state.book,
+					this.state.chapter,
+					this.state.verse,
+					(lvl, msg) => this.log(lvl, msg)
+				)
+			}
+		} else if (parsed.version) {
+			this.state = {
+				...prev,
+				version: parsed.version,
+				title: parsed.title || prev.title,
+			}
+		}
+
+		this.setVariableValues(getVariableValues(this))
+		this.checkFeedbacks()
+	}
+
+	updatePickerUI() {
+		clampPickerPage(this)
+		this.setVariableValues(getVariableValues(this))
+		this.checkFeedbacks(
+			'picker_slot',
+			'picker_mode_active',
+			'picker_tap_mode_live',
+			'history_slot',
+			'tsk_slot',
+			'history_saved'
+		)
+	}
+
+	// --- Font Size Controls (Stream Deck button font size) ---
+	stepFontSize(delta) {
+		const maxUp = FONT_STEPS.length - 1
+		this.fontOffset = Math.max(-2, Math.min(maxUp - 1, (this.fontOffset || 0) + delta))
+		this.updatePickerUI()
+	}
+
+	resetFontSize() {
+		this.fontOffset = 0
+		this.updatePickerUI()
+	}
+
+	// --- History Controls ---
+	stepHistoryPage(delta) {
+		const total = getHistoryTotalPages(this.history)
+		let next = (this.historyPage || 0) + delta
+		if (next < 0) next = total - 1
+		if (next >= total) next = 0
+		this.historyPage = next
+		this.updatePickerUI()
+	}
+
+	addCurrentToHistory() {
+		if (!this.state.book || !this.state.chapter || !this.state.verse) {
+			this.log('warn', 'No active verse to add to history')
+			return
+		}
+		pushHistoryItem(this.history, {
+			version: this.state.version,
+			book: this.state.book,
+			chapter: this.state.chapter,
+			verse: this.state.verse,
+		})
+		this.historyPage = 0
+		this.updatePickerUI()
+	}
+
+	saveHistory() {
+		const filePath = getDefaultHistoryFilePath(this.config)
+		try {
+			saveHistoryToFile(filePath, this.history, (lvl, msg) => this.log(lvl, msg))
+			this.historySavedFlash = true
+			if (this.historySavedTimer) clearTimeout(this.historySavedTimer)
+			this.historySavedTimer = setTimeout(() => {
+				this.historySavedFlash = false
+				this.checkFeedbacks('history_saved')
+			}, 2000)
+			this.checkFeedbacks('history_saved')
+		} catch (err) {
+			this.log('error', `Failed to save history to ${filePath}: ${err.message}`)
+		}
+	}
+
+	clearHistory() {
+		this.history = []
+		this.historyPage = 0
+		this.updatePickerUI()
+	}
+
+	async handleHistorySlot(slotIndex, overrideAction) {
+		const info = getHistorySlotInfo(this, slotIndex, formatBookLabel, adjustFontSize)
+		if (info.empty || !info.item) return
+		const version =
+			info.item.version ||
+			(this.config.defaultVersion && this.config.defaultVersion.trim()) ||
+			this.state.version ||
+			(this.availableVersions.length > 0 ? this.availableVersions[0] : '')
+		const action =
+			overrideAction === 'shw' || overrideAction === 'prv' || overrideAction === 'frz' || overrideAction === 'add'
+				? overrideAction
+				: this.picker.tapMode || 'shw'
+		await this.executeCommand({
+			version,
+			book: info.item.book,
+			chapter: info.item.chapter,
+			verse: info.item.verse,
+			action,
+		})
+	}
+
+	// --- TSK Cross-Reference Controls ---
+	stepTskPage(delta) {
+		const total = getTskTotalPages(this.currentTskRefs)
+		let next = (this.tsk.page || 0) + delta
+		if (next < 0) next = total - 1
+		if (next >= total) next = 0
+		this.tsk.page = next
+		this.updatePickerUI()
+	}
+
+	async handleTskSlot(slotIndex, overrideAction) {
+		const info = getTskSlotInfo(this, slotIndex, formatBookLabel, adjustFontSize)
+		if (info.empty || !info.ref) return
+		const version =
+			(this.config.defaultVersion && this.config.defaultVersion.trim()) ||
+			this.state.version ||
+			(this.availableVersions.length > 0 ? this.availableVersions[0] : '')
+		const action =
+			overrideAction === 'shw' || overrideAction === 'prv' || overrideAction === 'frz' || overrideAction === 'add'
+				? overrideAction
+				: this.picker.tapMode || 'shw'
+		await this.executeCommand({
+			version,
+			book: info.ref.book,
+			chapter: info.ref.chapter,
+			verse: info.ref.verse,
+			action,
+		})
+	}
+
+	setPickerMode(mode, syncToLive = false) {
+		if (mode !== 'books' && mode !== 'chapters' && mode !== 'verses') return
+		if (syncToLive && this.state.book > 0) {
+			this.picker.selectedBook = this.state.book
+			this.picker.selectedChapter = this.state.chapter || 1
+		}
+		this.picker.mode = mode
+		if (mode === 'books') {
+			ensurePickerFocusPage(this, this.picker.selectedBook)
+		} else if (mode === 'chapters') {
+			ensurePickerFocusPage(this, this.picker.selectedChapter)
+		} else if (mode === 'verses') {
+			const focusVerse =
+				this.state.book === this.picker.selectedBook &&
+				this.state.chapter === this.picker.selectedChapter &&
+				this.state.verse > 0
+					? this.state.verse
+					: 1
+			ensurePickerFocusPage(this, focusVerse)
+		}
+		this.updatePickerUI()
+	}
+
+	stepPickerPage(delta) {
+		const total = getPickerTotalPages(this)
+		let next = this.picker.page + delta
+		if (next < 0) next = total - 1
+		if (next >= total) next = 0
+		this.picker.page = next
+		this.updatePickerUI()
+	}
+
+	togglePickerTapMode() {
+		this.picker.tapMode = this.picker.tapMode === 'shw' ? 'prv' : 'shw'
+		this.updatePickerUI()
+	}
+
+	syncPickerToLive() {
+		if (this.state.book > 0) {
+			this.picker.selectedBook = this.state.book
+			this.picker.selectedChapter = this.state.chapter || 1
+			this.setPickerMode('verses', false)
+		} else {
+			this.updatePickerUI()
+		}
+	}
+
+	async handlePickerSlot(slotIndex, overrideAction) {
+		const info = getSlotInfo(this, slotIndex)
+		if (info.empty) return
+
+		if (this.picker.mode === 'books') {
+			this.picker.selectedBook = info.value
+			this.picker.selectedChapter = 1
+			this.picker.mode = 'chapters'
+			this.picker.page = 0
+			this.updatePickerUI()
+			return
+		}
+
+		if (this.picker.mode === 'chapters') {
+			this.picker.selectedChapter = info.value
+			this.picker.mode = 'verses'
+			this.picker.page = 0
+			this.updatePickerUI()
+			return
+		}
+
+		// verses mode: send atomic command directly without disrupting browsing
+		const version =
+			(this.config.defaultVersion && this.config.defaultVersion.trim()) ||
+			this.state.version ||
+			(this.availableVersions.length > 0 ? this.availableVersions[0] : '')
+		const action =
+			overrideAction === 'shw' || overrideAction === 'prv' || overrideAction === 'frz' || overrideAction === 'add'
+				? overrideAction
+				: this.picker.tapMode || 'shw'
+
+		await this.executeCommand({
+			version,
+			book: this.picker.selectedBook,
+			chapter: this.picker.selectedChapter,
+			verse: info.value,
+			action,
+		})
+	}
+
+	async refreshCatalog() {
+		try {
+			const catalog = await this.client.getBooksAndVersions()
+			const versionsChanged =
+				JSON.stringify(catalog.versions) !== JSON.stringify(this.availableVersions)
+			const booksChanged =
+				JSON.stringify(catalog.books) !== JSON.stringify(this.discoveredBooks)
+
+			if (catalog.versions.length > 0) this.availableVersions = catalog.versions
+			if (catalog.books.length > 0) this.discoveredBooks = catalog.books
+			if (catalog.activeVersion && !this.state.version) {
+				this.state.version = catalog.activeVersion
+			}
+
+			if (versionsChanged || booksChanged) {
+				this.initDefinitions()
+			}
+			this.setConnectionState(true)
+			this.setVariableValues(getVariableValues(this))
+		} catch (err) {
+			this.log('debug', `Catalog refresh failed: ${err.message}`)
+			this.setConnectionState(false, err.message)
+		}
+	}
+
+	async refreshState() {
+		if (this.pollInFlight) return
+		this.pollInFlight = true
+		try {
+			const parsed = await this.client.getState()
+			this.setConnectionState(true)
+			this.applyParsedState(parsed)
+		} catch (err) {
+			this.setConnectionState(false, err.message)
+			this.setVariableValues(getVariableValues(this))
+		} finally {
+			this.pollInFlight = false
+		}
+	}
+
+	async executeCommand(params) {
+		try {
+			const { path, state } = await this.client.sendCommand(params)
+			this.log('debug', `Sent BibleShow command: ${path}`)
+			this.setConnectionState(true)
+			if (state.isChapterView) {
+				this.applyParsedState(state)
+			} else {
+				// Non-chapter response (e.g. kb1); fetch current chapter state if available
+				this.applyParsedState(state)
+			}
+		} catch (err) {
+			this.log('error', `BibleShow command failed: ${err.message}`)
+			this.setConnectionState(false, err.message)
+			this.setVariableValues(getVariableValues(this))
+		}
+	}
+}
+
+runEntrypoint(BibleShowInstance, UpgradeScripts)
