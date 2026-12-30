@@ -2,6 +2,19 @@
 
 All notable changes to **companion-module-bibleshow** are documented here.
 
+## [1.4.2] - 2026-12-30
+
+### Changed
+- **Version Toggler Button (`(3,0)`) on Pages 31, 32, and 33** (mutually-exclusive release durations):
+  - **Short press (`< 500 ms`, `up`)**: Switches to the **Bible Show** interface page (**Page `27`** in `abgr23/companion-git-tracker`).
+  - **Long press (`≥ 500 ms`, release group `500`)**: Toggles / cycles Bible version (`TAM ↔ KJV`, `mode: "keep"`) without leaving the page.
+- **Font Increase / Decrease & Bridge**: Kept intact as-is for later use once BibleShow adds native font-size HTTP/UIA support.
+
+## [1.4.1] - 2026-12-30
+
+### Fixed
+- **Font Bridge (`bridge/BibleShow-FontBridge.ps1`)**: Switched from `HttpListener` to `TcpListener` on `0.0.0.0:8283` (no Admin/`urlacl` required) and added one-time `bridge/Calibrate-Slider.bat` calibration fallback.
+
 ## [1.4.0] - 2026-12-30
 
 ### Changed
