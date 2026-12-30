@@ -72,7 +72,24 @@ const STANDARD_BOOKS = [
 	{ num: 66, name: 'Revelation', abbr: 'Rev', aliases: ['re', 'rev', 'revelation', 'revelations'] },
 ]
 
-const BOOK_BY_NUM = new Map(STANDARD_BOOKS.map((b) => [b.num, b]))
+const USFM_BY_NUM = [
+	'',
+	'GEN', 'EXO', 'LEV', 'NUM', 'DEU', 'JOS', 'JDG', 'RUT', '1SA', '2SA',
+	'1KI', '2KI', '1CH', '2CH', 'EZR', 'NEH', 'EST', 'JOB', 'PSA', 'PRO',
+	'ECC', 'SNG', 'ISA', 'JER', 'LAM', 'EZK', 'DAN', 'HOS', 'JOL', 'AMO',
+	'OBA', 'JON', 'MIC', 'NAM', 'HAB', 'ZEP', 'HAG', 'ZEC', 'MAL',
+	'MAT', 'MRK', 'LUK', 'JHN', 'ACT', 'ROM', '1CO', '2CO', 'GAL', 'EPH',
+	'PHP', 'COL', '1TH', '2TH', '1TI', '2TI', 'TIT', 'PHM', 'HEB', 'JAS',
+	'1PE', '2PE', '1JN', '2JN', '3JN', 'JUD', 'REV',
+]
+
+const BOOK_BY_NUM = new Map(
+	STANDARD_BOOKS.map((b) => [b.num, { ...b, usfm: USFM_BY_NUM[b.num] || '' }])
+)
+
+function getUsfmByNum(num) {
+	return USFM_BY_NUM[Number(num)] || ''
+}
 
 function normalizeKey(str) {
 	return String(str || '')
@@ -109,8 +126,10 @@ function resolveBookNumber(input, discoveredBooks) {
 		}
 	}
 
-	// Exact alias / name / abbr match
+	// Exact USFM code, alias, name, or abbr match
 	for (const b of STANDARD_BOOKS) {
+		const usfm = USFM_BY_NUM[b.num] || ''
+		if (usfm && normalizeKey(usfm) === key) return b.num
 		if (normalizeKey(b.name) === key || normalizeKey(b.abbr) === key) return b.num
 		if (b.aliases.some((a) => normalizeKey(a) === key)) return b.num
 	}
@@ -188,6 +207,8 @@ function parseReference(raw, discoveredBooks, knownVersions) {
 
 module.exports = {
 	STANDARD_BOOKS,
+	USFM_BY_NUM,
+	getUsfmByNum,
 	getBookByNum,
 	resolveBookNumber,
 	parseReference,

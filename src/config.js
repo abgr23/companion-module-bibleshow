@@ -33,7 +33,7 @@ function getConfigFields() {
 			id: 'timeout',
 			label: 'Timeout (ms)',
 			width: 3,
-			default: 3000,
+			default: 5000,
 			min: 500,
 			max: 15000,
 		},

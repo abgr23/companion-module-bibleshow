@@ -182,4 +182,31 @@ assert.strictEqual(genRefs[0].book, 43) // John 1:1-3
 assert.strictEqual(genRefs[0].chapter, 1)
 assert.strictEqual(genRefs[0].verse, 1)
 
+// 12. Test API v1-inspired features that work on port 8282 (USFM, display, autoplay, can.*)
+assert.strictEqual(parsedShow.bookUsfm, 'LUK')
+assert.strictEqual(parsedShow.display, 'live')
+assert.strictEqual(parsedShow.autoplay, false)
+assert.strictEqual(parsedShow.can.hide, true)
+assert.strictEqual(parsedShow.can.freeze, true)
+assert.strictEqual(parsedShow.can.show, false)
+assert.strictEqual(parsedPrv.display, 'hidden')
+assert.strictEqual(parsedPrv.can.show, true)
+assert.strictEqual(parsedPrv.can.hide, false)
+assert.strictEqual(parsedFrz.display, 'frozen')
+assert.strictEqual(resolveBookNumber('JHN'), 43)
+assert.strictEqual(resolveBookNumber('1CO'), 46)
+assert.deepStrictEqual(parseReference('JHN 3:16'), { version: '', book: 43, chapter: 3, verse: 16 })
+
+// Gen 1:1 boundary check for can.prevVerse / can.prevChapter
+const gen1Html = sampleShowHtml
+	.replace("getElementById('42:17:1')", "getElementById('1:1:1')")
+	.replace("class='chpclr'>17</span>", "class='chpclr'>1</span>")
+	.replace("class='vrsclr'>1</span>", "class='vrsclr'>1</span>")
+	.replace('/TAM:42:17:1:frz', '/KJV:1:1:1:frz')
+const parsedGen1 = parseChapterHtml(gen1Html)
+assert.strictEqual(parsedGen1.bookUsfm, 'GEN')
+assert.strictEqual(parsedGen1.can.prevVerse, false)
+assert.strictEqual(parsedGen1.can.prevChapter, false)
+assert.strictEqual(parsedGen1.can.nextVerse, true)
+
 console.log('All BibleShow parser tests passed!')

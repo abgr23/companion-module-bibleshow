@@ -301,6 +301,44 @@ function getFeedbacks(instance) {
 			options: [],
 			callback: () => Boolean(instance.tsk && instance.tsk.pinned),
 		},
+
+		autoplay_active: {
+			name: 'AutoPlay Is Active',
+			type: 'boolean',
+			defaultStyle: {
+				bgcolor: combineRgb(140, 0, 160),
+				color: combineRgb(255, 255, 255),
+			},
+			options: [],
+			callback: () => Boolean(instance.state && instance.state.autoplay),
+		},
+
+		can_action: {
+			name: 'Action Is Currently Available (can.*)',
+			type: 'boolean',
+			defaultStyle: {
+				bgcolor: combineRgb(0, 110, 80),
+				color: combineRgb(255, 255, 255),
+			},
+			options: [
+				{
+					type: 'dropdown',
+					id: 'capability',
+					label: 'Action',
+					default: 'show',
+					choices: [
+						{ id: 'show', label: 'Show Live' },
+						{ id: 'hide', label: 'Hide Live' },
+						{ id: 'freeze', label: 'Freeze' },
+						{ id: 'prevVerse', label: 'Previous Verse' },
+						{ id: 'nextVerse', label: 'Next Verse' },
+						{ id: 'prevChapter', label: 'Previous Chapter' },
+						{ id: 'nextChapter', label: 'Next Chapter' },
+					],
+				},
+			],
+			callback: (feedback) => Boolean(instance.state && instance.state.can && instance.state.can[feedback.options.capability]),
+		},
 	}
 }
 

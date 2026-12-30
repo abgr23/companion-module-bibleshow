@@ -2,6 +2,7 @@
 
 const http = require('http')
 const { getBookByNum } = require('./books')
+const { getChapterCount, getVerseCount } = require('./verse_counts')
 
 const HTML_ENTITIES = {
 	amp: '&',
@@ -42,12 +43,24 @@ function parseChapterHtml(html) {
 		book: 0,
 		bookName: '',
 		bookAbbr: '',
+		bookUsfm: '',
 		chapter: 0,
 		verse: 0,
 		verseText: '',
 		verseCount: 0,
 		state: 'idle', // 'showing' | 'preview' | 'frozen' | 'playing' | 'idle'
+		display: 'hidden', // API v1-compatible: 'live' | 'frozen' | 'playing' | 'hidden'
+		autoplay: false,
 		isLive: false,
+		can: {
+			show: false,
+			hide: false,
+			freeze: false,
+			prevVerse: false,
+			nextVerse: false,
+			prevChapter: false,
+			nextChapter: false,
+		},
 	}
 
 	if (!html || typeof html !== 'string') return result
@@ -143,9 +156,52 @@ function parseChapterHtml(html) {
 	if (bookInfo) {
 		result.bookName = bookInfo.name
 		result.bookAbbr = bookInfo.abbr
+		result.bookUsfm = bookInfo.usfm || ''
 	}
 
 	result.isLive = result.state === 'showing' || result.state === 'frozen' || result.state === 'playing'
+	result.autoplay = result.state === 'playing'
+	result.display =
+		result.state === 'showing'
+			? 'live'
+			: result.state === 'frozen'
+				? 'frozen'
+				: result.state === 'playing'
+					? 'playing'
+					: 'hidden'
+
+	// API v1-style capability flags computed from real 8282 state, footer flags, and 66-book bounds
+	const hasSelection = result.book > 0 && result.chapter > 0 && result.verse > 0
+	const chCount = getChapterCount(result.book)
+	const vrCount = result.verseCount || getVerseCount(result.book, result.chapter)
+	const footerIdx = html.indexOf('class="footer"')
+	const footer = footerIdx >= 0 ? html.slice(footerIdx) : ''
+	const isDisabled = (cmd) => new RegExp(`::::${cmd}["'][^>]*disabled`, 'i').test(footer)
+
+	result.can = {
+		show: hasSelection && result.state !== 'showing',
+		hide: result.isLive,
+		freeze: result.state === 'showing' || result.state === 'playing',
+		prevVerse:
+			hasSelection &&
+			!isDisabled('back') &&
+			(result.verse > 1 || result.chapter > 1 || result.book > 1),
+		nextVerse:
+			hasSelection &&
+			!isDisabled('next') &&
+			(result.verse < vrCount || result.chapter < chCount || result.book < 66),
+		prevChapter:
+			result.book > 0 &&
+			result.chapter > 0 &&
+			!isDisabled('behind') &&
+			(result.chapter > 1 || result.book > 1),
+		nextChapter:
+			result.book > 0 &&
+			result.chapter > 0 &&
+			!isDisabled('ahead') &&
+			(result.chapter < chCount || result.book < 66),
+	}
+
 	return result
 }
 
@@ -210,22 +266,38 @@ function buildCommandPath({ version = '', book = '', chapter = '', verse = '', a
 	return `/${v}:${b}:${c}:${r}:${a}`
 }
 
+function formatHttpError(statusCode, path) {
+	if (statusCode === 403) return `HTTP 403 (Remote access disabled in BibleShow) for ${path}`
+	if (statusCode === 421) return `HTTP 421 (Host header refused by BibleShow — use IP or plain hostname) for ${path}`
+	if (statusCode === 429) return `HTTP 429 (Rate limited by BibleShow) for ${path}`
+	if (statusCode === 503) return `HTTP 503 (BibleShow UI thread busy / timed out) for ${path}`
+	return `HTTP ${statusCode} for ${path}`
+}
+
 /**
  * Lightweight zero-dependency HTTP client for BibleShow5 Remote Access server.
+ * Serializes requests (single-flight queue) with a default 5s timeout to protect BibleShow's UI thread.
  */
 class BibleShowClient {
-	constructor({ host = '127.0.0.1', port = 8282, fontPort = 8283, timeoutMs = 3000 } = {}) {
+	constructor({ host = '127.0.0.1', port = 8282, fontPort = 8283, timeoutMs = 5000 } = {}) {
 		this.host = host
 		this.port = Number(port) || 8282
 		this.fontPort = Number(fontPort) || 8283
-		this.timeoutMs = Number(timeoutMs) || 3000
+		this.timeoutMs = Number(timeoutMs) || 5000
+		this._queue = Promise.resolve()
 	}
 
 	updateConnection({ host, port, fontPort, timeoutMs }) {
 		if (host !== undefined) this.host = String(host).trim() || '127.0.0.1'
 		if (port !== undefined) this.port = Number(port) || 8282
 		if (fontPort !== undefined) this.fontPort = Number(fontPort) || 8283
-		if (timeoutMs !== undefined) this.timeoutMs = Number(timeoutMs) || 3000
+		if (timeoutMs !== undefined) this.timeoutMs = Number(timeoutMs) || 5000
+	}
+
+	_enqueue(fn) {
+		const next = this._queue.then(fn, fn)
+		this._queue = next.catch(() => {})
+		return next
 	}
 
 	requestJson(path, portOverride) {
@@ -292,42 +364,45 @@ class BibleShowClient {
 	 */
 	request(path) {
 		const normalizedPath = path.startsWith('/') ? path : `/${path}`
-		return new Promise((resolve, reject) => {
-			const req = http.request(
-				{
-					hostname: this.host,
-					port: this.port,
-					path: normalizedPath,
-					method: 'GET',
-					headers: {
-						Connection: 'close',
-					},
-					timeout: this.timeoutMs,
-				},
-				(res) => {
-					const chunks = []
-					res.on('data', (chunk) => chunks.push(chunk))
-					res.on('end', () => {
-						const body = Buffer.concat(chunks).toString('utf8')
-						if (res.statusCode && res.statusCode >= 400) {
-							reject(new Error(`HTTP ${res.statusCode} for ${normalizedPath}`))
-							return
+		return this._enqueue(
+			() =>
+				new Promise((resolve, reject) => {
+					const req = http.request(
+						{
+							hostname: this.host,
+							port: this.port,
+							path: normalizedPath,
+							method: 'GET',
+							headers: {
+								Connection: 'close',
+							},
+							timeout: this.timeoutMs,
+						},
+						(res) => {
+							const chunks = []
+							res.on('data', (chunk) => chunks.push(chunk))
+							res.on('end', () => {
+								const body = Buffer.concat(chunks).toString('utf8')
+								if (res.statusCode && res.statusCode >= 400) {
+									reject(new Error(formatHttpError(res.statusCode, normalizedPath)))
+									return
+								}
+								resolve(body)
+							})
 						}
-						resolve(body)
+					)
+
+					req.on('timeout', () => {
+						req.destroy(new Error(`Request timed out after ${this.timeoutMs}ms (${normalizedPath})`))
 					})
-				}
-			)
 
-			req.on('timeout', () => {
-				req.destroy(new Error(`Request timed out after ${this.timeoutMs}ms (${normalizedPath})`))
-			})
+					req.on('error', (err) => {
+						reject(err)
+					})
 
-			req.on('error', (err) => {
-				reject(err)
-			})
-
-			req.end()
-		})
+					req.end()
+				})
+		)
 	}
 
 	async getState() {

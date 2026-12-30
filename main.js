@@ -40,6 +40,8 @@ class BibleShowInstance extends InstanceBase {
 		this.pollTimer = null
 		this.pollInFlight = false
 		this.connected = false
+		this.stateRev = 0
+		this.lastStateSignature = ''
 		this.availableVersions = []
 		this.discoveredBooks = []
 		this.fontOffset = 0
@@ -74,12 +76,24 @@ class BibleShowInstance extends InstanceBase {
 			book: 0,
 			bookName: '',
 			bookAbbr: '',
+			bookUsfm: '',
 			chapter: 0,
 			verse: 0,
 			verseText: '',
 			verseCount: 0,
 			state: 'idle',
+			display: 'hidden',
+			autoplay: false,
 			isLive: false,
+			can: {
+				show: false,
+				hide: false,
+				freeze: false,
+				prevVerse: false,
+				nextVerse: false,
+				prevChapter: false,
+				nextChapter: false,
+			},
 		}
 	}
 
@@ -136,7 +150,7 @@ class BibleShowInstance extends InstanceBase {
 			host: this.config.host || '127.0.0.1',
 			port: Number(this.config.port) || 8282,
 			fontPort: Number(this.config.fontBridgePort) || 8283,
-			timeoutMs: Number(this.config.timeout) || 3000,
+			timeoutMs: Number(this.config.timeout) || 5000,
 		})
 	}
 
@@ -175,6 +189,7 @@ class BibleShowInstance extends InstanceBase {
 				this.log('warn', `Lost connection to BibleShow: ${errorMsg || 'unknown error'}`)
 			}
 			this.connected = false
+			this.lastStateSignature = ''
 			this.updateStatus(InstanceStatus.ConnectionFailure, errorMsg || 'Connection failed')
 		}
 	}
@@ -191,6 +206,7 @@ class BibleShowInstance extends InstanceBase {
 				book: parsed.book || prev.book,
 				bookName: parsed.bookName || prev.bookName,
 				bookAbbr: parsed.bookAbbr || prev.bookAbbr,
+				bookUsfm: parsed.bookUsfm || prev.bookUsfm,
 				chapter: parsed.chapter || prev.chapter,
 			}
 			// On first successful live read, seed picker book/chapter without overriding manual browsing later
@@ -234,8 +250,28 @@ class BibleShowInstance extends InstanceBase {
 			}
 		}
 
-		this.setVariableValues(getVariableValues(this))
-		this.checkFeedbacks()
+		// Diff-only updates (mirrors API v1 SSE rev counter) to avoid unnecessary Companion IPC traffic
+		const sig = JSON.stringify({
+			connected: this.connected,
+			state: this.state.state,
+			display: this.state.display,
+			version: this.state.version,
+			book: this.state.book,
+			chapter: this.state.chapter,
+			verse: this.state.verse,
+			verseText: this.state.verseText,
+			verseCount: this.state.verseCount,
+			can: this.state.can,
+			tskKey: this.tsk.lastKey,
+			tskPinned: this.tsk.pinned,
+			historyLen: this.history.length,
+		})
+		if (sig !== this.lastStateSignature) {
+			this.lastStateSignature = sig
+			this.stateRev++
+			this.setVariableValues(getVariableValues(this))
+			this.checkFeedbacks()
+		}
 	}
 
 	updatePickerUI() {

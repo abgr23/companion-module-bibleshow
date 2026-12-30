@@ -2,6 +2,18 @@
 
 All notable changes to **companion-module-bibleshow** are documented here.
 
+## [1.5.0] - 2026-12-31
+
+### Added
+- **BibleShow HTTP API v1 (`28282`) patterns adapted strictly for what works on port `8282`**:
+  - **USFM 3-letter book codes** (`GEN`, `EXO`, ..., `LUK`, `JHN`, ..., `REV`) in `src/books.js` — accepted by `resolveBookNumber()` / `parseReference()` (e.g. `JHN 3:16`, `1CO 13:4`) and exposed as `$(bibleshow:book_usfm)`.
+  - **Unified `display` & `autoplay` variables**: `$(bibleshow:display)` (`live` / `frozen` / `playing` / `hidden`) and `$(bibleshow:autoplay)` (`true` / `false`).
+  - **Capability flags (`can.*`)**: `$(bibleshow:can_show)`, `can_hide`, `can_freeze`, `can_prev_verse`, `can_next_verse`, `can_prev_chapter`, `can_next_chapter` computed from live `8282` state, footer disabled flags, and 66-book bounds — plus `can_action` and `autoplay_active` feedbacks.
+  - **Distinct `selected_ref` vs `live_ref` variables**: `$(bibleshow:live_ref)` stays blank when hidden.
+  - **Diff-only updates & `state_rev` counter**: Only pushes `setVariableValues` / `checkFeedbacks` to Companion when state actually changes (mirrors API v1 SSE `rev` pattern).
+  - **Single-flight HTTP request queue & 5 s timeout**: Serializes requests to protect BibleShow's UI thread and maps HTTP `403` / `421` / `429` / `503` to clear log messages.
+- Intentionally excluded API v1-only endpoints that do not exist on port `8282` (PIN auth, MCP header, SSE `/events`, JPEG `/preview`, parallel `set-versions`, `/catalog`, `/display1..4`).
+
 ## [1.4.5] - 2026-12-31
 
 ### Changed
