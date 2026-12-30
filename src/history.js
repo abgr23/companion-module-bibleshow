@@ -142,7 +142,7 @@ function getHistorySlotInfo(instance, slotIndex, formatBookLabel, adjustFontSize
 		empty: false,
 		item,
 		text,
-		size: adjustFontSize(instance, 'auto'),
+		size: wrapped ? 'auto' : adjustFontSize(instance, '14'),
 		bgcolor,
 		color,
 	}

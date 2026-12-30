@@ -332,7 +332,8 @@ function getSlotInfo(instance, slotIndex) {
 	const refPrefix = formatBookLabel(instance, p.selectedBook)
 	const wrapped = snippet ? wrapSnippetLines(snippet, /[\u0B80-\u0BFF]/.test(snippet) ? 9 : 12) : ''
 	const text = wrapped ? `${refPrefix} ${p.selectedChapter}:${verse}\n${wrapped}` : String(verse)
-	const size = wrapped ? 'auto' : adjustFontSize(instance, 'auto')
+	// Keep plain verse numbers crisp & uniform (24pt); use 'auto' only for multi-line ref + text snippets
+	const size = wrapped ? 'auto' : adjustFontSize(instance, '24')
 
 	return {
 		empty: false,

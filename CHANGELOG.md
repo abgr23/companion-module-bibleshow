@@ -2,6 +2,16 @@
 
 All notable changes to **companion-module-bibleshow** are documented here.
 
+## [1.6.2] - 2026-12-31
+
+### Fixed
+- Restored crisp fixed font sizes for **plain** buttons so Companion's `auto` doesn't blow them up edge-to-edge:
+  - Plain chapter & verse numbers (`1`, `2`, `3`…): **`24`** (uniform & centered!)
+  - Plain History & TSK refs (when no text cached): **`14`**
+  - Books mode: **`18`**
+  - Multi-line **ref + verse text snippets**: **`auto`** (auto-shrinks to fit cleanly!)
+- Shortened page export names to **`BS Picker`**, **`BS History`**, and **`BS TSK`** so the `(0,0)` page indicator never wraps mid-word (`BibleSh / ow`).
+
 ## [1.6.1] - 2026-12-31
 
 ### Fixed

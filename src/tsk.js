@@ -118,7 +118,7 @@ function getTskSlotInfo(instance, slotIndex, formatBookLabel, adjustFontSize) {
 		empty: false,
 		ref,
 		text,
-		size: adjustFontSize(instance, 'auto'),
+		size: wrapped ? 'auto' : adjustFontSize(instance, '14'),
 		bgcolor,
 		color,
 	}

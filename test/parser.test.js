@@ -250,4 +250,9 @@ const hSnippetInfo = getHistorySlotInfo(
 assert.ok(hSnippetInfo.text.startsWith('John 3:16\nFor God so'))
 assert.strictEqual(hSnippetInfo.size, 'auto')
 
+// Plain verse number (no snippet cached) must stay crisp 24pt, NOT giant 'auto'
+const plainSlot1 = getSlotInfo({ ...snippetMock, picker: { ...snippetMock.picker, page: 0 } }, 1)
+assert.strictEqual(plainSlot1.text, '1')
+assert.strictEqual(plainSlot1.size, '24')
+
 console.log('All BibleShow parser tests passed!')
