@@ -2,6 +2,14 @@
 
 All notable changes to **companion-module-bibleshow** are documented here.
 
+## [1.6.3] - 2026-12-31
+
+### Changed
+- **Companion v5 native button sizing with "Shrink to fit" enabled (`fontsizeAllowShrink: true`)**:
+  - Updated all buttons on Pages `31` (`BS Picker`), `32` (`BS History`), and `33` (`BS TSK`) to Companion v5 `button-layered` format with tuned percentage font sizes (`30%` / `34%` / `38%`) and **"Shrink to fit" ticked** on every button's text layer.
+  - Updated `picker_slot`, `history_slot`, and `tsk_slot` feedbacks in `src/feedbacks.js` to omit `size` when `fontOffset === 0`, so dynamic updates never overwrite the button's `fontsize` or untick "Shrink to fit". (Manual `btn_font_increase`/`btn_font_decrease` stepping still overrides `size` when non-zero.)
+- **Consolidated into ONE single config file**: Replaced the 3 separate page exports with **`BibleShow5-XL-AllPages.companionconfig`** (`version: 14`, `type: 'full'`), containing Pages `31`, `32`, and `33` plus the `bibleshow` connection template (select only Pages 31–33 and the `bibleshow` connection on import).
+
 ## [1.6.2] - 2026-12-31
 
 ### Fixed

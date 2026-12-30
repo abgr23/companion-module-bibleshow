@@ -178,12 +178,14 @@ function getFeedbacks(instance) {
 			],
 			callback: (feedback) => {
 				const info = getSlotInfo(instance, Number(feedback.options.slot) || 1)
-				return {
+				const out = {
 					text: info.text,
-					size: info.size,
 					color: info.color,
 					bgcolor: info.bgcolor,
 				}
+				// Preserve button fontsize & "Shrink to fit" (Companion v5) unless user adjusted fontOffset
+				if (Number(instance.fontOffset) !== 0) out.size = info.size
+				return out
 			},
 		},
 
@@ -242,12 +244,14 @@ function getFeedbacks(instance) {
 					formatBookLabel,
 					adjustFontSize
 				)
-				return {
+				const out = {
 					text: info.text,
-					size: info.size,
 					color: info.color,
 					bgcolor: info.bgcolor,
 				}
+				// Preserve button fontsize & "Shrink to fit" (Companion v5) unless user adjusted fontOffset
+				if (Number(instance.fontOffset) !== 0) out.size = info.size
+				return out
 			},
 		},
 
@@ -283,12 +287,14 @@ function getFeedbacks(instance) {
 					formatBookLabel,
 					adjustFontSize
 				)
-				return {
+				const out = {
 					text: info.text,
-					size: info.size,
 					color: info.color,
 					bgcolor: info.bgcolor,
 				}
+				// Preserve button fontsize & "Shrink to fit" (Companion v5) unless user adjusted fontOffset
+				if (Number(instance.fontOffset) !== 0) out.size = info.size
+				return out
 			},
 		},
 		tsk_pinned: {

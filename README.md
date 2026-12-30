@@ -2,24 +2,22 @@
 
 Controls **BibleShow 5** via its built-in HTTP remote control server (default port `8282`). Designed for offline installation on a NAS (Docker or native Companion) with **3 ready-to-import Stream Deck XL (8 × 4) button pages**.
 
-See [CHANGELOG.md](CHANGELOG.md) for full version history (`v1.0.0` → `v1.1.0` → `v1.2.0`).
+See [CHANGELOG.md](CHANGELOG.md) for full version history (`v1.0.0` → `v1.6.3`).
 
-## Features (v1.2.0)
+## Features (v1.6.3)
 
-- **Page 1 — Dynamic Book → Chapter → Verse Picker**: Browse all 66 books (BibleShow category colors, exact 1,189 chapters and 31,102 verses) **without interrupting the live verse on screen**. Toggle **Tap Mode** between **LIVE** (`shw`) and **PRV** (`prv`).
-- **Page 2 — Verse History & Font Controls**: Auto-tracks up to 140 recently viewed/displayed verses (deduplicated, newest first), with **Save History**, **Clear**, **+ Add to History**, and **A+ / A-** Stream Deck button font size controls.
-  - *Note: BibleShow 5 has no HTTP endpoint or hotkey for its projector output font size; `A+` / `A-` adjusts the Stream Deck button font size.*
-- **Page 3 — Offline TSK Cross-References**: Bundled **Treasury of Scripture Knowledge** database (332,150 highest-voted cross-references across 29,364 verses, up to 28 per verse) runs **100% offline** inside `bibleshow-1.2.0.tgz`.
+- **Page 31 (`BS Picker`) — Dynamic Book → Chapter → Verse Picker**: Browse all 66 books (BibleShow category colors, exact 1,189 chapters and 31,102 verses) **without interrupting the live verse on screen**. Toggle **Tap Mode** between **LIVE** (`shw`) and **PRV** (`prv`). Shows **reference + short verse snippet** on visited chapters.
+- **Page 32 (`BS History`) — Verse History & Font Controls**: Auto-tracks up to 140 recently viewed/displayed verses (deduplicated, newest first, saved with snippets), with **Save History**, **Clear**, **+ Add to History**, and Verse Font **A+ / A-** controls (via optional `bridge/BibleShow-FontBridge.ps1`).
+- **Page 33 (`BS TSK`) — Offline TSK Cross-References**: Bundled **Treasury of Scripture Knowledge** database (332,150 highest-voted cross-references across 29,364 verses, up to 28 per verse) runs **100% offline** inside `bibleshow-1.6.3.tgz`. Short-press previews (`prv`) and auto-pins source verse; long-press (`500 ms`) sends live (`shw`).
+- **Companion v5 "Shrink to fit" Ready**: All buttons in `BibleShow5-XL-AllPages.companionconfig` use tuned percentage font sizes (`30%` / `34%` / `38%`) with **`fontsizeAllowShrink: true` (Shrink to fit)** ticked, and slot feedbacks preserve it on every dynamic update.
 - **Tamil & English Book Names**: Shows BibleShow 5's exact Tamil abbreviations (`ஆதி`, `சங்`, `லூக்`, `யோவா`, `வெளிப்`, etc.) for `TAM` and English abbreviations for `KJV` (configurable in settings: `Auto` / `Always English` / `Always Tamil`).
-- **Live Display & Navigation**: Show Live (`shw`), Preview (`prv`), Freeze (`frz`), Hide/Clear (`hid`), Toggle Show/Hide, Add to Program (`add`), Next/Previous Verse & Chapter, Switch/Cycle Version (`TAM` ↔ `KJV`), Freeform Reference Parser (`John 3:16`, `1 Cor 13:4`, `43:3:16`, `TAM:42:17:1`).
+- **Live Display & Navigation**: Show Live (`shw`), Preview (`prv`), Freeze (`frz`), Hide/Clear (`hid`), Toggle Show/Hide, Add to Program (`add`), Next/Previous Verse & Chapter, Switch/Cycle Version (`TAM` ↔ `KJV`), Freeform Reference Parser (`John 3:16`, `JHN 3:16`, `1 Cor 13:4`, `43:3:16`, `TAM:42:17:1`), plus API v1-inspired `display`, `autoplay`, `can.*`, and `live_ref` variables.
 
 ## Offline Installation (NAS / Docker)
 
-1. In **Bitfocus Companion → Modules → Import module package**, upload **`bibleshow-1.2.0.tgz`**.
-2. In **Buttons → Import / Export → Import**, import the 3 Stream Deck XL pages (map `bibleshow` to your existing connection):
-   - **`BibleShow5-XL-Page1-Picker.companionconfig`** — Book → Chapter → Verse Picker
-   - **`BibleShow5-XL-Page2-History.companionconfig`** — Verse History, Save/Clear & Font+ / Font-
-   - **`BibleShow5-XL-Page3-TSK.companionconfig`** — Offline TSK Cross-References
+1. In **Bitfocus Companion → Modules → Import module package**, upload **`bibleshow-1.6.3.tgz`**.
+2. In **Buttons → Import / Export → Import**, upload the **single config file**:
+   - **`BibleShow5-XL-AllPages.companionconfig`** — contains all 3 Stream Deck XL pages (**`31`: `BS Picker`**, **`32`: `BS History`**, **`33`: `BS TSK`**) and the `bibleshow` connection template. Select only those pages and map `bibleshow` to your existing connection (so your other pages remain untouched).
 3. In the **BibleShow** connection settings:
    - Enable **Remote Access** in BibleShow 5 (default port `8282`).
    - Enter the BibleShow PC's LAN IP address and port `8282` (allow inbound TCP `8282` in Windows Firewall).

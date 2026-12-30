@@ -255,4 +255,28 @@ const plainSlot1 = getSlotInfo({ ...snippetMock, picker: { ...snippetMock.picker
 assert.strictEqual(plainSlot1.text, '1')
 assert.strictEqual(plainSlot1.size, '24')
 
+// 14. Verify advanced feedbacks omit `size` when fontOffset === 0 (preserves Companion v5 Shrink to fit)
+const { getFeedbacks } = require('../src/feedbacks')
+const fbInst = {
+	config: { labelLanguage: 'english', showVerseText: true, snippetLength: 24 },
+	state: { version: 'KJV', book: 43, chapter: 3, verse: 16, verseCount: 36, state: 'showing' },
+	picker: { mode: 'verses', page: 0, selectedBook: 43, selectedChapter: 3, tapMode: 'shw' },
+	history: histWithText,
+	historyPage: 0,
+	currentTskRefs: refs,
+	tsk: { page: 0 },
+	availableVersions: ['KJV', 'TAM'],
+	verseTextCache: snippetCache,
+	fontOffset: 0,
+}
+const fbs0 = getFeedbacks(fbInst)
+assert.strictEqual('size' in fbs0.picker_slot.callback({ options: { slot: 1 } }), false)
+assert.strictEqual('size' in fbs0.history_slot.callback({ options: { slot: 1 } }), false)
+assert.strictEqual('size' in fbs0.tsk_slot.callback({ options: { slot: 1 } }), false)
+fbInst.fontOffset = 1
+const fbs1 = getFeedbacks(fbInst)
+assert.strictEqual('size' in fbs1.picker_slot.callback({ options: { slot: 1 } }), true)
+assert.strictEqual('size' in fbs1.history_slot.callback({ options: { slot: 1 } }), true)
+assert.strictEqual('size' in fbs1.tsk_slot.callback({ options: { slot: 1 } }), true)
+
 console.log('All BibleShow parser tests passed!')
