@@ -1,0 +1,329 @@
+'use strict'
+
+const { combineRgb } = require('@companion-module/base')
+
+function getPresets(instance) {
+	const presets = {
+		// Navigation
+		prev_verse: {
+			type: 'button',
+			category: 'Navigation',
+			name: 'Previous Verse',
+			style: {
+				text: '▲\nPREV\nVERSE',
+				size: '14',
+				color: combineRgb(255, 255, 255),
+				bgcolor: combineRgb(0, 102, 102),
+			},
+			steps: [{ down: [{ actionId: 'prev_verse', options: {} }], up: [] }],
+			feedbacks: [],
+		},
+		next_verse: {
+			type: 'button',
+			category: 'Navigation',
+			name: 'Next Verse',
+			style: {
+				text: '▼\nNEXT\nVERSE',
+				size: '14',
+				color: combineRgb(255, 255, 255),
+				bgcolor: combineRgb(0, 102, 102),
+			},
+			steps: [{ down: [{ actionId: 'next_verse', options: {} }], up: [] }],
+			feedbacks: [],
+		},
+		prev_chapter: {
+			type: 'button',
+			category: 'Navigation',
+			name: 'Previous Chapter',
+			style: {
+				text: '◁\nPREV\nCH',
+				size: '14',
+				color: combineRgb(255, 255, 255),
+				bgcolor: combineRgb(85, 0, 102),
+			},
+			steps: [{ down: [{ actionId: 'prev_chapter', options: {} }], up: [] }],
+			feedbacks: [],
+		},
+		next_chapter: {
+			type: 'button',
+			category: 'Navigation',
+			name: 'Next Chapter',
+			style: {
+				text: '▷\nNEXT\nCH',
+				size: '14',
+				color: combineRgb(255, 255, 255),
+				bgcolor: combineRgb(85, 0, 102),
+			},
+			steps: [{ down: [{ actionId: 'next_chapter', options: {} }], up: [] }],
+			feedbacks: [],
+		},
+
+		// Live Control
+		toggle_live: {
+			type: 'button',
+			category: 'Live Control',
+			name: 'Show / Hide Toggle',
+			style: {
+				text: 'SHOW /\nHIDE',
+				size: '16',
+				color: combineRgb(255, 255, 255),
+				bgcolor: combineRgb(40, 40, 40),
+			},
+			steps: [{ down: [{ actionId: 'toggle_show_hide', options: {} }], up: [] }],
+			feedbacks: [
+				{
+					feedbackId: 'is_showing',
+					options: {},
+					style: {
+						text: 'LIVE\n(HIDE)',
+						bgcolor: combineRgb(200, 0, 0),
+						color: combineRgb(255, 255, 255),
+					},
+				},
+				{
+					feedbackId: 'is_frozen',
+					options: {},
+					style: {
+						text: 'FROZEN\n(HIDE)',
+						bgcolor: combineRgb(0, 140, 180),
+						color: combineRgb(255, 255, 255),
+					},
+				},
+			],
+		},
+		show_current: {
+			type: 'button',
+			category: 'Live Control',
+			name: 'Show Current Verse',
+			style: {
+				text: '✵\nSHOW\nLIVE',
+				size: '14',
+				color: combineRgb(0, 0, 0),
+				bgcolor: combineRgb(255, 210, 80),
+			},
+			steps: [{ down: [{ actionId: 'show_current', options: {} }], up: [] }],
+			feedbacks: [
+				{
+					feedbackId: 'is_showing',
+					options: {},
+					style: {
+						bgcolor: combineRgb(200, 0, 0),
+						color: combineRgb(255, 255, 255),
+					},
+				},
+			],
+		},
+		freeze_current: {
+			type: 'button',
+			category: 'Live Control',
+			name: 'Freeze Current Verse',
+			style: {
+				text: '❄\nFREEZE',
+				size: '14',
+				color: combineRgb(255, 255, 255),
+				bgcolor: combineRgb(0, 90, 120),
+			},
+			steps: [{ down: [{ actionId: 'freeze_current', options: {} }], up: [] }],
+			feedbacks: [
+				{
+					feedbackId: 'is_frozen',
+					options: {},
+					style: {
+						bgcolor: combineRgb(0, 180, 220),
+						color: combineRgb(0, 0, 0),
+					},
+				},
+			],
+		},
+		hide_live: {
+			type: 'button',
+			category: 'Live Control',
+			name: 'Hide / Clear Live',
+			style: {
+				text: '✕\nHIDE\nLIVE',
+				size: '14',
+				color: combineRgb(255, 255, 255),
+				bgcolor: combineRgb(130, 0, 0),
+			},
+			steps: [{ down: [{ actionId: 'hide', options: {} }], up: [] }],
+			feedbacks: [],
+		},
+		preview_current: {
+			type: 'button',
+			category: 'Live Control',
+			name: 'Preview Current',
+			style: {
+				text: 'PREVIEW',
+				size: '14',
+				color: combineRgb(255, 255, 255),
+				bgcolor: combineRgb(0, 100, 40),
+			},
+			steps: [{ down: [{ actionId: 'preview_current', options: {} }], up: [] }],
+			feedbacks: [
+				{
+					feedbackId: 'is_preview',
+					options: {},
+					style: {
+						bgcolor: combineRgb(0, 170, 60),
+						color: combineRgb(255, 255, 255),
+					},
+				},
+			],
+		},
+		add_current: {
+			type: 'button',
+			category: 'Live Control',
+			name: 'Add Current to Program',
+			style: {
+				text: '+ ADD\nPROG',
+				size: '14',
+				color: combineRgb(255, 255, 255),
+				bgcolor: combineRgb(60, 60, 110),
+			},
+			steps: [{ down: [{ actionId: 'add_verse', options: { useCurrent: true } }], up: [] }],
+			feedbacks: [],
+		},
+		refresh: {
+			type: 'button',
+			category: 'Live Control',
+			name: 'Refresh State',
+			style: {
+				text: '↻\nSYNC',
+				size: '14',
+				color: combineRgb(255, 255, 255),
+				bgcolor: combineRgb(50, 50, 50),
+			},
+			steps: [{ down: [{ actionId: 'refresh', options: {} }], up: [] }],
+			feedbacks: [],
+		},
+
+		// Status readout
+		status_readout: {
+			type: 'button',
+			category: 'Status',
+			name: 'Current Reference Readout',
+			style: {
+				text: '$(bibleshow:book_abbr) $(bibleshow:chapter):$(bibleshow:verse)\n($(bibleshow:version))',
+				size: '14',
+				color: combineRgb(255, 255, 255),
+				bgcolor: combineRgb(35, 35, 35),
+			},
+			steps: [{ down: [{ actionId: 'toggle_show_hide', options: {} }], up: [] }],
+			feedbacks: [
+				{
+					feedbackId: 'is_showing',
+					options: {},
+					style: { bgcolor: combineRgb(190, 0, 0), color: combineRgb(255, 255, 255) },
+				},
+				{
+					feedbackId: 'is_preview',
+					options: {},
+					style: { bgcolor: combineRgb(0, 120, 50), color: combineRgb(255, 255, 255) },
+				},
+				{
+					feedbackId: 'is_frozen',
+					options: {},
+					style: { bgcolor: combineRgb(0, 140, 180), color: combineRgb(255, 255, 255) },
+				},
+				{
+					feedbackId: 'is_playing',
+					options: {},
+					style: { bgcolor: combineRgb(140, 0, 160), color: combineRgb(255, 255, 255) },
+				},
+			],
+		},
+
+		// Versions
+		cycle_version: {
+			type: 'button',
+			category: 'Versions',
+			name: 'Cycle Bible Version',
+			style: {
+				text: 'VER:\n$(bibleshow:version)',
+				size: '16',
+				color: combineRgb(255, 255, 255),
+				bgcolor: combineRgb(0, 70, 140),
+			},
+			steps: [{ down: [{ actionId: 'cycle_version', options: { mode: 'keep' } }], up: [] }],
+			feedbacks: [],
+		},
+
+		// Quick Verses examples
+		quick_john_3_16: {
+			type: 'button',
+			category: 'Quick Verses',
+			name: 'Show John 3:16',
+			style: {
+				text: 'John\n3:16',
+				size: '18',
+				color: combineRgb(255, 255, 255),
+				bgcolor: combineRgb(30, 50, 90),
+			},
+			steps: [
+				{
+					down: [{ actionId: 'show_verse', options: { version: '', book: 43, chapter: '3', verse: '16' } }],
+					up: [],
+				},
+			],
+			feedbacks: [
+				{
+					feedbackId: 'active_reference',
+					options: { book: 43, chapter: 3, verse: 16, stateFilter: 'showing' },
+					style: { bgcolor: combineRgb(200, 0, 0), color: combineRgb(255, 255, 255) },
+				},
+			],
+		},
+		quick_psalm_23_1: {
+			type: 'button',
+			category: 'Quick Verses',
+			name: 'Show Psalm 23:1',
+			style: {
+				text: 'Psalm\n23:1',
+				size: '18',
+				color: combineRgb(255, 255, 255),
+				bgcolor: combineRgb(30, 50, 90),
+			},
+			steps: [
+				{
+					down: [{ actionId: 'show_verse', options: { version: '', book: 19, chapter: '23', verse: '1' } }],
+					up: [],
+				},
+			],
+			feedbacks: [
+				{
+					feedbackId: 'active_reference',
+					options: { book: 19, chapter: 23, verse: 1, stateFilter: 'showing' },
+					style: { bgcolor: combineRgb(200, 0, 0), color: combineRgb(255, 255, 255) },
+				},
+			],
+		},
+	}
+
+	const versions = instance.availableVersions.length > 0 ? instance.availableVersions : ['KJV', 'TAM']
+	for (const ver of versions) {
+		const safeId = ver.toLowerCase().replace(/[^a-z0-9_]/g, '_')
+		presets[`version_${safeId}`] = {
+			type: 'button',
+			category: 'Versions',
+			name: `Switch to ${ver}`,
+			style: {
+				text: ver,
+				size: '18',
+				color: combineRgb(255, 255, 255),
+				bgcolor: combineRgb(45, 45, 70),
+			},
+			steps: [{ down: [{ actionId: 'set_version', options: { version: ver, mode: 'keep' } }], up: [] }],
+			feedbacks: [
+				{
+					feedbackId: 'active_version',
+					options: { version: ver },
+					style: { bgcolor: combineRgb(0, 102, 204), color: combineRgb(255, 255, 255) },
+				},
+			],
+		}
+	}
+
+	return presets
+}
+
+module.exports = { getPresets }

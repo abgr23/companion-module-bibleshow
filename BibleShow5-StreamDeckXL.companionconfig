@@ -1,0 +1,2024 @@
+{
+  "version": 6,
+  "type": "page",
+  "oldPageNumber": 1,
+  "page": {
+    "name": "BibleShow 5 XL",
+    "controls": {
+      "0": {
+        "0": {
+          "type": "pageup"
+        },
+        "1": {
+          "type": "button",
+          "options": {
+            "rotaryActions": false,
+            "stepAutoProgress": true
+          },
+          "style": {
+            "text": "$(bibleshow:book_abbr)\n$(bibleshow:chapter):$(bibleshow:verse)\n($(bibleshow:version))",
+            "textExpression": false,
+            "size": "14",
+            "alignment": "center:center",
+            "pngalignment": "center:center",
+            "color": 16777215,
+            "bgcolor": 2631720,
+            "show_topbar": "default",
+            "png64": null
+          },
+          "feedbacks": [
+            {
+              "id": "fb_002_cf287c",
+              "instance_id": "bibleshow_xl_1",
+              "type": "is_showing",
+              "options": {},
+              "isInverted": false,
+              "style": {
+                "bgcolor": 12779520,
+                "color": 16777215
+              }
+            },
+            {
+              "id": "fb_003_6c8a37",
+              "instance_id": "bibleshow_xl_1",
+              "type": "is_frozen",
+              "options": {},
+              "isInverted": false,
+              "style": {
+                "bgcolor": 37305,
+                "color": 16777215
+              }
+            },
+            {
+              "id": "fb_004_674c7b",
+              "instance_id": "bibleshow_xl_1",
+              "type": "is_preview",
+              "options": {},
+              "isInverted": false,
+              "style": {
+                "bgcolor": 32055,
+                "color": 16777215
+              }
+            },
+            {
+              "id": "fb_005_88e2a5",
+              "instance_id": "bibleshow_xl_1",
+              "type": "is_playing",
+              "options": {},
+              "isInverted": false,
+              "style": {
+                "bgcolor": 9175200,
+                "color": 16777215
+              }
+            }
+          ],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "id": "act_001_61df87",
+                    "instance": "bibleshow_xl_1",
+                    "action": "toggle_show_hide",
+                    "options": {}
+                  }
+                ],
+                "up": []
+              },
+              "options": {
+                "runWhileHeld": []
+              }
+            }
+          }
+        },
+        "2": {
+          "type": "button",
+          "options": {
+            "rotaryActions": false,
+            "stepAutoProgress": true
+          },
+          "style": {
+            "text": "SHOW /\nHIDE",
+            "textExpression": false,
+            "size": "16",
+            "alignment": "center:center",
+            "pngalignment": "center:center",
+            "color": 16777215,
+            "bgcolor": 3947580,
+            "show_topbar": "default",
+            "png64": null
+          },
+          "feedbacks": [
+            {
+              "id": "fb_007_dd6663",
+              "instance_id": "bibleshow_xl_1",
+              "type": "is_showing",
+              "options": {},
+              "isInverted": false,
+              "style": {
+                "text": "LIVE\n(HIDE)",
+                "bgcolor": 13107200,
+                "color": 16777215
+              }
+            },
+            {
+              "id": "fb_008_dac6ba",
+              "instance_id": "bibleshow_xl_1",
+              "type": "is_frozen",
+              "options": {},
+              "isInverted": false,
+              "style": {
+                "text": "FROZEN\n(HIDE)",
+                "bgcolor": 37305,
+                "color": 16777215
+              }
+            }
+          ],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "id": "act_006_b833d1",
+                    "instance": "bibleshow_xl_1",
+                    "action": "toggle_show_hide",
+                    "options": {}
+                  }
+                ],
+                "up": []
+              },
+              "options": {
+                "runWhileHeld": []
+              }
+            }
+          }
+        },
+        "3": {
+          "type": "button",
+          "options": {
+            "rotaryActions": false,
+            "stepAutoProgress": true
+          },
+          "style": {
+            "text": "✵\nSHOW\nLIVE",
+            "textExpression": false,
+            "size": "14",
+            "alignment": "center:center",
+            "pngalignment": "center:center",
+            "color": 0,
+            "bgcolor": 16765520,
+            "show_topbar": "default",
+            "png64": null
+          },
+          "feedbacks": [
+            {
+              "id": "fb_010_2f6fb4",
+              "instance_id": "bibleshow_xl_1",
+              "type": "is_showing",
+              "options": {},
+              "isInverted": false,
+              "style": {
+                "bgcolor": 13107200,
+                "color": 16777215
+              }
+            }
+          ],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "id": "act_009_4e2c46",
+                    "instance": "bibleshow_xl_1",
+                    "action": "show_current",
+                    "options": {}
+                  }
+                ],
+                "up": []
+              },
+              "options": {
+                "runWhileHeld": []
+              }
+            }
+          }
+        },
+        "4": {
+          "type": "button",
+          "options": {
+            "rotaryActions": false,
+            "stepAutoProgress": true
+          },
+          "style": {
+            "text": "❄\nFREEZE",
+            "textExpression": false,
+            "size": "14",
+            "alignment": "center:center",
+            "pngalignment": "center:center",
+            "color": 16777215,
+            "bgcolor": 23165,
+            "show_topbar": "default",
+            "png64": null
+          },
+          "feedbacks": [
+            {
+              "id": "fb_012_c2e22d",
+              "instance_id": "bibleshow_xl_1",
+              "type": "is_frozen",
+              "options": {},
+              "isInverted": false,
+              "style": {
+                "bgcolor": 48870,
+                "color": 0
+              }
+            }
+          ],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "id": "act_011_3ddd19",
+                    "instance": "bibleshow_xl_1",
+                    "action": "freeze_current",
+                    "options": {}
+                  }
+                ],
+                "up": []
+              },
+              "options": {
+                "runWhileHeld": []
+              }
+            }
+          }
+        },
+        "5": {
+          "type": "button",
+          "options": {
+            "rotaryActions": false,
+            "stepAutoProgress": true
+          },
+          "style": {
+            "text": "PREVIEW",
+            "textExpression": false,
+            "size": "14",
+            "alignment": "center:center",
+            "pngalignment": "center:center",
+            "color": 16777215,
+            "bgcolor": 24360,
+            "show_topbar": "default",
+            "png64": null
+          },
+          "feedbacks": [
+            {
+              "id": "fb_014_7d1c31",
+              "instance_id": "bibleshow_xl_1",
+              "type": "is_preview",
+              "options": {},
+              "isInverted": false,
+              "style": {
+                "bgcolor": 42305,
+                "color": 16777215
+              }
+            }
+          ],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "id": "act_013_8d34e2",
+                    "instance": "bibleshow_xl_1",
+                    "action": "preview_current",
+                    "options": {}
+                  }
+                ],
+                "up": []
+              },
+              "options": {
+                "runWhileHeld": []
+              }
+            }
+          }
+        },
+        "6": {
+          "type": "button",
+          "options": {
+            "rotaryActions": false,
+            "stepAutoProgress": true
+          },
+          "style": {
+            "text": "✕\nHIDE\nLIVE",
+            "textExpression": false,
+            "size": "14",
+            "alignment": "center:center",
+            "pngalignment": "center:center",
+            "color": 16777215,
+            "bgcolor": 9175040,
+            "show_topbar": "default",
+            "png64": null
+          },
+          "feedbacks": [],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "id": "act_015_c75e73",
+                    "instance": "bibleshow_xl_1",
+                    "action": "hide",
+                    "options": {}
+                  }
+                ],
+                "up": []
+              },
+              "options": {
+                "runWhileHeld": []
+              }
+            }
+          }
+        },
+        "7": {
+          "type": "button",
+          "options": {
+            "rotaryActions": false,
+            "stepAutoProgress": true
+          },
+          "style": {
+            "text": "+ ADD\nPROG",
+            "textExpression": false,
+            "size": "14",
+            "alignment": "center:center",
+            "pngalignment": "center:center",
+            "color": 16777215,
+            "bgcolor": 4274035,
+            "show_topbar": "default",
+            "png64": null
+          },
+          "feedbacks": [],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "id": "act_016_fe237f",
+                    "instance": "bibleshow_xl_1",
+                    "action": "add_verse",
+                    "options": {
+                      "useCurrent": true
+                    }
+                  }
+                ],
+                "up": []
+              },
+              "options": {
+                "runWhileHeld": []
+              }
+            }
+          }
+        }
+      },
+      "1": {
+        "0": {
+          "type": "pagenum"
+        },
+        "1": {
+          "type": "button",
+          "options": {
+            "rotaryActions": false,
+            "stepAutoProgress": true
+          },
+          "style": {
+            "text": "◁\nPREV\nCH",
+            "textExpression": false,
+            "size": "14",
+            "alignment": "center:center",
+            "pngalignment": "center:center",
+            "color": 16777215,
+            "bgcolor": 5898350,
+            "show_topbar": "default",
+            "png64": null
+          },
+          "feedbacks": [],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "id": "act_017_78b2aa",
+                    "instance": "bibleshow_xl_1",
+                    "action": "prev_chapter",
+                    "options": {}
+                  }
+                ],
+                "up": []
+              },
+              "options": {
+                "runWhileHeld": []
+              }
+            }
+          }
+        },
+        "2": {
+          "type": "button",
+          "options": {
+            "rotaryActions": false,
+            "stepAutoProgress": true
+          },
+          "style": {
+            "text": "▲\nPREV\nVERSE",
+            "textExpression": false,
+            "size": "14",
+            "alignment": "center:center",
+            "pngalignment": "center:center",
+            "color": 16777215,
+            "bgcolor": 26985,
+            "show_topbar": "default",
+            "png64": null
+          },
+          "feedbacks": [],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "id": "act_018_e99427",
+                    "instance": "bibleshow_xl_1",
+                    "action": "prev_verse",
+                    "options": {}
+                  }
+                ],
+                "up": []
+              },
+              "options": {
+                "runWhileHeld": []
+              }
+            }
+          }
+        },
+        "3": {
+          "type": "button",
+          "options": {
+            "rotaryActions": false,
+            "stepAutoProgress": true
+          },
+          "style": {
+            "text": "▼\nNEXT\nVERSE",
+            "textExpression": false,
+            "size": "14",
+            "alignment": "center:center",
+            "pngalignment": "center:center",
+            "color": 16777215,
+            "bgcolor": 26985,
+            "show_topbar": "default",
+            "png64": null
+          },
+          "feedbacks": [],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "id": "act_019_35851c",
+                    "instance": "bibleshow_xl_1",
+                    "action": "next_verse",
+                    "options": {}
+                  }
+                ],
+                "up": []
+              },
+              "options": {
+                "runWhileHeld": []
+              }
+            }
+          }
+        },
+        "4": {
+          "type": "button",
+          "options": {
+            "rotaryActions": false,
+            "stepAutoProgress": true
+          },
+          "style": {
+            "text": "▷\nNEXT\nCH",
+            "textExpression": false,
+            "size": "14",
+            "alignment": "center:center",
+            "pngalignment": "center:center",
+            "color": 16777215,
+            "bgcolor": 5898350,
+            "show_topbar": "default",
+            "png64": null
+          },
+          "feedbacks": [],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "id": "act_020_df7033",
+                    "instance": "bibleshow_xl_1",
+                    "action": "next_chapter",
+                    "options": {}
+                  }
+                ],
+                "up": []
+              },
+              "options": {
+                "runWhileHeld": []
+              }
+            }
+          }
+        },
+        "5": {
+          "type": "button",
+          "options": {
+            "rotaryActions": false,
+            "stepAutoProgress": true
+          },
+          "style": {
+            "text": "TAM\nதமிழ்",
+            "textExpression": false,
+            "size": "16",
+            "alignment": "center:center",
+            "pngalignment": "center:center",
+            "color": 16777215,
+            "bgcolor": 2960715,
+            "show_topbar": "default",
+            "png64": null
+          },
+          "feedbacks": [
+            {
+              "id": "fb_022_08edb0",
+              "instance_id": "bibleshow_xl_1",
+              "type": "active_version",
+              "options": {
+                "version": "TAM"
+              },
+              "isInverted": false,
+              "style": {
+                "bgcolor": 26316,
+                "color": 16777215
+              }
+            }
+          ],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "id": "act_021_e6382e",
+                    "instance": "bibleshow_xl_1",
+                    "action": "set_version",
+                    "options": {
+                      "version": "TAM",
+                      "mode": "keep"
+                    }
+                  }
+                ],
+                "up": []
+              },
+              "options": {
+                "runWhileHeld": []
+              }
+            }
+          }
+        },
+        "6": {
+          "type": "button",
+          "options": {
+            "rotaryActions": false,
+            "stepAutoProgress": true
+          },
+          "style": {
+            "text": "KJV\nENG",
+            "textExpression": false,
+            "size": "16",
+            "alignment": "center:center",
+            "pngalignment": "center:center",
+            "color": 16777215,
+            "bgcolor": 2960715,
+            "show_topbar": "default",
+            "png64": null
+          },
+          "feedbacks": [
+            {
+              "id": "fb_024_1665f9",
+              "instance_id": "bibleshow_xl_1",
+              "type": "active_version",
+              "options": {
+                "version": "KJV"
+              },
+              "isInverted": false,
+              "style": {
+                "bgcolor": 26316,
+                "color": 16777215
+              }
+            }
+          ],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "id": "act_023_ebf7a7",
+                    "instance": "bibleshow_xl_1",
+                    "action": "set_version",
+                    "options": {
+                      "version": "KJV",
+                      "mode": "keep"
+                    }
+                  }
+                ],
+                "up": []
+              },
+              "options": {
+                "runWhileHeld": []
+              }
+            }
+          }
+        },
+        "7": {
+          "type": "button",
+          "options": {
+            "rotaryActions": false,
+            "stepAutoProgress": true
+          },
+          "style": {
+            "text": "CYCLE\n$(bibleshow:version)",
+            "textExpression": false,
+            "size": "14",
+            "alignment": "center:center",
+            "pngalignment": "center:center",
+            "color": 16777215,
+            "bgcolor": 18060,
+            "show_topbar": "default",
+            "png64": null
+          },
+          "feedbacks": [],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "id": "act_025_be8a07",
+                    "instance": "bibleshow_xl_1",
+                    "action": "cycle_version",
+                    "options": {
+                      "mode": "keep"
+                    }
+                  }
+                ],
+                "up": []
+              },
+              "options": {
+                "runWhileHeld": []
+              }
+            }
+          }
+        }
+      },
+      "2": {
+        "0": {
+          "type": "pagedown"
+        },
+        "1": {
+          "type": "button",
+          "options": {
+            "rotaryActions": false,
+            "stepAutoProgress": true
+          },
+          "style": {
+            "text": "Gen\n1:1",
+            "textExpression": false,
+            "size": "16",
+            "alignment": "center:center",
+            "pngalignment": "center:center",
+            "color": 16777215,
+            "bgcolor": 2113076,
+            "show_topbar": "default",
+            "png64": null
+          },
+          "feedbacks": [
+            {
+              "id": "fb_027_f269f7",
+              "instance_id": "bibleshow_xl_1",
+              "type": "active_reference",
+              "options": {
+                "book": 1,
+                "chapter": 1,
+                "verse": 1,
+                "stateFilter": "showing"
+              },
+              "isInverted": false,
+              "style": {
+                "bgcolor": 13107200,
+                "color": 16777215
+              }
+            },
+            {
+              "id": "fb_028_fbcffc",
+              "instance_id": "bibleshow_xl_1",
+              "type": "active_reference",
+              "options": {
+                "book": 1,
+                "chapter": 1,
+                "verse": 1,
+                "stateFilter": "frozen"
+              },
+              "isInverted": false,
+              "style": {
+                "bgcolor": 38590,
+                "color": 16777215
+              }
+            },
+            {
+              "id": "fb_029_4ee48f",
+              "instance_id": "bibleshow_xl_1",
+              "type": "active_reference",
+              "options": {
+                "book": 1,
+                "chapter": 1,
+                "verse": 1,
+                "stateFilter": "preview"
+              },
+              "isInverted": false,
+              "style": {
+                "bgcolor": 30770,
+                "color": 16777215
+              }
+            }
+          ],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "id": "act_026_e2afc7",
+                    "instance": "bibleshow_xl_1",
+                    "action": "show_verse",
+                    "options": {
+                      "version": "",
+                      "book": 1,
+                      "chapter": "1",
+                      "verse": "1"
+                    }
+                  }
+                ],
+                "up": []
+              },
+              "options": {
+                "runWhileHeld": []
+              }
+            }
+          }
+        },
+        "2": {
+          "type": "button",
+          "options": {
+            "rotaryActions": false,
+            "stepAutoProgress": true
+          },
+          "style": {
+            "text": "Psalm\n23:1",
+            "textExpression": false,
+            "size": "16",
+            "alignment": "center:center",
+            "pngalignment": "center:center",
+            "color": 16777215,
+            "bgcolor": 2113076,
+            "show_topbar": "default",
+            "png64": null
+          },
+          "feedbacks": [
+            {
+              "id": "fb_031_99e481",
+              "instance_id": "bibleshow_xl_1",
+              "type": "active_reference",
+              "options": {
+                "book": 19,
+                "chapter": 23,
+                "verse": 1,
+                "stateFilter": "showing"
+              },
+              "isInverted": false,
+              "style": {
+                "bgcolor": 13107200,
+                "color": 16777215
+              }
+            },
+            {
+              "id": "fb_032_43927f",
+              "instance_id": "bibleshow_xl_1",
+              "type": "active_reference",
+              "options": {
+                "book": 19,
+                "chapter": 23,
+                "verse": 1,
+                "stateFilter": "frozen"
+              },
+              "isInverted": false,
+              "style": {
+                "bgcolor": 38590,
+                "color": 16777215
+              }
+            },
+            {
+              "id": "fb_033_0144ec",
+              "instance_id": "bibleshow_xl_1",
+              "type": "active_reference",
+              "options": {
+                "book": 19,
+                "chapter": 23,
+                "verse": 1,
+                "stateFilter": "preview"
+              },
+              "isInverted": false,
+              "style": {
+                "bgcolor": 30770,
+                "color": 16777215
+              }
+            }
+          ],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "id": "act_030_78ff31",
+                    "instance": "bibleshow_xl_1",
+                    "action": "show_verse",
+                    "options": {
+                      "version": "",
+                      "book": 19,
+                      "chapter": "23",
+                      "verse": "1"
+                    }
+                  }
+                ],
+                "up": []
+              },
+              "options": {
+                "runWhileHeld": []
+              }
+            }
+          }
+        },
+        "3": {
+          "type": "button",
+          "options": {
+            "rotaryActions": false,
+            "stepAutoProgress": true
+          },
+          "style": {
+            "text": "Psalm\n91:1",
+            "textExpression": false,
+            "size": "16",
+            "alignment": "center:center",
+            "pngalignment": "center:center",
+            "color": 16777215,
+            "bgcolor": 2113076,
+            "show_topbar": "default",
+            "png64": null
+          },
+          "feedbacks": [
+            {
+              "id": "fb_035_945071",
+              "instance_id": "bibleshow_xl_1",
+              "type": "active_reference",
+              "options": {
+                "book": 19,
+                "chapter": 91,
+                "verse": 1,
+                "stateFilter": "showing"
+              },
+              "isInverted": false,
+              "style": {
+                "bgcolor": 13107200,
+                "color": 16777215
+              }
+            },
+            {
+              "id": "fb_036_2f6232",
+              "instance_id": "bibleshow_xl_1",
+              "type": "active_reference",
+              "options": {
+                "book": 19,
+                "chapter": 91,
+                "verse": 1,
+                "stateFilter": "frozen"
+              },
+              "isInverted": false,
+              "style": {
+                "bgcolor": 38590,
+                "color": 16777215
+              }
+            },
+            {
+              "id": "fb_037_ce4bf5",
+              "instance_id": "bibleshow_xl_1",
+              "type": "active_reference",
+              "options": {
+                "book": 19,
+                "chapter": 91,
+                "verse": 1,
+                "stateFilter": "preview"
+              },
+              "isInverted": false,
+              "style": {
+                "bgcolor": 30770,
+                "color": 16777215
+              }
+            }
+          ],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "id": "act_034_79aad8",
+                    "instance": "bibleshow_xl_1",
+                    "action": "show_verse",
+                    "options": {
+                      "version": "",
+                      "book": 19,
+                      "chapter": "91",
+                      "verse": "1"
+                    }
+                  }
+                ],
+                "up": []
+              },
+              "options": {
+                "runWhileHeld": []
+              }
+            }
+          }
+        },
+        "4": {
+          "type": "button",
+          "options": {
+            "rotaryActions": false,
+            "stepAutoProgress": true
+          },
+          "style": {
+            "text": "Prov\n3:5",
+            "textExpression": false,
+            "size": "16",
+            "alignment": "center:center",
+            "pngalignment": "center:center",
+            "color": 16777215,
+            "bgcolor": 2113076,
+            "show_topbar": "default",
+            "png64": null
+          },
+          "feedbacks": [
+            {
+              "id": "fb_039_b17fd3",
+              "instance_id": "bibleshow_xl_1",
+              "type": "active_reference",
+              "options": {
+                "book": 20,
+                "chapter": 3,
+                "verse": 5,
+                "stateFilter": "showing"
+              },
+              "isInverted": false,
+              "style": {
+                "bgcolor": 13107200,
+                "color": 16777215
+              }
+            },
+            {
+              "id": "fb_040_c2ea7e",
+              "instance_id": "bibleshow_xl_1",
+              "type": "active_reference",
+              "options": {
+                "book": 20,
+                "chapter": 3,
+                "verse": 5,
+                "stateFilter": "frozen"
+              },
+              "isInverted": false,
+              "style": {
+                "bgcolor": 38590,
+                "color": 16777215
+              }
+            },
+            {
+              "id": "fb_041_8405e6",
+              "instance_id": "bibleshow_xl_1",
+              "type": "active_reference",
+              "options": {
+                "book": 20,
+                "chapter": 3,
+                "verse": 5,
+                "stateFilter": "preview"
+              },
+              "isInverted": false,
+              "style": {
+                "bgcolor": 30770,
+                "color": 16777215
+              }
+            }
+          ],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "id": "act_038_1f7f67",
+                    "instance": "bibleshow_xl_1",
+                    "action": "show_verse",
+                    "options": {
+                      "version": "",
+                      "book": 20,
+                      "chapter": "3",
+                      "verse": "5"
+                    }
+                  }
+                ],
+                "up": []
+              },
+              "options": {
+                "runWhileHeld": []
+              }
+            }
+          }
+        },
+        "5": {
+          "type": "button",
+          "options": {
+            "rotaryActions": false,
+            "stepAutoProgress": true
+          },
+          "style": {
+            "text": "Isaiah\n41:10",
+            "textExpression": false,
+            "size": "16",
+            "alignment": "center:center",
+            "pngalignment": "center:center",
+            "color": 16777215,
+            "bgcolor": 2113076,
+            "show_topbar": "default",
+            "png64": null
+          },
+          "feedbacks": [
+            {
+              "id": "fb_043_adf40d",
+              "instance_id": "bibleshow_xl_1",
+              "type": "active_reference",
+              "options": {
+                "book": 23,
+                "chapter": 41,
+                "verse": 10,
+                "stateFilter": "showing"
+              },
+              "isInverted": false,
+              "style": {
+                "bgcolor": 13107200,
+                "color": 16777215
+              }
+            },
+            {
+              "id": "fb_044_506c64",
+              "instance_id": "bibleshow_xl_1",
+              "type": "active_reference",
+              "options": {
+                "book": 23,
+                "chapter": 41,
+                "verse": 10,
+                "stateFilter": "frozen"
+              },
+              "isInverted": false,
+              "style": {
+                "bgcolor": 38590,
+                "color": 16777215
+              }
+            },
+            {
+              "id": "fb_045_f6f30e",
+              "instance_id": "bibleshow_xl_1",
+              "type": "active_reference",
+              "options": {
+                "book": 23,
+                "chapter": 41,
+                "verse": 10,
+                "stateFilter": "preview"
+              },
+              "isInverted": false,
+              "style": {
+                "bgcolor": 30770,
+                "color": 16777215
+              }
+            }
+          ],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "id": "act_042_aeeac7",
+                    "instance": "bibleshow_xl_1",
+                    "action": "show_verse",
+                    "options": {
+                      "version": "",
+                      "book": 23,
+                      "chapter": "41",
+                      "verse": "10"
+                    }
+                  }
+                ],
+                "up": []
+              },
+              "options": {
+                "runWhileHeld": []
+              }
+            }
+          }
+        },
+        "6": {
+          "type": "button",
+          "options": {
+            "rotaryActions": false,
+            "stepAutoProgress": true
+          },
+          "style": {
+            "text": "Matt\n6:33",
+            "textExpression": false,
+            "size": "16",
+            "alignment": "center:center",
+            "pngalignment": "center:center",
+            "color": 16777215,
+            "bgcolor": 1847382,
+            "show_topbar": "default",
+            "png64": null
+          },
+          "feedbacks": [
+            {
+              "id": "fb_047_ac5684",
+              "instance_id": "bibleshow_xl_1",
+              "type": "active_reference",
+              "options": {
+                "book": 40,
+                "chapter": 6,
+                "verse": 33,
+                "stateFilter": "showing"
+              },
+              "isInverted": false,
+              "style": {
+                "bgcolor": 13107200,
+                "color": 16777215
+              }
+            },
+            {
+              "id": "fb_048_143a74",
+              "instance_id": "bibleshow_xl_1",
+              "type": "active_reference",
+              "options": {
+                "book": 40,
+                "chapter": 6,
+                "verse": 33,
+                "stateFilter": "frozen"
+              },
+              "isInverted": false,
+              "style": {
+                "bgcolor": 38590,
+                "color": 16777215
+              }
+            },
+            {
+              "id": "fb_049_262ba3",
+              "instance_id": "bibleshow_xl_1",
+              "type": "active_reference",
+              "options": {
+                "book": 40,
+                "chapter": 6,
+                "verse": 33,
+                "stateFilter": "preview"
+              },
+              "isInverted": false,
+              "style": {
+                "bgcolor": 30770,
+                "color": 16777215
+              }
+            }
+          ],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "id": "act_046_00f4c4",
+                    "instance": "bibleshow_xl_1",
+                    "action": "show_verse",
+                    "options": {
+                      "version": "",
+                      "book": 40,
+                      "chapter": "6",
+                      "verse": "33"
+                    }
+                  }
+                ],
+                "up": []
+              },
+              "options": {
+                "runWhileHeld": []
+              }
+            }
+          }
+        },
+        "7": {
+          "type": "button",
+          "options": {
+            "rotaryActions": false,
+            "stepAutoProgress": true
+          },
+          "style": {
+            "text": "Luke\n17:1",
+            "textExpression": false,
+            "size": "16",
+            "alignment": "center:center",
+            "pngalignment": "center:center",
+            "color": 16777215,
+            "bgcolor": 1847382,
+            "show_topbar": "default",
+            "png64": null
+          },
+          "feedbacks": [
+            {
+              "id": "fb_051_799a72",
+              "instance_id": "bibleshow_xl_1",
+              "type": "active_reference",
+              "options": {
+                "book": 42,
+                "chapter": 17,
+                "verse": 1,
+                "stateFilter": "showing"
+              },
+              "isInverted": false,
+              "style": {
+                "bgcolor": 13107200,
+                "color": 16777215
+              }
+            },
+            {
+              "id": "fb_052_98b057",
+              "instance_id": "bibleshow_xl_1",
+              "type": "active_reference",
+              "options": {
+                "book": 42,
+                "chapter": 17,
+                "verse": 1,
+                "stateFilter": "frozen"
+              },
+              "isInverted": false,
+              "style": {
+                "bgcolor": 38590,
+                "color": 16777215
+              }
+            },
+            {
+              "id": "fb_053_9628fe",
+              "instance_id": "bibleshow_xl_1",
+              "type": "active_reference",
+              "options": {
+                "book": 42,
+                "chapter": 17,
+                "verse": 1,
+                "stateFilter": "preview"
+              },
+              "isInverted": false,
+              "style": {
+                "bgcolor": 30770,
+                "color": 16777215
+              }
+            }
+          ],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "id": "act_050_ef0450",
+                    "instance": "bibleshow_xl_1",
+                    "action": "show_verse",
+                    "options": {
+                      "version": "",
+                      "book": 42,
+                      "chapter": "17",
+                      "verse": "1"
+                    }
+                  }
+                ],
+                "up": []
+              },
+              "options": {
+                "runWhileHeld": []
+              }
+            }
+          }
+        }
+      },
+      "3": {
+        "0": {
+          "type": "button",
+          "options": {
+            "rotaryActions": false,
+            "stepAutoProgress": true
+          },
+          "style": {
+            "text": "↻\nSYNC\nSTATE",
+            "textExpression": false,
+            "size": "14",
+            "alignment": "center:center",
+            "pngalignment": "center:center",
+            "color": 16777215,
+            "bgcolor": 3618615,
+            "show_topbar": "default",
+            "png64": null
+          },
+          "feedbacks": [],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "id": "act_054_afb43c",
+                    "instance": "bibleshow_xl_1",
+                    "action": "refresh",
+                    "options": {}
+                  }
+                ],
+                "up": []
+              },
+              "options": {
+                "runWhileHeld": []
+              }
+            }
+          }
+        },
+        "1": {
+          "type": "button",
+          "options": {
+            "rotaryActions": false,
+            "stepAutoProgress": true
+          },
+          "style": {
+            "text": "John\n3:16",
+            "textExpression": false,
+            "size": "16",
+            "alignment": "center:center",
+            "pngalignment": "center:center",
+            "color": 16777215,
+            "bgcolor": 1847382,
+            "show_topbar": "default",
+            "png64": null
+          },
+          "feedbacks": [
+            {
+              "id": "fb_056_092516",
+              "instance_id": "bibleshow_xl_1",
+              "type": "active_reference",
+              "options": {
+                "book": 43,
+                "chapter": 3,
+                "verse": 16,
+                "stateFilter": "showing"
+              },
+              "isInverted": false,
+              "style": {
+                "bgcolor": 13107200,
+                "color": 16777215
+              }
+            },
+            {
+              "id": "fb_057_5bec2b",
+              "instance_id": "bibleshow_xl_1",
+              "type": "active_reference",
+              "options": {
+                "book": 43,
+                "chapter": 3,
+                "verse": 16,
+                "stateFilter": "frozen"
+              },
+              "isInverted": false,
+              "style": {
+                "bgcolor": 38590,
+                "color": 16777215
+              }
+            },
+            {
+              "id": "fb_058_a7cf5a",
+              "instance_id": "bibleshow_xl_1",
+              "type": "active_reference",
+              "options": {
+                "book": 43,
+                "chapter": 3,
+                "verse": 16,
+                "stateFilter": "preview"
+              },
+              "isInverted": false,
+              "style": {
+                "bgcolor": 30770,
+                "color": 16777215
+              }
+            }
+          ],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "id": "act_055_3b8990",
+                    "instance": "bibleshow_xl_1",
+                    "action": "show_verse",
+                    "options": {
+                      "version": "",
+                      "book": 43,
+                      "chapter": "3",
+                      "verse": "16"
+                    }
+                  }
+                ],
+                "up": []
+              },
+              "options": {
+                "runWhileHeld": []
+              }
+            }
+          }
+        },
+        "2": {
+          "type": "button",
+          "options": {
+            "rotaryActions": false,
+            "stepAutoProgress": true
+          },
+          "style": {
+            "text": "John\n14:6",
+            "textExpression": false,
+            "size": "16",
+            "alignment": "center:center",
+            "pngalignment": "center:center",
+            "color": 16777215,
+            "bgcolor": 1847382,
+            "show_topbar": "default",
+            "png64": null
+          },
+          "feedbacks": [
+            {
+              "id": "fb_060_8cf72c",
+              "instance_id": "bibleshow_xl_1",
+              "type": "active_reference",
+              "options": {
+                "book": 43,
+                "chapter": 14,
+                "verse": 6,
+                "stateFilter": "showing"
+              },
+              "isInverted": false,
+              "style": {
+                "bgcolor": 13107200,
+                "color": 16777215
+              }
+            },
+            {
+              "id": "fb_061_27222a",
+              "instance_id": "bibleshow_xl_1",
+              "type": "active_reference",
+              "options": {
+                "book": 43,
+                "chapter": 14,
+                "verse": 6,
+                "stateFilter": "frozen"
+              },
+              "isInverted": false,
+              "style": {
+                "bgcolor": 38590,
+                "color": 16777215
+              }
+            },
+            {
+              "id": "fb_062_0253af",
+              "instance_id": "bibleshow_xl_1",
+              "type": "active_reference",
+              "options": {
+                "book": 43,
+                "chapter": 14,
+                "verse": 6,
+                "stateFilter": "preview"
+              },
+              "isInverted": false,
+              "style": {
+                "bgcolor": 30770,
+                "color": 16777215
+              }
+            }
+          ],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "id": "act_059_df918d",
+                    "instance": "bibleshow_xl_1",
+                    "action": "show_verse",
+                    "options": {
+                      "version": "",
+                      "book": 43,
+                      "chapter": "14",
+                      "verse": "6"
+                    }
+                  }
+                ],
+                "up": []
+              },
+              "options": {
+                "runWhileHeld": []
+              }
+            }
+          }
+        },
+        "3": {
+          "type": "button",
+          "options": {
+            "rotaryActions": false,
+            "stepAutoProgress": true
+          },
+          "style": {
+            "text": "Rom\n8:28",
+            "textExpression": false,
+            "size": "16",
+            "alignment": "center:center",
+            "pngalignment": "center:center",
+            "color": 16777215,
+            "bgcolor": 3810898,
+            "show_topbar": "default",
+            "png64": null
+          },
+          "feedbacks": [
+            {
+              "id": "fb_064_2af7dd",
+              "instance_id": "bibleshow_xl_1",
+              "type": "active_reference",
+              "options": {
+                "book": 45,
+                "chapter": 8,
+                "verse": 28,
+                "stateFilter": "showing"
+              },
+              "isInverted": false,
+              "style": {
+                "bgcolor": 13107200,
+                "color": 16777215
+              }
+            },
+            {
+              "id": "fb_065_f52f5f",
+              "instance_id": "bibleshow_xl_1",
+              "type": "active_reference",
+              "options": {
+                "book": 45,
+                "chapter": 8,
+                "verse": 28,
+                "stateFilter": "frozen"
+              },
+              "isInverted": false,
+              "style": {
+                "bgcolor": 38590,
+                "color": 16777215
+              }
+            },
+            {
+              "id": "fb_066_46831e",
+              "instance_id": "bibleshow_xl_1",
+              "type": "active_reference",
+              "options": {
+                "book": 45,
+                "chapter": 8,
+                "verse": 28,
+                "stateFilter": "preview"
+              },
+              "isInverted": false,
+              "style": {
+                "bgcolor": 30770,
+                "color": 16777215
+              }
+            }
+          ],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "id": "act_063_a3871b",
+                    "instance": "bibleshow_xl_1",
+                    "action": "show_verse",
+                    "options": {
+                      "version": "",
+                      "book": 45,
+                      "chapter": "8",
+                      "verse": "28"
+                    }
+                  }
+                ],
+                "up": []
+              },
+              "options": {
+                "runWhileHeld": []
+              }
+            }
+          }
+        },
+        "4": {
+          "type": "button",
+          "options": {
+            "rotaryActions": false,
+            "stepAutoProgress": true
+          },
+          "style": {
+            "text": "1 Cor\n13:4",
+            "textExpression": false,
+            "size": "16",
+            "alignment": "center:center",
+            "pngalignment": "center:center",
+            "color": 16777215,
+            "bgcolor": 3810898,
+            "show_topbar": "default",
+            "png64": null
+          },
+          "feedbacks": [
+            {
+              "id": "fb_068_4f3864",
+              "instance_id": "bibleshow_xl_1",
+              "type": "active_reference",
+              "options": {
+                "book": 46,
+                "chapter": 13,
+                "verse": 4,
+                "stateFilter": "showing"
+              },
+              "isInverted": false,
+              "style": {
+                "bgcolor": 13107200,
+                "color": 16777215
+              }
+            },
+            {
+              "id": "fb_069_c0dcdd",
+              "instance_id": "bibleshow_xl_1",
+              "type": "active_reference",
+              "options": {
+                "book": 46,
+                "chapter": 13,
+                "verse": 4,
+                "stateFilter": "frozen"
+              },
+              "isInverted": false,
+              "style": {
+                "bgcolor": 38590,
+                "color": 16777215
+              }
+            },
+            {
+              "id": "fb_070_ec597c",
+              "instance_id": "bibleshow_xl_1",
+              "type": "active_reference",
+              "options": {
+                "book": 46,
+                "chapter": 13,
+                "verse": 4,
+                "stateFilter": "preview"
+              },
+              "isInverted": false,
+              "style": {
+                "bgcolor": 30770,
+                "color": 16777215
+              }
+            }
+          ],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "id": "act_067_653131",
+                    "instance": "bibleshow_xl_1",
+                    "action": "show_verse",
+                    "options": {
+                      "version": "",
+                      "book": 46,
+                      "chapter": "13",
+                      "verse": "4"
+                    }
+                  }
+                ],
+                "up": []
+              },
+              "options": {
+                "runWhileHeld": []
+              }
+            }
+          }
+        },
+        "5": {
+          "type": "button",
+          "options": {
+            "rotaryActions": false,
+            "stepAutoProgress": true
+          },
+          "style": {
+            "text": "Phil\n4:13",
+            "textExpression": false,
+            "size": "16",
+            "alignment": "center:center",
+            "pngalignment": "center:center",
+            "color": 16777215,
+            "bgcolor": 3810898,
+            "show_topbar": "default",
+            "png64": null
+          },
+          "feedbacks": [
+            {
+              "id": "fb_072_c08548",
+              "instance_id": "bibleshow_xl_1",
+              "type": "active_reference",
+              "options": {
+                "book": 50,
+                "chapter": 4,
+                "verse": 13,
+                "stateFilter": "showing"
+              },
+              "isInverted": false,
+              "style": {
+                "bgcolor": 13107200,
+                "color": 16777215
+              }
+            },
+            {
+              "id": "fb_073_878fc2",
+              "instance_id": "bibleshow_xl_1",
+              "type": "active_reference",
+              "options": {
+                "book": 50,
+                "chapter": 4,
+                "verse": 13,
+                "stateFilter": "frozen"
+              },
+              "isInverted": false,
+              "style": {
+                "bgcolor": 38590,
+                "color": 16777215
+              }
+            },
+            {
+              "id": "fb_074_00257d",
+              "instance_id": "bibleshow_xl_1",
+              "type": "active_reference",
+              "options": {
+                "book": 50,
+                "chapter": 4,
+                "verse": 13,
+                "stateFilter": "preview"
+              },
+              "isInverted": false,
+              "style": {
+                "bgcolor": 30770,
+                "color": 16777215
+              }
+            }
+          ],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "id": "act_071_d3bb95",
+                    "instance": "bibleshow_xl_1",
+                    "action": "show_verse",
+                    "options": {
+                      "version": "",
+                      "book": 50,
+                      "chapter": "4",
+                      "verse": "13"
+                    }
+                  }
+                ],
+                "up": []
+              },
+              "options": {
+                "runWhileHeld": []
+              }
+            }
+          }
+        },
+        "6": {
+          "type": "button",
+          "options": {
+            "rotaryActions": false,
+            "stepAutoProgress": true
+          },
+          "style": {
+            "text": "Heb\n11:1",
+            "textExpression": false,
+            "size": "16",
+            "alignment": "center:center",
+            "pngalignment": "center:center",
+            "color": 16777215,
+            "bgcolor": 3810898,
+            "show_topbar": "default",
+            "png64": null
+          },
+          "feedbacks": [
+            {
+              "id": "fb_076_dbedb3",
+              "instance_id": "bibleshow_xl_1",
+              "type": "active_reference",
+              "options": {
+                "book": 58,
+                "chapter": 11,
+                "verse": 1,
+                "stateFilter": "showing"
+              },
+              "isInverted": false,
+              "style": {
+                "bgcolor": 13107200,
+                "color": 16777215
+              }
+            },
+            {
+              "id": "fb_077_0a149e",
+              "instance_id": "bibleshow_xl_1",
+              "type": "active_reference",
+              "options": {
+                "book": 58,
+                "chapter": 11,
+                "verse": 1,
+                "stateFilter": "frozen"
+              },
+              "isInverted": false,
+              "style": {
+                "bgcolor": 38590,
+                "color": 16777215
+              }
+            },
+            {
+              "id": "fb_078_e59a38",
+              "instance_id": "bibleshow_xl_1",
+              "type": "active_reference",
+              "options": {
+                "book": 58,
+                "chapter": 11,
+                "verse": 1,
+                "stateFilter": "preview"
+              },
+              "isInverted": false,
+              "style": {
+                "bgcolor": 30770,
+                "color": 16777215
+              }
+            }
+          ],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "id": "act_075_2e19de",
+                    "instance": "bibleshow_xl_1",
+                    "action": "show_verse",
+                    "options": {
+                      "version": "",
+                      "book": 58,
+                      "chapter": "11",
+                      "verse": "1"
+                    }
+                  }
+                ],
+                "up": []
+              },
+              "options": {
+                "runWhileHeld": []
+              }
+            }
+          }
+        },
+        "7": {
+          "type": "button",
+          "options": {
+            "rotaryActions": false,
+            "stepAutoProgress": true
+          },
+          "style": {
+            "text": "Rev\n22:20",
+            "textExpression": false,
+            "size": "16",
+            "alignment": "center:center",
+            "pngalignment": "center:center",
+            "color": 16777215,
+            "bgcolor": 3810898,
+            "show_topbar": "default",
+            "png64": null
+          },
+          "feedbacks": [
+            {
+              "id": "fb_080_37dd0b",
+              "instance_id": "bibleshow_xl_1",
+              "type": "active_reference",
+              "options": {
+                "book": 66,
+                "chapter": 22,
+                "verse": 20,
+                "stateFilter": "showing"
+              },
+              "isInverted": false,
+              "style": {
+                "bgcolor": 13107200,
+                "color": 16777215
+              }
+            },
+            {
+              "id": "fb_081_13f475",
+              "instance_id": "bibleshow_xl_1",
+              "type": "active_reference",
+              "options": {
+                "book": 66,
+                "chapter": 22,
+                "verse": 20,
+                "stateFilter": "frozen"
+              },
+              "isInverted": false,
+              "style": {
+                "bgcolor": 38590,
+                "color": 16777215
+              }
+            },
+            {
+              "id": "fb_082_d3bb6d",
+              "instance_id": "bibleshow_xl_1",
+              "type": "active_reference",
+              "options": {
+                "book": 66,
+                "chapter": 22,
+                "verse": 20,
+                "stateFilter": "preview"
+              },
+              "isInverted": false,
+              "style": {
+                "bgcolor": 30770,
+                "color": 16777215
+              }
+            }
+          ],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "id": "act_079_2e9bb1",
+                    "instance": "bibleshow_xl_1",
+                    "action": "show_verse",
+                    "options": {
+                      "version": "",
+                      "book": 66,
+                      "chapter": "22",
+                      "verse": "20"
+                    }
+                  }
+                ],
+                "up": []
+              },
+              "options": {
+                "runWhileHeld": []
+              }
+            }
+          }
+        }
+      }
+    },
+    "gridSize": {
+      "minColumn": 0,
+      "maxColumn": 7,
+      "minRow": 0,
+      "maxRow": 3
+    }
+  },
+  "instances": {
+    "bibleshow_xl_1": {
+      "label": "bibleshow",
+      "config": {
+        "host": "192.168.0.104",
+        "port": 8282,
+        "timeout": 3000,
+        "defaultVersion": "",
+        "enablePolling": true,
+        "pollInterval": 1000
+      },
+      "isFirstInit": false,
+      "lastUpgradeIndex": 0,
+      "instance_type": "bibleshow",
+      "enabled": true,
+      "sortOrder": 0
+    }
+  }
+}

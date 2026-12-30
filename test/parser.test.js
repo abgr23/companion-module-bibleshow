@@ -1,0 +1,97 @@
+'use strict'
+
+const assert = require('assert')
+const { parseChapterHtml, parseBooksHtml, buildCommandPath } = require('../src/client')
+const { parseReference, resolveBookNumber } = require('../src/books')
+
+// 1. Test chapter parsing with active showing row (including off-by-one <tr id='42:17:2'> quirk)
+const sampleShowHtml = `
+<HTML><BODY>
+<script>
+document.title = 'BibleShow: லூக்கா 17:1 (TAM)';
+</script>
+<p class="reference">லூக்கா 17:1 (TAM)</p>
+<table class='txtbib'>
+<tr class='shwrow' id='42:17:2'><td class='col1'><span class='nrver'><span class='chpclr'>17</span> : <span class='vrsclr'>1</span></span><br><INPUT TYPE=BUTTON OnClick='window.location.href="/TAM:42:17:1:frz";' VALUE='❄' class='frzbut'><INPUT TYPE=BUTTON OnClick='window.location.href="/::::hid";' VALUE='✕' class='hidebut'></td><td><span class='txtver'>பின்பு அவர்: <span class='Isus'>இடறல்கள் வராமல்போவது கூடாதகாரியம்</span></span></td></tr>
+<tr class='bibrow' id='42:17:3'><td></td><td><a href="/TAM:42:17:2:" style='display:block;'><span class='txtver'>Second verse</span></a></td></tr>
+</table>
+<script>var target = document.getElementById('42:17:1');</script>
+</BODY></HTML>
+`
+
+const parsedShow = parseChapterHtml(sampleShowHtml)
+assert.strictEqual(parsedShow.isChapterView, true)
+assert.strictEqual(parsedShow.version, 'TAM')
+assert.strictEqual(parsedShow.book, 42)
+assert.strictEqual(parsedShow.bookName, 'Luke')
+assert.strictEqual(parsedShow.bookAbbr, 'Luk')
+assert.strictEqual(parsedShow.chapter, 17)
+assert.strictEqual(parsedShow.verse, 1) // Must be 1, NOT 2 from tr.id!
+assert.strictEqual(parsedShow.state, 'showing')
+assert.strictEqual(parsedShow.isLive, true)
+assert.strictEqual(parsedShow.verseCount, 2)
+assert.ok(parsedShow.verseText.includes('இடறல்கள்'))
+
+// 2. Test preview row parsing
+const samplePrvHtml = sampleShowHtml.replace("class='shwrow'", "class='prvrow'").replace(":frz", ":shw")
+const parsedPrv = parseChapterHtml(samplePrvHtml)
+assert.strictEqual(parsedPrv.state, 'preview')
+assert.strictEqual(parsedPrv.isLive, false)
+
+// 3. Test frozen row parsing
+const sampleFrzHtml = sampleShowHtml.replace("class='shwrow'", "class='frzrow'")
+const parsedFrz = parseChapterHtml(sampleFrzHtml)
+assert.strictEqual(parsedFrz.state, 'frozen')
+assert.strictEqual(parsedFrz.isLive, true)
+
+// 4. Test books & versions parsing
+const sampleBooksHtml = `
+<INPUT TYPE=BUTTON OnClick='window.location.href="/KJV::::kb1";' VALUE='KJV'>
+<INPUT TYPE=BUTTON OnClick='window.location.href="/TAM::::kb1";' disabled="disabled" style="cursor:default" VALUE='TAM'>
+<INPUT TYPE=BUTTON class='law bkclr' OnClick='window.location.href="/TAM:1:::kb2";' VALUE='ஆதி'>
+<INPUT TYPE=BUTTON class='gospel bkclr' OnClick='window.location.href="/TAM:43:::kb2";' VALUE='யோவா'>
+`
+const catalog = parseBooksHtml(sampleBooksHtml)
+assert.deepStrictEqual(catalog.versions, ['KJV', 'TAM'])
+assert.strictEqual(catalog.activeVersion, 'TAM')
+assert.deepStrictEqual(catalog.books, [
+	{ num: 1, label: 'ஆதி' },
+	{ num: 43, label: 'யோவா' },
+])
+
+// 5. Test command path builder
+assert.strictEqual(
+	buildCommandPath({ version: 'TAM', book: 42, chapter: 17, verse: 1, action: 'shw' }),
+	'/TAM:42:17:1:shw'
+)
+assert.strictEqual(buildCommandPath({ action: 'hid' }), '/::::hid')
+assert.strictEqual(buildCommandPath({ action: 'next' }), '/::::next')
+
+// 6. Test reference parser
+assert.deepStrictEqual(parseReference('John 3:16', catalog.books, catalog.versions), {
+	version: '',
+	book: 43,
+	chapter: 3,
+	verse: 16,
+})
+assert.deepStrictEqual(parseReference('KJV 1 Cor 13:4', catalog.books, catalog.versions), {
+	version: 'KJV',
+	book: 46,
+	chapter: 13,
+	verse: 4,
+})
+assert.deepStrictEqual(parseReference('TAM:42:17:1', catalog.books, catalog.versions), {
+	version: 'TAM',
+	book: 42,
+	chapter: 17,
+	verse: 1,
+})
+assert.deepStrictEqual(parseReference('43:3:16', catalog.books, catalog.versions), {
+	version: '',
+	book: 43,
+	chapter: 3,
+	verse: 16,
+})
+assert.strictEqual(resolveBookNumber('யோவா', catalog.books), 43)
+
+console.log('All BibleShow parser tests passed!')
