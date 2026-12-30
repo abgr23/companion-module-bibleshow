@@ -2,6 +2,13 @@
 
 All notable changes to **companion-module-bibleshow** are documented here.
 
+## [1.4.4] - 2026-12-30
+
+### Reverted
+- Reverted `v1.4.3` `BFL-Live` (`Ctrl+Shift+Win`) hotkey action on `(3,0)` back to `v1.4.2` behavior and removed the `BFL-Live` connection stub from `.companionconfig` exports:
+  - **Short press (`< 500 ms`, `up`)**: Switches to the **Bible Show** interface page (**Page `27`**).
+  - **Long press (`≥ 500 ms`, release group `500`)**: Cycles Bible version (`TAM ↔ KJV`, `mode: "keep"`).
+
 ## [1.4.3] - 2026-12-30
 
 ### Changed
