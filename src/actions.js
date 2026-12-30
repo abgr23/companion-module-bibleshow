@@ -854,6 +854,15 @@ function getActions(instance) {
 				instance.stepFontSize(-1)
 			},
 		},
+
+		toggle_button_verse_text: {
+			name: 'Buttons: Toggle Verse Text Snippets On/Off',
+			description: 'Toggle showing reference + verse text snippets on Picker, History, and TSK buttons',
+			options: [],
+			callback: async () => {
+				instance.toggleButtonVerseText()
+			},
+		},
 	}
 }
 

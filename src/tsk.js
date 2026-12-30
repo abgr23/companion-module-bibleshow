@@ -91,7 +91,28 @@ function getTskSlotInfo(instance, slotIndex, formatBookLabel, adjustFontSize) {
 	const ref = refs[idx]
 	const bookLabel = formatBookLabel(instance, ref.book)
 	const verseStr = ref.endVerse > ref.verse ? `${ref.verse}-${ref.endVerse}` : `${ref.verse}`
-	const text = `${bookLabel}\n${ref.chapter}:${verseStr}`
+	const showText =
+		typeof instance.showVerseTextOverride === 'boolean'
+			? instance.showVerseTextOverride
+			: !(instance.config && instance.config.showVerseText === false)
+	let snippet = ''
+	if (showText && instance && instance.verseTextCache) {
+		const ver = String((instance.state && instance.state.version) || '').toUpperCase()
+		const cached =
+			(ver && instance.verseTextCache.get(`${ver}:${ref.book}:${ref.chapter}:${ref.verse}`)) ||
+			instance.verseTextCache.get(`${ref.book}:${ref.chapter}:${ref.verse}`) ||
+			''
+		if (cached) {
+			const limit = Math.max(12, Math.min(100, (instance.config && Number(instance.config.snippetLength)) || 36))
+			if (cached.length <= limit) snippet = cached
+			else {
+				const cut = cached.slice(0, limit - 1)
+				const sp = cut.lastIndexOf(' ')
+				snippet = `${(sp > Math.floor(limit * 0.5) ? cut.slice(0, sp) : cut).trim()}…`
+			}
+		}
+	}
+	const text = snippet ? `${bookLabel} ${ref.chapter}:${verseStr}\n${snippet}` : `${bookLabel}\n${ref.chapter}:${verseStr}`
 
 	const isLiveMatch =
 		instance.state.book === ref.book &&

@@ -51,6 +51,8 @@ class BibleShowInstance extends InstanceBase {
 		this.historyPage = 0
 		this.historySavedFlash = false
 		this.historySavedTimer = null
+		this.verseTextCache = new Map() // Bounded cache populated from chapter views (just like API v1 /chapter verses[])
+		this.showVerseTextOverride = undefined
 		this.tsk = {
 			page: 0,
 			lastKey: '',
@@ -209,6 +211,20 @@ class BibleShowInstance extends InstanceBase {
 				bookUsfm: parsed.bookUsfm || prev.bookUsfm,
 				chapter: parsed.chapter || prev.chapter,
 			}
+			// Populate bounded verseTextCache from chapter HTML verses[] { n, t }
+			if (Array.isArray(parsed.verses) && this.state.book > 0 && this.state.chapter > 0) {
+				const verKey = String(this.state.version || '').toUpperCase()
+				for (const v of parsed.verses) {
+					if (!v || !v.n || !v.t) continue
+					if (verKey) this.verseTextCache.set(`${verKey}:${this.state.book}:${this.state.chapter}:${v.n}`, v.t)
+					this.verseTextCache.set(`${this.state.book}:${this.state.chapter}:${v.n}`, v.t)
+				}
+				// Keep cache bounded (~4000 keys)
+				while (this.verseTextCache.size > 4000) {
+					const oldestKey = this.verseTextCache.keys().next().value
+					this.verseTextCache.delete(oldestKey)
+				}
+			}
 			// On first successful live read, seed picker book/chapter without overriding manual browsing later
 			if (!this.picker.initializedFromLive && this.state.book > 0) {
 				this.picker.selectedBook = this.state.book
@@ -216,7 +232,7 @@ class BibleShowInstance extends InstanceBase {
 				this.picker.initializedFromLive = true
 				ensurePickerFocusPage(this, this.picker.selectedBook)
 			}
-			// Auto-record history when viewing/showing a verse
+			// Auto-record history when viewing/showing a verse (including snippet text!)
 			if (
 				this.config.autoHistory !== false &&
 				this.state.book > 0 &&
@@ -229,6 +245,7 @@ class BibleShowInstance extends InstanceBase {
 					book: this.state.book,
 					chapter: this.state.chapter,
 					verse: this.state.verse,
+					text: this.state.verseText || '',
 				})
 			}
 			// Refresh TSK cross-references when current verse changes (unless pinned to a source verse!)
@@ -265,6 +282,8 @@ class BibleShowInstance extends InstanceBase {
 			tskKey: this.tsk.lastKey,
 			tskPinned: this.tsk.pinned,
 			historyLen: this.history.length,
+			cacheSize: this.verseTextCache.size,
+			showText: this.showVerseTextOverride,
 		})
 		if (sig !== this.lastStateSignature) {
 			this.lastStateSignature = sig
@@ -350,6 +369,15 @@ class BibleShowInstance extends InstanceBase {
 		this.updatePickerUI()
 	}
 
+	toggleButtonVerseText() {
+		const current =
+			typeof this.showVerseTextOverride === 'boolean'
+				? this.showVerseTextOverride
+				: this.config.showVerseText !== false
+		this.showVerseTextOverride = !current
+		this.updatePickerUI()
+	}
+
 	// --- History Controls ---
 	stepHistoryPage(delta) {
 		const total = getHistoryTotalPages(this.history)
@@ -370,6 +398,7 @@ class BibleShowInstance extends InstanceBase {
 			book: this.state.book,
 			chapter: this.state.chapter,
 			verse: this.state.verse,
+			text: this.state.verseText || '',
 		})
 		this.historyPage = 0
 		this.updatePickerUI()

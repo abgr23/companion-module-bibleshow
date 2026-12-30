@@ -209,4 +209,42 @@ assert.strictEqual(parsedGen1.can.prevVerse, false)
 assert.strictEqual(parsedGen1.can.prevChapter, false)
 assert.strictEqual(parsedGen1.can.nextVerse, true)
 
+// 13. Test verses[] { n, t } extraction & ref + verse snippet formatting on buttons
+assert.strictEqual(parsedShow.verses.length, 2)
+assert.strictEqual(parsedShow.verses[0].n, 1)
+assert.ok(parsedShow.verses[0].t.includes('இடறல்கள்'))
+assert.strictEqual(parsedShow.verses[1].n, 2)
+assert.strictEqual(parsedShow.verses[1].t, 'Second verse')
+
+const snippetCache = new Map([
+	['KJV:43:3:16', 'For God so loved the world, that he gave his only begotten Son'],
+	['43:3:16', 'For God so loved the world, that he gave his only begotten Son'],
+])
+const snippetMock = {
+	config: { labelLanguage: 'english', showVerseText: true, snippetLength: 32 },
+	state: { version: 'KJV', book: 43, chapter: 3, verse: 16, verseCount: 36, state: 'showing' },
+	picker: { mode: 'verses', page: 1, selectedBook: 43, selectedChapter: 3, tapMode: 'shw' },
+	verseTextCache: snippetCache,
+	fontOffset: 0,
+}
+const slot16 = getSlotInfo(snippetMock, 2) // page 1 slot 2 = verse 16
+assert.ok(slot16.text.startsWith('John 3:16\nFor God so loved'))
+assert.ok(slot16.text.endsWith('…'))
+
+const histWithText = []
+pushHistoryItem(histWithText, {
+	version: 'KJV',
+	book: 43,
+	chapter: 3,
+	verse: 16,
+	text: 'For God so loved the world',
+})
+const hSnippetInfo = getHistorySlotInfo(
+	{ config: { labelLanguage: 'english', showVerseText: true, snippetLength: 36 }, state: snippetMock.state, history: histWithText, historyPage: 0, fontOffset: 0 },
+	1,
+	formatBookLabel,
+	adjustFontSize
+)
+assert.strictEqual(hSnippetInfo.text, 'John 3:16\nFor God so loved the world')
+
 console.log('All BibleShow parser tests passed!')

@@ -48,6 +48,7 @@ function parseChapterHtml(html) {
 		verse: 0,
 		verseText: '',
 		verseCount: 0,
+		verses: [], // API v1-compatible: Array<{ n: number, t: string }>
 		state: 'idle', // 'showing' | 'preview' | 'frozen' | 'playing' | 'idle'
 		display: 'hidden', // API v1-compatible: 'live' | 'frozen' | 'playing' | 'hidden'
 		autoplay: false,
@@ -102,9 +103,22 @@ function parseChapterHtml(html) {
 		result.verse = jumpMatch[3] ? Number(jumpMatch[3]) : 0
 	}
 
-	// Count verse rows to identify chapter view and verse count
+	// Count & extract all verses in the chapter (matches API v1 verses[] { n, t } shape!)
+	const rowReAll = /<tr\s+class='(bibrow|prvrow|shwrow|frzrow|plyrow)'[^>]*>([\s\S]*?)<\/tr>/gi
+	let rmAll
+	while ((rmAll = rowReAll.exec(html)) !== null) {
+		const rowHtml = rmAll[2]
+		const vrsM = rowHtml.match(/class='vrsclr'>(\d+)<\/span>/)
+		const urlVrsM = !vrsM ? rowHtml.match(/\/[A-Za-z0-9_-]+:\d+:\d+:(\d+):/) : null
+		const txtM = rowHtml.match(/<span\s+class='txtver'>([\s\S]*?)<\/span>(?:<\/a>)?<\/td>/i)
+		const n = vrsM ? Number(vrsM[1]) : urlVrsM ? Number(urlVrsM[1]) : 0
+		const t = txtM ? stripTags(txtM[1]) : ''
+		if (n > 0) {
+			result.verses.push({ n, t })
+		}
+	}
 	const allRows = html.match(/<tr\s+class='(?:bibrow|prvrow|shwrow|frzrow|plyrow)'/gi)
-	result.verseCount = allRows ? allRows.length : 0
+	result.verseCount = allRows ? allRows.length : result.verses.length
 	result.isChapterView = result.verseCount > 0 || html.includes("class='txtbib'")
 
 	// Active highlighted row (showing > frozen > playing > preview)

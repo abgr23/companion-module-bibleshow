@@ -2,6 +2,16 @@
 
 All notable changes to **companion-module-bibleshow** are documented here.
 
+## [1.6.0] - 2026-12-31
+
+### Added
+- **Reference + Verse Text Snippets on Buttons (matches API v1 `/chapter` `verses[] { n, t }`)**:
+  - `parseChapterHtml()` now extracts every verse's `{ n, t }` text in one pass from port `8282` (zero extra HTTP requests).
+  - Bounded `verseTextCache` populates **Picker (verses mode)**, **TSK slots**, and **History slots** (also persisted cleanly in `history.json`!).
+  - When text is available, buttons show e.g. **`John 3:16\nFor God so loved the world…`** (Tamil for `TAM`, English for `KJV`); unvisited chapters/refs gracefully show the compact ref/number without disturbing the live projector.
+  - Added config options: **Show Verse Text Preview on Buttons** (`showVerseText`, default `true`) and **Button Snippet Length** (`snippetLength`, default `36`).
+  - Added action **`toggle_button_verse_text`** and variables **`$(bibleshow:verse_snippet)`** and **`$(bibleshow:ref_with_text)`**.
+
 ## [1.5.0] - 2026-12-31
 
 ### Added

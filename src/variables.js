@@ -1,6 +1,6 @@
 'use strict'
 
-const { PICKER_SLOTS, formatBookLabel, getPickerVariables } = require('./picker')
+const { PICKER_SLOTS, formatBookLabel, formatSnippet, getSnippetLength, getPickerVariables } = require('./picker')
 const { HISTORY_SLOTS, getHistoryTotalPages, getHistorySlotInfo } = require('./history')
 const { TSK_SLOTS, getTskTotalPages, getTskSlotInfo } = require('./tsk')
 const { adjustFontSize } = require('./picker')
@@ -24,6 +24,8 @@ const VARIABLE_DEFINITIONS = [
 	{ variableId: 'chapter', name: 'Current Chapter Number' },
 	{ variableId: 'verse', name: 'Current Verse Number' },
 	{ variableId: 'verse_text', name: 'Current Verse Text' },
+	{ variableId: 'verse_snippet', name: 'Current Verse Text Snippet (button friendly)' },
+	{ variableId: 'ref_with_text', name: 'Current Reference + Verse Text Snippet' },
 	{ variableId: 'verse_count', name: 'Total Verses in Current Chapter' },
 	{ variableId: 'available_versions', name: 'Installed Bible Versions' },
 	{ variableId: 'can_show', name: 'Can Show Live (true / false)' },
@@ -88,6 +90,10 @@ function getVariableValues(instance) {
 		chapter: s.chapter || '',
 		verse: s.verse || '',
 		verse_text: s.verseText || '',
+		verse_snippet: formatSnippet(s.verseText || '', getSnippetLength(instance)),
+		ref_with_text: s.book
+			? `${formatBookLabel(instance, s.book)} ${s.chapter}:${s.verse}${s.verseText ? `\n${formatSnippet(s.verseText, getSnippetLength(instance))}` : ''}`
+			: '',
 		verse_count: s.verseCount || 0,
 		available_versions: instance.availableVersions.join(', '),
 		can_show: can.show ? 'true' : 'false',

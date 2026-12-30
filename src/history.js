@@ -27,6 +27,7 @@ function loadHistoryFromFile(filePath, log) {
 				book: Number(x.book),
 				chapter: Number(x.chapter),
 				verse: Number(x.verse),
+				text: x.text ? String(x.text).slice(0, 120) : '',
 				timestamp: Number(x.timestamp) || Date.now(),
 			}))
 			.slice(0, MAX_HISTORY_ITEMS)
@@ -53,8 +54,9 @@ function pushHistoryItem(history, entry) {
 	const book = Number(entry.book)
 	const chapter = Number(entry.chapter)
 	const verse = Number(entry.verse)
+	const snippetText = entry.text ? String(entry.text).replace(/\s+/g, ' ').trim().slice(0, 120) : ''
 
-	// If already at the very top with same version/book/chapter/verse, skip
+	// If already at the very top with same version/book/chapter/verse, backfill text if newly available
 	if (
 		history.length > 0 &&
 		history[0].book === book &&
@@ -62,14 +64,20 @@ function pushHistoryItem(history, entry) {
 		history[0].verse === verse &&
 		history[0].version === version
 	) {
+		if (snippetText && !history[0].text) {
+			history[0].text = snippetText
+			return true
+		}
 		return false
 	}
 
-	// Deduplicate any earlier matching entry
+	// Deduplicate any earlier matching entry (preserving existing text if new one is blank)
+	let prevText = ''
 	const existingIdx = history.findIndex(
 		(h) => h.book === book && h.chapter === chapter && h.verse === verse && h.version === version
 	)
 	if (existingIdx >= 0) {
+		prevText = history[existingIdx].text || ''
 		history.splice(existingIdx, 1)
 	}
 
@@ -78,6 +86,7 @@ function pushHistoryItem(history, entry) {
 		book,
 		chapter,
 		verse,
+		text: snippetText || prevText,
 		timestamp: Date.now(),
 	})
 
@@ -107,8 +116,23 @@ function getHistorySlotInfo(instance, slotIndex, formatBookLabel, adjustFontSize
 
 	const item = items[idx]
 	const label = formatBookLabel(instance, item.book, item.version)
+	const showText =
+		typeof instance.showVerseTextOverride === 'boolean'
+			? instance.showVerseTextOverride
+			: !(instance.config && instance.config.showVerseText === false)
+	const rawText = showText ? item.text || '' : ''
+	let snippet = ''
+	if (rawText) {
+		const limit = Math.max(12, Math.min(100, (instance.config && Number(instance.config.snippetLength)) || 36))
+		if (rawText.length <= limit) snippet = rawText
+		else {
+			const cut = rawText.slice(0, limit - 1)
+			const sp = cut.lastIndexOf(' ')
+			snippet = `${(sp > Math.floor(limit * 0.5) ? cut.slice(0, sp) : cut).trim()}…`
+		}
+	}
 	const verTag = item.version ? `\n${item.version}` : ''
-	const text = `${label}\n${item.chapter}:${item.verse}${verTag}`
+	const text = snippet ? `${label} ${item.chapter}:${item.verse}\n${snippet}` : `${label}\n${item.chapter}:${item.verse}${verTag}`
 
 	const isLiveMatch =
 		instance.state.book === item.book &&

@@ -33,6 +33,38 @@ function adjustFontSize(instance, baseSize) {
 	return FONT_STEPS[nextIdx]
 }
 
+function formatSnippet(text, maxChars = 36) {
+	const clean = String(text || '').replace(/\s+/g, ' ').trim()
+	if (!clean) return ''
+	const limit = Math.max(12, Math.min(100, Number(maxChars) || 36))
+	if (clean.length <= limit) return clean
+	const cut = clean.slice(0, limit - 1)
+	const lastSpace = cut.lastIndexOf(' ')
+	return `${(lastSpace > Math.floor(limit * 0.5) ? cut.slice(0, lastSpace) : cut).trim()}…`
+}
+
+function getCachedVerseText(instance, book, chapter, verse, versionOverride) {
+	const cache = instance && instance.verseTextCache
+	if (!cache) return ''
+	const ver = String(versionOverride || (instance.state && instance.state.version) || '').toUpperCase()
+	if (ver) {
+		const exact = cache.get(`${ver}:${book}:${chapter}:${verse}`)
+		if (exact) return exact
+	}
+	return cache.get(`${book}:${chapter}:${verse}`) || ''
+}
+
+function shouldShowVerseText(instance) {
+	if (instance && typeof instance.showVerseTextOverride === 'boolean') {
+		return instance.showVerseTextOverride
+	}
+	return !(instance && instance.config && instance.config.showVerseText === false)
+}
+
+function getSnippetLength(instance) {
+	return (instance && instance.config && Number(instance.config.snippetLength)) || 36
+}
+
 function getEffectiveButtonFontLabel(instance) {
 	return adjustFontSize(instance, '18')
 }
@@ -256,11 +288,19 @@ function getSlotInfo(instance, slotIndex) {
 		bgcolor = combineRgb(140, 0, 160)
 	}
 
+	const rawVerseText = shouldShowVerseText(instance)
+		? getCachedVerseText(instance, p.selectedBook, p.selectedChapter, verse)
+		: ''
+	const snippet = rawVerseText ? formatSnippet(rawVerseText, getSnippetLength(instance)) : ''
+	const refPrefix = formatBookLabel(instance, p.selectedBook)
+	const text = snippet ? `${refPrefix} ${p.selectedChapter}:${verse}\n${snippet}` : String(verse)
+	const size = snippet ? '14' : adjustFontSize(instance, '24')
+
 	return {
 		empty: false,
 		value: verse,
-		text: String(verse),
-		size: adjustFontSize(instance, '24'),
+		text,
+		size,
 		bgcolor,
 		color,
 	}
@@ -294,6 +334,10 @@ module.exports = {
 	FONT_STEPS,
 	shouldUseTamilLabels,
 	formatBookLabel,
+	formatSnippet,
+	getCachedVerseText,
+	shouldShowVerseText,
+	getSnippetLength,
 	adjustFontSize,
 	getEffectiveButtonFontLabel,
 	getBookColor,
