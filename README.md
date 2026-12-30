@@ -42,4 +42,6 @@ See [CHANGELOG.md](CHANGELOG.md) for full version history (`v1.0.0` → `v1.1.0`
 
 ## Credits & Data Sources
 
-- Cross-reference data derived from [OpenBible.info](https://www.openbible.info/labs/cross-references/) (CC-BY), based on the public-domain *Treasury of Scripture Knowledge*.
+- **BibleShow 5** is created and maintained by **Miodrag Recheşan** (Romania, [BibleShow.net](https://www.bibleshow.net) / `contact@BibleShow.net`), with code-signing support provided by **eBiblia Ministries**. Huge thanks to Miodrag for building BibleShow and generously sharing the new BibleShow HTTP API (v1) documentation to help improve this Companion integration.
+  - *Note*: This is an independent community Bitfocus Companion module and is not officially affiliated with BibleShow.
+- **Cross-Reference Data**: Derived from [OpenBible.info](https://www.openbible.info/labs/cross-references/) (CC-BY), based on the public-domain *Treasury of Scripture Knowledge* (TSK).

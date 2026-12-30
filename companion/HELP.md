@@ -18,3 +18,8 @@ Control **BibleShow 5** scripture presentation software via its built-in HTTP re
 - **Page 3 — Offline TSK Cross-References**: Bundled **Treasury of Scripture Knowledge** database (332,150 top cross-references across 29,364 verses, CC-BY OpenBible.info) works **100% offline** with up to 28 highest-voted cross-references per verse (2 pages of 14 buttons).
 - **Live Control & Navigation**: Show Live, Preview, Freeze, Hide/Clear, Toggle Show/Hide, Add to Program, Next/Prev Verse & Chapter, Switch/Cycle Version (`TAM` ↔ `KJV`).
 - **Tamil & English Book Labels**: Automatically shows BibleShow 5's exact Tamil abbreviations (`ஆதி`, `சங்`, `லூக்`, `யோவா`, `வெளிப்`, etc.) when the active Bible version is Tamil (`TAM`), and English abbreviations (`Gen`, `Psa`, `Luke`, `John`, `Rev`, etc.) when English (`KJV`).
+
+### Credits
+
+- **BibleShow 5** is developed by **Miodrag Recheşan** (Romania, [BibleShow.net](https://www.bibleshow.net) / `contact@BibleShow.net`), with digital signing supported by **eBiblia Ministries**.
+- Cross-reference data from [OpenBible.info](https://www.openbible.info/labs/cross-references/) (CC-BY), derived from the public-domain *Treasury of Scripture Knowledge*.
