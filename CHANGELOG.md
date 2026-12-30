@@ -2,6 +2,21 @@
 
 All notable changes to **companion-module-bibleshow** are documented here.
 
+## [1.6.4] - 2026-12-31
+
+### Added & Aligned (Full Comparison with Beta `28283`)
+- **Tamil-safe `visualLength()` + word-boundary `formatVerseSnippet()` + `splitVerseIntoChunks()`** (`src/tsk.js`), ported directly from Beta `28283` so Tamil combining vowel signs (`\p{M}`) are no longer counted against snippet length, and ref + snippet uses Beta's clean 2-line layout (`Book Ch:V\n<snippet>`).
+- **Per-feedback `showVerseText` & `snippetChars` options** on `picker_slot` (default `40`), `history_slot` (default `48`), and `tsk_slot` (default `48`) — matching Beta `28283`.
+- **TSK Verse Display & Panoramic Reader Strip** (works locally on `8282` via `verseTextCache` + live verse text):
+  - Feedbacks: `tsk_verse_display`, `tsk_verse_chunk_slot`, `is_hidden`, `connected`.
+  - Actions: `tsk_verse_next_chunk`, `tsk_verse_show`, `tsk_strip_next_page`, `btn_font_reset`, plus `pageSize` option on `tsk_prev_page` / `tsk_next_page`.
+  - Variables: `tsk_source_text`, `tsk_verse_ref`, `tsk_verse_text`, `tsk_verse_chunk`, `tsk_verse_page`, `tsk_strip_page`, `tsk_verse_chunk_1..7`.
+- **Rebuilt Page `33` (`BS TSK`) to match Beta Page `53` 1:1**:
+  - `(0,6)` = **`tsk_verse_display`** (tap to page text, hold `500 ms` to show live).
+  - `(0,7)` = **`↻ SYNC (8282)`** (`refresh` + `connected` green tally).
+  - Kept **Page `32` (`BS History`)** Verse Font `A-` / `A+` at `(0,6)` / `(0,7)` as requested, plus all Pages 62–65 cyclic Col 0 links and `(3,0)` short-press Page `27` / long-press `cycle_version`.
+- Kept **Companion v5 "Shrink to fit" (`fontsizeAllowShrink: true`)** + tuned `%` sizes (`30%` / `34%` / `38%`) on all 93 buttons in **`BibleShow5-XL-AllPages.companionconfig`**, with `size` omitted from slot/reader feedbacks when `fontOffset === 0`.
+
 ## [1.6.3] - 2026-12-31
 
 ### Changed

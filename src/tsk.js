@@ -4,9 +4,9 @@ const fs = require('fs')
 const path = require('path')
 const zlib = require('zlib')
 const { combineRgb } = require('@companion-module/base')
-const { formatSnippet, wrapSnippetLines, shouldShowVerseText, getSnippetLength, getCachedVerseText } = require('./picker')
 
 const TSK_SLOTS = 14
+const TSK_VERSE_CHUNK_SLOTS = 7
 let tskCache = null
 let tskLoadError = null
 
@@ -46,9 +46,63 @@ function loadTskDatabase(log) {
 }
 
 /**
+ * Measure approximate visual width of text (ignoring combining marks like Tamil vowel signs).
+ */
+function visualLength(str) {
+	return String(str || '').replace(/\p{M}/gu, '').length
+}
+
+/**
+ * Truncate verse text cleanly at a word boundary using visual character width (Tamil-safe).
+ */
+function formatVerseSnippet(text, maxChars = 48) {
+	const cleaned = String(text || '').replace(/\s+/g, ' ').trim()
+	if (!cleaned) return ''
+	const limit = Math.max(16, Math.min(120, Number(maxChars) || 48))
+	if (visualLength(cleaned) <= limit) return cleaned
+	const words = cleaned.split(' ')
+	let out = ''
+	for (const word of words) {
+		const cand = out ? `${out} ${word}` : word
+		if (out && visualLength(cand) > limit - 1) break
+		out = cand
+	}
+	return out ? `${out}…` : `${cleaned.slice(0, limit - 1)}…`
+}
+
+let lastSplitKey = ''
+let lastSplitResult = []
+
+/**
+ * Split verse text into readable word-bounded chunks for Stream Deck buttons.
+ */
+function splitVerseIntoChunks(text, maxChars = 55) {
+	const cleaned = String(text || '').replace(/\s+/g, ' ').trim()
+	if (!cleaned) return []
+	const limit = Math.max(20, Math.min(200, Number(maxChars) || 55))
+	const memoKey = `${limit}|${cleaned}`
+	if (memoKey === lastSplitKey) return lastSplitResult
+
+	const words = cleaned.split(' ')
+	const chunks = []
+	let current = ''
+	for (const word of words) {
+		const candidate = current ? `${current} ${word}` : word
+		if (current && visualLength(candidate) > limit) {
+			chunks.push(current)
+			current = word
+		} else {
+			current = candidate
+		}
+	}
+	if (current) chunks.push(current)
+	lastSplitKey = memoKey
+	lastSplitResult = chunks
+	return chunks
+}
+
+/**
  * Parse a compact TSK ref entry like "45:5:8" or "62:4:9-10".
- * @param {string} entry
- * @returns {{book:number, chapter:number, verse:number, endVerse:number}|null}
  */
 function parseTskEntry(entry) {
 	const m = String(entry || '').match(/^(\d+):(\d+):(\d+)(?:-(\d+))?$/)
@@ -71,13 +125,26 @@ function getCrossReferences(book, chapter, verse, log) {
 	return raw.map(parseTskEntry).filter(Boolean)
 }
 
-function getTskTotalPages(refs) {
-	return Math.max(1, Math.ceil((refs ? refs.length : 0) / TSK_SLOTS))
+function getTskTotalPages(refs, pageSize = TSK_SLOTS) {
+	const size = Math.max(1, Number(pageSize) || TSK_SLOTS)
+	return Math.max(1, Math.ceil((refs ? refs.length : 0) / size))
 }
 
-function getTskSlotInfo(instance, slotIndex, formatBookLabel, adjustFontSize) {
+function lookupCachedText(instance, book, chapter, verse) {
+	const cache = instance && instance.verseTextCache
+	if (!cache) return ''
+	const ver = String((instance.state && instance.state.version) || '').toUpperCase()
+	if (ver) {
+		const exact = cache.get(`${ver}:${book}:${chapter}:${verse}`)
+		if (exact) return exact
+	}
+	return cache.get(`${book}:${chapter}:${verse}`) || ''
+}
+
+function getTskSlotInfo(instance, slotIndex, formatBookLabel, adjustFontSize, pageSizeOverride, opts = {}) {
 	const refs = instance.currentTskRefs || []
-	const idx = (instance.tsk.page || 0) * TSK_SLOTS + (Number(slotIndex) - 1)
+	const pageSize = Math.max(1, Number(pageSizeOverride) || (instance.tsk && Number(instance.tsk.pageSize)) || TSK_SLOTS)
+	const idx = ((instance.tsk && instance.tsk.page) || 0) * pageSize + (Number(slotIndex) - 1)
 	if (idx < 0 || idx >= refs.length) {
 		return {
 			empty: true,
@@ -92,12 +159,19 @@ function getTskSlotInfo(instance, slotIndex, formatBookLabel, adjustFontSize) {
 	const ref = refs[idx]
 	const bookLabel = formatBookLabel(instance, ref.book)
 	const verseStr = ref.endVerse > ref.verse ? `${ref.verse}-${ref.endVerse}` : `${ref.verse}`
-	const cached = shouldShowVerseText(instance)
-		? getCachedVerseText(instance, ref.book, ref.chapter, ref.verse)
-		: ''
-	const snippet = cached ? formatSnippet(cached, getSnippetLength(instance)) : ''
-	const wrapped = snippet ? wrapSnippetLines(snippet, /[\u0B80-\u0BFF]/.test(snippet) ? 9 : 12) : ''
-	const text = wrapped ? `${bookLabel} ${ref.chapter}:${verseStr}\n${wrapped}` : `${bookLabel}\n${ref.chapter}:${verseStr}`
+	const header = `${bookLabel} ${ref.chapter}:${verseStr}`
+
+	const globalShow = !(instance && instance.config && instance.config.showVerseText === false)
+	const showVerseText =
+		opts.showVerseText !== undefined
+			? Boolean(opts.showVerseText)
+			: typeof instance.showVerseTextOverride === 'boolean'
+				? instance.showVerseTextOverride
+				: globalShow
+	const snippetChars = Math.max(16, Math.min(120, Number(opts.snippetChars) || Number(instance.config && instance.config.snippetLength) || 48))
+	const cached = showVerseText ? lookupCachedText(instance, ref.book, ref.chapter, ref.verse) : ''
+	const snippet = cached ? formatVerseSnippet(cached, snippetChars) : ''
+	const text = snippet ? `${header}\n${snippet}` : `${bookLabel}\n${ref.chapter}:${verseStr}`
 
 	const isLiveMatch =
 		instance.state.book === ref.book &&
@@ -118,17 +192,187 @@ function getTskSlotInfo(instance, slotIndex, formatBookLabel, adjustFontSize) {
 		empty: false,
 		ref,
 		text,
-		size: wrapped ? 'auto' : adjustFontSize(instance, '14'),
+		size: snippet ? 'auto' : adjustFontSize(instance, '14'),
 		bgcolor,
 		color,
 	}
 }
 
+/**
+ * Build display text, font size, and tally colors for the TSK Verse Display button.
+ */
+function getTskVerseDisplayInfo(instance, formatBookLabel, { mode = 'chunk', source = 'selected', maxChars = 55 } = {}) {
+	const tsk = instance.tsk || {}
+	const state = instance.state || {}
+
+	const useSource = source === 'pinned'
+	const book = useSource ? tsk.sourceBook || state.book || 0 : tsk.selectedBook || state.book || 0
+	const chapter = useSource ? tsk.sourceChapter || state.chapter || 0 : tsk.selectedChapter || state.chapter || 0
+	const verse = useSource ? tsk.sourceVerse || state.verse || 0 : tsk.selectedVerse || state.verse || 0
+	const text = useSource
+		? tsk.sourceText || lookupCachedText(instance, book, chapter, verse) || (book === state.book && chapter === state.chapter && verse === state.verse ? state.verseText || '' : '')
+		: tsk.selectedText || lookupCachedText(instance, book, chapter, verse) || (book === state.book && chapter === state.chapter && verse === state.verse ? state.verseText || '' : '')
+
+	const refLabel = book && chapter && verse ? `${formatBookLabel(instance, book)} ${chapter}:${verse}` : ''
+	const chunks = splitVerseIntoChunks(text, maxChars)
+	const totalChunks = Math.max(1, chunks.length)
+	const chunkIdx = Math.max(0, Math.min(totalChunks - 1, Number(tsk.textChunk) || 0))
+	const chunkText = chunks[chunkIdx] || ''
+
+	const isMatch = book > 0 && state.book === book && state.chapter === chapter && state.verse === verse
+	let bgcolor = combineRgb(30, 44, 72)
+	const color = combineRgb(255, 255, 255)
+	if (isMatch && state.state === 'showing') bgcolor = combineRgb(190, 0, 0)
+	else if (isMatch && state.state === 'frozen') bgcolor = combineRgb(0, 135, 175)
+	else if (isMatch && state.state === 'preview') bgcolor = combineRgb(0, 118, 52)
+
+	if (!refLabel && !text) {
+		return {
+			text: 'TSK\nVERSE\nTEXT',
+			chunkText: '',
+			refLabel: '',
+			page: 1,
+			totalPages: 1,
+			size: '14',
+			bgcolor: combineRgb(24, 28, 40),
+			color: combineRgb(150, 155, 170),
+		}
+	}
+
+	if (mode === 'full') {
+		return {
+			text: text ? `${refLabel}\n${text}` : `${refLabel}\n(no text cached)`,
+			chunkText: text,
+			refLabel,
+			page: 1,
+			totalPages: 1,
+			size: 'auto',
+			bgcolor,
+			color,
+		}
+	}
+
+	const header = totalChunks > 1 ? `${refLabel} (${chunkIdx + 1}/${totalChunks})` : refLabel
+	return {
+		text: chunkText ? `${header}\n${chunkText}` : `${refLabel}\n(tap ref first)`,
+		chunkText,
+		refLabel,
+		page: chunkIdx + 1,
+		totalPages: totalChunks,
+		size: 'auto',
+		bgcolor,
+		color,
+	}
+}
+
+/**
+ * Build display text, font size, and tally colors for one slot (1..N) of a multi-button
+ * panoramic TSK verse reader strip (matches Beta module).
+ */
+function getTskVerseChunkSlotInfo(
+	instance,
+	slotIndex,
+	formatBookLabel,
+	{ slotsPerPage = TSK_VERSE_CHUNK_SLOTS, maxChars = 38, source = 'selected', showRefOnFirst = true } = {}
+) {
+	const tsk = instance.tsk || {}
+	const state = instance.state || {}
+
+	const useSource = source === 'pinned'
+	const book = useSource ? tsk.sourceBook || state.book || 0 : tsk.selectedBook || state.book || 0
+	const chapter = useSource ? tsk.sourceChapter || state.chapter || 0 : tsk.selectedChapter || state.chapter || 0
+	const verse = useSource ? tsk.sourceVerse || state.verse || 0 : tsk.selectedVerse || state.verse || 0
+	const text = useSource
+		? tsk.sourceText || lookupCachedText(instance, book, chapter, verse) || (book === state.book && chapter === state.chapter && verse === state.verse ? state.verseText || '' : '')
+		: tsk.selectedText || lookupCachedText(instance, book, chapter, verse) || (book === state.book && chapter === state.chapter && verse === state.verse ? state.verseText || '' : '')
+
+	const refLabel = book && chapter && verse ? `${formatBookLabel(instance, book)} ${chapter}:${verse}` : ''
+	const sizePerPage = Math.max(1, Number(slotsPerPage) || TSK_VERSE_CHUNK_SLOTS)
+	const chunks = splitVerseIntoChunks(text, maxChars)
+	const totalStripPages = Math.max(1, Math.ceil(chunks.length / sizePerPage))
+	const stripPage = Math.max(0, Math.min(totalStripPages - 1, Number(tsk.stripPage) || 0))
+	const slot = Math.max(1, Number(slotIndex) || 1)
+	const chunkIdx = stripPage * sizePerPage + (slot - 1)
+	const chunkText = chunks[chunkIdx] || ''
+
+	const isMatch = book > 0 && state.book === book && state.chapter === chapter && state.verse === verse
+	let activeBg = combineRgb(30, 44, 72)
+	if (isMatch && state.state === 'showing') activeBg = combineRgb(190, 0, 0)
+	else if (isMatch && state.state === 'frozen') activeBg = combineRgb(0, 135, 175)
+	else if (isMatch && state.state === 'preview') activeBg = combineRgb(0, 118, 52)
+
+	if (!text && !refLabel) {
+		return {
+			empty: true,
+			text: '',
+			chunkText: '',
+			refLabel: '',
+			stripPage: 1,
+			totalStripPages: 1,
+			size: '14',
+			bgcolor: combineRgb(18, 20, 28),
+			color: combineRgb(90, 95, 110),
+		}
+	}
+
+	if (!text && refLabel) {
+		return {
+			empty: slot !== 1,
+			text: slot === 1 ? `${refLabel}\n(no text cached)` : '',
+			chunkText: '',
+			refLabel,
+			stripPage: 1,
+			totalStripPages: 1,
+			size: '14',
+			bgcolor: slot === 1 ? activeBg : combineRgb(18, 20, 28),
+			color: slot === 1 ? combineRgb(230, 235, 245) : combineRgb(90, 95, 110),
+		}
+	}
+
+	if (!chunkText) {
+		return {
+			empty: true,
+			text: '',
+			chunkText: '',
+			refLabel,
+			stripPage: stripPage + 1,
+			totalStripPages,
+			size: '14',
+			bgcolor: combineRgb(18, 20, 28),
+			color: combineRgb(90, 95, 110),
+		}
+	}
+
+	let label = chunkText
+	if (slot === 1 && showRefOnFirst && refLabel) {
+		const header = totalStripPages > 1 ? `${refLabel} (${stripPage + 1}/${totalStripPages})` : refLabel
+		label = `${header}\n${chunkText}`
+	}
+
+	return {
+		empty: false,
+		text: label,
+		chunkText,
+		refLabel,
+		stripPage: stripPage + 1,
+		totalStripPages,
+		size: 'auto',
+		bgcolor: activeBg,
+		color: combineRgb(255, 255, 255),
+	}
+}
+
 module.exports = {
 	TSK_SLOTS,
+	TSK_VERSE_CHUNK_SLOTS,
 	loadTskDatabase,
 	parseTskEntry,
 	getCrossReferences,
 	getTskTotalPages,
 	getTskSlotInfo,
+	visualLength,
+	formatVerseSnippet,
+	splitVerseIntoChunks,
+	getTskVerseDisplayInfo,
+	getTskVerseChunkSlotInfo,
 }

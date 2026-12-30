@@ -4,7 +4,7 @@ const { combineRgb } = require('@companion-module/base')
 const { STANDARD_BOOKS } = require('./books')
 const { PICKER_SLOTS, getSlotInfo, formatBookLabel, adjustFontSize } = require('./picker')
 const { HISTORY_SLOTS, getHistorySlotInfo } = require('./history')
-const { TSK_SLOTS, getTskSlotInfo } = require('./tsk')
+const { TSK_SLOTS, TSK_VERSE_CHUNK_SLOTS, getTskSlotInfo, getTskVerseDisplayInfo, getTskVerseChunkSlotInfo } = require('./tsk')
 
 function getFeedbacks(instance) {
 	const bookChoices = STANDARD_BOOKS.map((b) => ({ id: b.num, label: `${b.num}. ${b.name}` }))
@@ -56,6 +56,28 @@ function getFeedbacks(instance) {
 			},
 			options: [],
 			callback: () => instance.state.state === 'playing',
+		},
+
+		is_hidden: {
+			name: 'Display Is Hidden',
+			type: 'boolean',
+			defaultStyle: {
+				bgcolor: combineRgb(60, 60, 60),
+				color: combineRgb(200, 200, 200),
+			},
+			options: [],
+			callback: () => instance.state.display === 'hidden',
+		},
+
+		connected: {
+			name: 'Connected to BibleShow (port 8282)',
+			type: 'boolean',
+			defaultStyle: {
+				bgcolor: combineRgb(0, 145, 70),
+				color: combineRgb(255, 255, 255),
+			},
+			options: [],
+			callback: () => Boolean(instance.connected),
 		},
 
 		display_state: {
@@ -175,9 +197,27 @@ function getFeedbacks(instance) {
 					min: 1,
 					max: PICKER_SLOTS,
 				},
+				{
+					type: 'checkbox',
+					id: 'showVerseText',
+					label: 'Show Verse Text Inside Buttons (Verses Mode)',
+					default: true,
+				},
+				{
+					type: 'number',
+					id: 'snippetChars',
+					label: 'Max Verse Characters',
+					default: 40,
+					min: 16,
+					max: 120,
+					isVisible: (opts) => opts.showVerseText !== false,
+				},
 			],
 			callback: (feedback) => {
-				const info = getSlotInfo(instance, Number(feedback.options.slot) || 1)
+				const info = getSlotInfo(instance, Number(feedback.options.slot) || 1, {
+					showVerseText: feedback.options.showVerseText !== false,
+					snippetChars: Number(feedback.options.snippetChars) || 40,
+				})
 				const out = {
 					text: info.text,
 					color: info.color,
@@ -236,13 +276,32 @@ function getFeedbacks(instance) {
 					min: 1,
 					max: HISTORY_SLOTS,
 				},
+				{
+					type: 'checkbox',
+					id: 'showVerseText',
+					label: 'Show Verse Text Inside Button',
+					default: true,
+				},
+				{
+					type: 'number',
+					id: 'snippetChars',
+					label: 'Max Verse Characters',
+					default: 48,
+					min: 16,
+					max: 120,
+					isVisible: (opts) => opts.showVerseText !== false,
+				},
 			],
 			callback: (feedback) => {
 				const info = getHistorySlotInfo(
 					instance,
 					Number(feedback.options.slot) || 1,
 					formatBookLabel,
-					adjustFontSize
+					adjustFontSize,
+					{
+						showVerseText: feedback.options.showVerseText !== false,
+						snippetChars: Number(feedback.options.snippetChars) || 48,
+					}
 				)
 				const out = {
 					text: info.text,
@@ -279,13 +338,33 @@ function getFeedbacks(instance) {
 					min: 1,
 					max: TSK_SLOTS,
 				},
+				{
+					type: 'checkbox',
+					id: 'showVerseText',
+					label: 'Show Verse Text Inside Button',
+					default: true,
+				},
+				{
+					type: 'number',
+					id: 'snippetChars',
+					label: 'Max Verse Characters',
+					default: 48,
+					min: 16,
+					max: 120,
+					isVisible: (opts) => opts.showVerseText !== false,
+				},
 			],
 			callback: (feedback) => {
 				const info = getTskSlotInfo(
 					instance,
 					Number(feedback.options.slot) || 1,
 					formatBookLabel,
-					adjustFontSize
+					adjustFontSize,
+					undefined,
+					{
+						showVerseText: feedback.options.showVerseText !== false,
+						snippetChars: Number(feedback.options.snippetChars) || 48,
+					}
 				)
 				const out = {
 					text: info.text,
@@ -306,6 +385,116 @@ function getFeedbacks(instance) {
 			},
 			options: [],
 			callback: () => Boolean(instance.tsk && instance.tsk.pinned),
+		},
+		tsk_verse_display: {
+			name: 'TSK: Display Verse Text on Button',
+			type: 'advanced',
+			options: [
+				{
+					type: 'dropdown',
+					id: 'mode',
+					label: 'Text Mode',
+					default: 'chunk',
+					choices: [
+						{ id: 'chunk', label: 'Readable Pages (tap to scroll)' },
+						{ id: 'full', label: 'Full Verse Text (auto-fit font)' },
+					],
+				},
+				{
+					type: 'dropdown',
+					id: 'source',
+					label: 'Verse Source',
+					default: 'selected',
+					choices: [
+						{ id: 'selected', label: 'Selected / Previewed TSK Verse' },
+						{ id: 'pinned', label: 'Pinned TSK Source Verse' },
+					],
+				},
+				{
+					type: 'number',
+					id: 'maxChars',
+					label: 'Characters per Page (Paged mode)',
+					default: 55,
+					min: 20,
+					max: 200,
+					isVisible: (opts) => opts.mode !== 'full',
+				},
+			],
+			callback: (feedback) => {
+				const info = getTskVerseDisplayInfo(instance, formatBookLabel, {
+					mode: feedback.options.mode || 'chunk',
+					source: feedback.options.source || 'selected',
+					maxChars: Number(feedback.options.maxChars) || 55,
+				})
+				const out = {
+					text: info.text,
+					color: info.color,
+					bgcolor: info.bgcolor,
+				}
+				if (Number(instance.fontOffset) !== 0) out.size = info.size
+				return out
+			},
+		},
+		tsk_verse_chunk_slot: {
+			name: 'TSK: Verse Reader Strip Slot (1-14)',
+			type: 'advanced',
+			options: [
+				{
+					type: 'number',
+					id: 'slot',
+					label: 'Strip Slot Number (1-14)',
+					default: 1,
+					min: 1,
+					max: 14,
+				},
+				{
+					type: 'number',
+					id: 'slotsPerPage',
+					label: 'Total Buttons in Strip',
+					default: TSK_VERSE_CHUNK_SLOTS,
+					min: 1,
+					max: 14,
+				},
+				{
+					type: 'number',
+					id: 'maxChars',
+					label: 'Characters per Button',
+					default: 38,
+					min: 15,
+					max: 120,
+				},
+				{
+					type: 'dropdown',
+					id: 'source',
+					label: 'Verse Source',
+					default: 'selected',
+					choices: [
+						{ id: 'selected', label: 'Selected / Previewed TSK Verse' },
+						{ id: 'pinned', label: 'Pinned TSK Source Verse' },
+					],
+				},
+				{
+					type: 'checkbox',
+					id: 'showRefOnFirst',
+					label: 'Show Reference Header on Slot 1',
+					default: true,
+				},
+			],
+			callback: (feedback) => {
+				const info = getTskVerseChunkSlotInfo(instance, Number(feedback.options.slot) || 1, formatBookLabel, {
+					slotsPerPage: Number(feedback.options.slotsPerPage) || TSK_VERSE_CHUNK_SLOTS,
+					maxChars: Number(feedback.options.maxChars) || 38,
+					source: feedback.options.source || 'selected',
+					showRefOnFirst: feedback.options.showRefOnFirst !== false,
+				})
+				const out = {
+					text: info.text,
+					color: info.color,
+					bgcolor: info.bgcolor,
+				}
+				if (Number(instance.fontOffset) !== 0) out.size = info.size
+				return out
+			},
 		},
 
 		autoplay_active: {

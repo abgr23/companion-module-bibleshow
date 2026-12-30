@@ -4,6 +4,7 @@ const { combineRgb } = require('@companion-module/base')
 const { STANDARD_BOOKS, getBookByNum } = require('./books')
 const { TAMIL_BOOK_LABELS } = require('./tam_books')
 const { getChapterCount, getVerseCount } = require('./verse_counts')
+const { formatVerseSnippet } = require('./tsk')
 
 const PICKER_SLOTS = 14 // 2 rows × 7 columns on Stream Deck XL
 const FONT_STEPS = ['14', '16', '18', '24', '30', '44']
@@ -35,17 +36,8 @@ function adjustFontSize(instance, baseSize) {
 	return FONT_STEPS[nextIdx]
 }
 
-function formatSnippet(text, maxChars = 24) {
-	const clean = String(text || '').replace(/\s+/g, ' ').trim()
-	if (!clean) return ''
-	const hasTamil = /[\u0B80-\u0BFF]/.test(clean)
-	const rawLimit = Math.max(10, Math.min(100, Number(maxChars) || 24))
-	// Tamil glyphs are wider than Latin; tighten slightly when using default lengths
-	const limit = hasTamil && rawLimit <= 30 ? Math.max(10, Math.floor(rawLimit * 0.78)) : rawLimit
-	if (clean.length <= limit) return clean
-	const cut = clean.slice(0, limit - 1)
-	const lastSpace = cut.lastIndexOf(' ')
-	return `${(lastSpace > Math.floor(limit * 0.45) ? cut.slice(0, lastSpace) : cut).trim()}…`
+function formatSnippet(text, maxChars = 40) {
+	return formatVerseSnippet(text, maxChars)
 }
 
 function wrapSnippetLines(snippet, lineChars = 12) {
@@ -99,7 +91,7 @@ function shouldShowVerseText(instance) {
 }
 
 function getSnippetLength(instance) {
-	return (instance && instance.config && Number(instance.config.snippetLength)) || 24
+	return (instance && instance.config && Number(instance.config.snippetLength)) || 40
 }
 
 function getEffectiveButtonFontLabel(instance) {
@@ -231,7 +223,7 @@ function ensurePickerFocusPage(instance, itemNumber) {
 /**
  * Compute label, value, and colors for a single dynamic picker slot (1..14).
  */
-function getSlotInfo(instance, slotIndex) {
+function getSlotInfo(instance, slotIndex, opts = {}) {
 	const p = instance.picker
 	const idx = p.page * PICKER_SLOTS + (Number(slotIndex) - 1)
 	const total = getPickerTotalItems(instance)
@@ -325,15 +317,19 @@ function getSlotInfo(instance, slotIndex) {
 		bgcolor = combineRgb(140, 0, 160)
 	}
 
-	const rawVerseText = shouldShowVerseText(instance)
+	const showVerseText =
+		opts.showVerseText !== undefined
+			? Boolean(opts.showVerseText)
+			: shouldShowVerseText(instance)
+	const snippetChars = Math.max(16, Math.min(120, Number(opts.snippetChars) || getSnippetLength(instance)))
+	const rawVerseText = showVerseText
 		? getCachedVerseText(instance, p.selectedBook, p.selectedChapter, verse)
 		: ''
-	const snippet = rawVerseText ? formatSnippet(rawVerseText, getSnippetLength(instance)) : ''
+	const snippet = rawVerseText ? formatVerseSnippet(rawVerseText, snippetChars) : ''
 	const refPrefix = formatBookLabel(instance, p.selectedBook)
-	const wrapped = snippet ? wrapSnippetLines(snippet, /[\u0B80-\u0BFF]/.test(snippet) ? 9 : 12) : ''
-	const text = wrapped ? `${refPrefix} ${p.selectedChapter}:${verse}\n${wrapped}` : String(verse)
-	// Keep plain verse numbers crisp & uniform (24pt); use 'auto' only for multi-line ref + text snippets
-	const size = wrapped ? 'auto' : adjustFontSize(instance, '24')
+	const text = snippet ? `${refPrefix} ${p.selectedChapter}:${verse}\n${snippet}` : String(verse)
+	// Keep plain verse numbers crisp & uniform (24pt); use 'auto' only for ref + text snippets
+	const size = snippet ? 'auto' : adjustFontSize(instance, '24')
 
 	return {
 		empty: false,

@@ -94,9 +94,9 @@ function getConfigFields() {
 			id: 'snippetLength',
 			label: 'Button Snippet Length (chars)',
 			width: 3,
-			default: 24,
-			min: 10,
-			max: 100,
+			default: 40,
+			min: 16,
+			max: 120,
 			isVisible: (config) => config.showVerseText !== false,
 		},
 		{

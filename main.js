@@ -25,10 +25,12 @@ const {
 	getHistorySlotInfo,
 } = require('./src/history')
 const {
+	TSK_SLOTS,
 	loadTskDatabase,
 	getCrossReferences,
 	getTskTotalPages,
 	getTskSlotInfo,
+	splitVerseIntoChunks,
 } = require('./src/tsk')
 const UpgradeScripts = require('./src/upgrades')
 
@@ -55,11 +57,19 @@ class BibleShowInstance extends InstanceBase {
 		this.showVerseTextOverride = undefined
 		this.tsk = {
 			page: 0,
+			pageSize: TSK_SLOTS,
 			lastKey: '',
 			pinned: false,
 			sourceBook: 0,
 			sourceChapter: 0,
 			sourceVerse: 0,
+			sourceText: '',
+			selectedBook: 0,
+			selectedChapter: 0,
+			selectedVerse: 0,
+			selectedText: '',
+			textChunk: 0,
+			stripPage: 0,
 		}
 		this.currentTskRefs = []
 		this.picker = {
@@ -258,6 +268,21 @@ class BibleShowInstance extends InstanceBase {
 				tskKey !== this.tsk.lastKey
 			) {
 				this.setTskSource(this.state.book, this.state.chapter, this.state.verse, false)
+			} else if (
+				this.tsk.selectedBook === this.state.book &&
+				this.tsk.selectedChapter === this.state.chapter &&
+				this.tsk.selectedVerse === this.state.verse &&
+				this.state.verseText
+			) {
+				this.tsk.selectedText = this.state.verseText
+			}
+			if (
+				this.tsk.sourceBook === this.state.book &&
+				this.tsk.sourceChapter === this.state.chapter &&
+				this.tsk.sourceVerse === this.state.verse &&
+				this.state.verseText
+			) {
+				this.tsk.sourceText = this.state.verseText
 			}
 		} else if (parsed.version) {
 			this.state = {
@@ -303,7 +328,11 @@ class BibleShowInstance extends InstanceBase {
 			'history_slot',
 			'tsk_slot',
 			'tsk_pinned',
-			'history_saved'
+			'tsk_verse_display',
+			'tsk_verse_chunk_slot',
+			'history_saved',
+			'is_hidden',
+			'connected'
 		)
 	}
 
@@ -459,9 +488,18 @@ class BibleShowInstance extends InstanceBase {
 		this.tsk.sourceChapter = c
 		this.tsk.sourceVerse = v
 		this.tsk.pinned = Boolean(pinned)
+		if (this.state.book === b && this.state.chapter === c && this.state.verse === v && this.state.verseText) {
+			this.tsk.sourceText = this.state.verseText
+		}
 		if (key !== this.tsk.lastKey) {
 			this.tsk.lastKey = key
 			this.tsk.page = 0
+			this.tsk.selectedBook = b
+			this.tsk.selectedChapter = c
+			this.tsk.selectedVerse = v
+			this.tsk.selectedText = this.tsk.sourceText || ''
+			this.tsk.textChunk = 0
+			this.tsk.stripPage = 0
 			this.currentTskRefs = getCrossReferences(b, c, v, (lvl, msg) => this.log(lvl, msg))
 		}
 	}
@@ -483,8 +521,12 @@ class BibleShowInstance extends InstanceBase {
 		}
 	}
 
-	stepTskPage(delta) {
-		const total = getTskTotalPages(this.currentTskRefs)
+	stepTskPage(delta, pageSizeOverride = 0) {
+		if (pageSizeOverride > 0) {
+			this.tsk.pageSize = Math.max(1, Math.min(TSK_SLOTS, Number(pageSizeOverride) || TSK_SLOTS))
+		}
+		const pageSize = this.tsk.pageSize || TSK_SLOTS
+		const total = getTskTotalPages(this.currentTskRefs, pageSize)
 		let next = (this.tsk.page || 0) + delta
 		if (next < 0) next = total - 1
 		if (next >= total) next = 0
@@ -492,15 +534,60 @@ class BibleShowInstance extends InstanceBase {
 		this.updatePickerUI()
 	}
 
+	stepTskVerseChunk(delta = 1, maxChars = 55) {
+		const text = this.tsk.selectedText || this.state.verseText || ''
+		const chunks = splitVerseIntoChunks(text, maxChars)
+		const total = Math.max(1, chunks.length)
+		let next = (this.tsk.textChunk || 0) + delta
+		if (next < 0) next = total - 1
+		if (next >= total) next = 0
+		this.tsk.textChunk = next
+		this.updatePickerUI()
+	}
+
+	stepTskStripPage(delta = 1, slotsPerPage = 7, maxChars = 38) {
+		const text = this.tsk.selectedText || this.state.verseText || ''
+		const chunks = splitVerseIntoChunks(text, maxChars)
+		const total = Math.max(1, Math.ceil(chunks.length / Math.max(1, Number(slotsPerPage) || 7)))
+		let next = (this.tsk.stripPage || 0) + delta
+		if (next < 0) next = total - 1
+		if (next >= total) next = 0
+		this.tsk.stripPage = next
+		this.updatePickerUI()
+	}
+
+	async showSelectedTskVerse() {
+		const b = this.tsk.selectedBook || this.state.book || 0
+		const c = this.tsk.selectedChapter || this.state.chapter || 0
+		const v = this.tsk.selectedVerse || this.state.verse || 0
+		if (!b || !c || !v) return
+		const version =
+			(this.config.defaultVersion && this.config.defaultVersion.trim()) ||
+			this.state.version ||
+			(this.availableVersions.length > 0 ? this.availableVersions[0] : '')
+		await this.executeCommand({ version, book: b, chapter: c, verse: v, action: 'shw' })
+	}
+
 	async handleTskSlot(slotIndex, overrideAction, lockSource = true) {
 		const info = getTskSlotInfo(this, slotIndex, formatBookLabel, adjustFontSize)
 		if (info.empty || !info.ref) return
 
 		// Anchor/pin TSK to the current source verse BEFORE navigating to the cross-ref
-		// so clicking/holding Gen 1:1's cross-refs keeps showing Gen 1:1's cross-refs!
 		if (lockSource && !this.tsk.pinned && this.state.book > 0 && this.state.chapter > 0 && this.state.verse > 0) {
 			this.setTskSource(this.state.book, this.state.chapter, this.state.verse, true)
 		}
+
+		// Point TSK Verse Display immediately at the selected cross-reference
+		this.tsk.selectedBook = info.ref.book
+		this.tsk.selectedChapter = info.ref.chapter
+		this.tsk.selectedVerse = info.ref.verse
+		this.tsk.textChunk = 0
+		this.tsk.stripPage = 0
+		const cachedExact =
+			this.verseTextCache.get(`${String(this.state.version || '').toUpperCase()}:${info.ref.book}:${info.ref.chapter}:${info.ref.verse}`) ||
+			this.verseTextCache.get(`${info.ref.book}:${info.ref.chapter}:${info.ref.verse}`) ||
+			''
+		this.tsk.selectedText = cachedExact
 
 		const version =
 			(this.config.defaultVersion && this.config.defaultVersion.trim()) ||

@@ -2251,6 +2251,14 @@
                   "slot": {
                     "isExpression": false,
                     "value": 1
+                  },
+                  "showVerseText": {
+                    "isExpression": false,
+                    "value": true
+                  },
+                  "snippetChars": {
+                    "isExpression": false,
+                    "value": 40
                   }
                 },
                 "isInverted": {
@@ -2536,6 +2544,14 @@
                   "slot": {
                     "isExpression": false,
                     "value": 2
+                  },
+                  "showVerseText": {
+                    "isExpression": false,
+                    "value": true
+                  },
+                  "snippetChars": {
+                    "isExpression": false,
+                    "value": 40
                   }
                 },
                 "isInverted": {
@@ -2821,6 +2837,14 @@
                   "slot": {
                     "isExpression": false,
                     "value": 3
+                  },
+                  "showVerseText": {
+                    "isExpression": false,
+                    "value": true
+                  },
+                  "snippetChars": {
+                    "isExpression": false,
+                    "value": 40
                   }
                 },
                 "isInverted": {
@@ -3106,6 +3130,14 @@
                   "slot": {
                     "isExpression": false,
                     "value": 4
+                  },
+                  "showVerseText": {
+                    "isExpression": false,
+                    "value": true
+                  },
+                  "snippetChars": {
+                    "isExpression": false,
+                    "value": 40
                   }
                 },
                 "isInverted": {
@@ -3391,6 +3423,14 @@
                   "slot": {
                     "isExpression": false,
                     "value": 5
+                  },
+                  "showVerseText": {
+                    "isExpression": false,
+                    "value": true
+                  },
+                  "snippetChars": {
+                    "isExpression": false,
+                    "value": 40
                   }
                 },
                 "isInverted": {
@@ -3676,6 +3716,14 @@
                   "slot": {
                     "isExpression": false,
                     "value": 6
+                  },
+                  "showVerseText": {
+                    "isExpression": false,
+                    "value": true
+                  },
+                  "snippetChars": {
+                    "isExpression": false,
+                    "value": 40
                   }
                 },
                 "isInverted": {
@@ -3961,6 +4009,14 @@
                   "slot": {
                     "isExpression": false,
                     "value": 7
+                  },
+                  "showVerseText": {
+                    "isExpression": false,
+                    "value": true
+                  },
+                  "snippetChars": {
+                    "isExpression": false,
+                    "value": 40
                   }
                 },
                 "isInverted": {
@@ -4486,6 +4542,14 @@
                   "slot": {
                     "isExpression": false,
                     "value": 8
+                  },
+                  "showVerseText": {
+                    "isExpression": false,
+                    "value": true
+                  },
+                  "snippetChars": {
+                    "isExpression": false,
+                    "value": 40
                   }
                 },
                 "isInverted": {
@@ -4771,6 +4835,14 @@
                   "slot": {
                     "isExpression": false,
                     "value": 9
+                  },
+                  "showVerseText": {
+                    "isExpression": false,
+                    "value": true
+                  },
+                  "snippetChars": {
+                    "isExpression": false,
+                    "value": 40
                   }
                 },
                 "isInverted": {
@@ -5056,6 +5128,14 @@
                   "slot": {
                     "isExpression": false,
                     "value": 10
+                  },
+                  "showVerseText": {
+                    "isExpression": false,
+                    "value": true
+                  },
+                  "snippetChars": {
+                    "isExpression": false,
+                    "value": 40
                   }
                 },
                 "isInverted": {
@@ -5341,6 +5421,14 @@
                   "slot": {
                     "isExpression": false,
                     "value": 11
+                  },
+                  "showVerseText": {
+                    "isExpression": false,
+                    "value": true
+                  },
+                  "snippetChars": {
+                    "isExpression": false,
+                    "value": 40
                   }
                 },
                 "isInverted": {
@@ -5626,6 +5714,14 @@
                   "slot": {
                     "isExpression": false,
                     "value": 12
+                  },
+                  "showVerseText": {
+                    "isExpression": false,
+                    "value": true
+                  },
+                  "snippetChars": {
+                    "isExpression": false,
+                    "value": 40
                   }
                 },
                 "isInverted": {
@@ -5911,6 +6007,14 @@
                   "slot": {
                     "isExpression": false,
                     "value": 13
+                  },
+                  "showVerseText": {
+                    "isExpression": false,
+                    "value": true
+                  },
+                  "snippetChars": {
+                    "isExpression": false,
+                    "value": 40
                   }
                 },
                 "isInverted": {
@@ -6196,6 +6300,14 @@
                   "slot": {
                     "isExpression": false,
                     "value": 14
+                  },
+                  "showVerseText": {
+                    "isExpression": false,
+                    "value": true
+                  },
+                  "snippetChars": {
+                    "isExpression": false,
+                    "value": 40
                   }
                 },
                 "isInverted": {
@@ -10412,6 +10524,14 @@
                   "slot": {
                     "isExpression": false,
                     "value": 1
+                  },
+                  "showVerseText": {
+                    "isExpression": false,
+                    "value": true
+                  },
+                  "snippetChars": {
+                    "isExpression": false,
+                    "value": 48
                   }
                 },
                 "isInverted": {
@@ -10697,6 +10817,14 @@
                   "slot": {
                     "isExpression": false,
                     "value": 2
+                  },
+                  "showVerseText": {
+                    "isExpression": false,
+                    "value": true
+                  },
+                  "snippetChars": {
+                    "isExpression": false,
+                    "value": 48
                   }
                 },
                 "isInverted": {
@@ -10982,6 +11110,14 @@
                   "slot": {
                     "isExpression": false,
                     "value": 3
+                  },
+                  "showVerseText": {
+                    "isExpression": false,
+                    "value": true
+                  },
+                  "snippetChars": {
+                    "isExpression": false,
+                    "value": 48
                   }
                 },
                 "isInverted": {
@@ -11267,6 +11403,14 @@
                   "slot": {
                     "isExpression": false,
                     "value": 4
+                  },
+                  "showVerseText": {
+                    "isExpression": false,
+                    "value": true
+                  },
+                  "snippetChars": {
+                    "isExpression": false,
+                    "value": 48
                   }
                 },
                 "isInverted": {
@@ -11552,6 +11696,14 @@
                   "slot": {
                     "isExpression": false,
                     "value": 5
+                  },
+                  "showVerseText": {
+                    "isExpression": false,
+                    "value": true
+                  },
+                  "snippetChars": {
+                    "isExpression": false,
+                    "value": 48
                   }
                 },
                 "isInverted": {
@@ -11837,6 +11989,14 @@
                   "slot": {
                     "isExpression": false,
                     "value": 6
+                  },
+                  "showVerseText": {
+                    "isExpression": false,
+                    "value": true
+                  },
+                  "snippetChars": {
+                    "isExpression": false,
+                    "value": 48
                   }
                 },
                 "isInverted": {
@@ -12122,6 +12282,14 @@
                   "slot": {
                     "isExpression": false,
                     "value": 7
+                  },
+                  "showVerseText": {
+                    "isExpression": false,
+                    "value": true
+                  },
+                  "snippetChars": {
+                    "isExpression": false,
+                    "value": 48
                   }
                 },
                 "isInverted": {
@@ -12647,6 +12815,14 @@
                   "slot": {
                     "isExpression": false,
                     "value": 8
+                  },
+                  "showVerseText": {
+                    "isExpression": false,
+                    "value": true
+                  },
+                  "snippetChars": {
+                    "isExpression": false,
+                    "value": 48
                   }
                 },
                 "isInverted": {
@@ -12932,6 +13108,14 @@
                   "slot": {
                     "isExpression": false,
                     "value": 9
+                  },
+                  "showVerseText": {
+                    "isExpression": false,
+                    "value": true
+                  },
+                  "snippetChars": {
+                    "isExpression": false,
+                    "value": 48
                   }
                 },
                 "isInverted": {
@@ -13217,6 +13401,14 @@
                   "slot": {
                     "isExpression": false,
                     "value": 10
+                  },
+                  "showVerseText": {
+                    "isExpression": false,
+                    "value": true
+                  },
+                  "snippetChars": {
+                    "isExpression": false,
+                    "value": 48
                   }
                 },
                 "isInverted": {
@@ -13502,6 +13694,14 @@
                   "slot": {
                     "isExpression": false,
                     "value": 11
+                  },
+                  "showVerseText": {
+                    "isExpression": false,
+                    "value": true
+                  },
+                  "snippetChars": {
+                    "isExpression": false,
+                    "value": 48
                   }
                 },
                 "isInverted": {
@@ -13787,6 +13987,14 @@
                   "slot": {
                     "isExpression": false,
                     "value": 12
+                  },
+                  "showVerseText": {
+                    "isExpression": false,
+                    "value": true
+                  },
+                  "snippetChars": {
+                    "isExpression": false,
+                    "value": 48
                   }
                 },
                 "isInverted": {
@@ -14072,6 +14280,14 @@
                   "slot": {
                     "isExpression": false,
                     "value": 13
+                  },
+                  "showVerseText": {
+                    "isExpression": false,
+                    "value": true
+                  },
+                  "snippetChars": {
+                    "isExpression": false,
+                    "value": 48
                   }
                 },
                 "isInverted": {
@@ -14357,6 +14573,14 @@
                   "slot": {
                     "isExpression": false,
                     "value": 14
+                  },
+                  "showVerseText": {
+                    "isExpression": false,
+                    "value": true
+                  },
+                  "snippetChars": {
+                    "isExpression": false,
+                    "value": 48
                   }
                 },
                 "isInverted": {
@@ -16991,7 +17215,12 @@
                       "id": "act_0233_b12274",
                       "connectionId": "bibleshow_xl_1",
                       "definitionId": "tsk_prev_page",
-                      "options": {},
+                      "options": {
+                        "pageSize": {
+                          "isExpression": false,
+                          "value": 0
+                        }
+                      },
                       "upgradeIndex": 0
                     }
                   ],
@@ -17449,7 +17678,12 @@
                       "id": "act_0235_881ed5",
                       "connectionId": "bibleshow_xl_1",
                       "definitionId": "tsk_next_page",
-                      "options": {},
+                      "options": {
+                        "pageSize": {
+                          "isExpression": false,
+                          "value": 0
+                        }
+                      },
                       "upgradeIndex": 0
                     }
                   ],
@@ -17793,7 +18027,7 @@
                   },
                   "color": {
                     "isExpression": false,
-                    "value": 3623790
+                    "value": 1977416
                   },
                   "cornerRadius": {
                     "isExpression": false,
@@ -17897,7 +18131,7 @@
                   },
                   "text": {
                     "isExpression": false,
-                    "value": "VERSE\nA-\n$(bibleshow:verse_font_size)"
+                    "value": "$(bibleshow:tsk_verse_ref)\n$(bibleshow:tsk_verse_chunk)"
                   },
                   "color": {
                     "isExpression": false,
@@ -17939,26 +18173,91 @@
               ]
             },
             "localVariables": [],
-            "feedbacks": [],
+            "feedbacks": [
+              {
+                "type": "feedback",
+                "id": "fb_0243_c7a51b",
+                "connectionId": "bibleshow_xl_1",
+                "definitionId": "tsk_verse_display",
+                "options": {
+                  "mode": {
+                    "isExpression": false,
+                    "value": "chunk"
+                  },
+                  "source": {
+                    "isExpression": false,
+                    "value": "selected"
+                  },
+                  "maxChars": {
+                    "isExpression": false,
+                    "value": 55
+                  }
+                },
+                "isInverted": {
+                  "isExpression": false,
+                  "value": false
+                },
+                "styleOverrides": [
+                  {
+                    "overrideId": "ovr_0244_bd2507",
+                    "elementId": "text0",
+                    "elementProperty": "text",
+                    "override": {
+                      "isExpression": false,
+                      "value": "text"
+                    }
+                  },
+                  {
+                    "overrideId": "ovr_0245_373c31",
+                    "elementId": "text0",
+                    "elementProperty": "color",
+                    "override": {
+                      "isExpression": false,
+                      "value": "color"
+                    }
+                  },
+                  {
+                    "overrideId": "ovr_0246_fd7508",
+                    "elementId": "box0",
+                    "elementProperty": "color",
+                    "override": {
+                      "isExpression": false,
+                      "value": "bgcolor"
+                    }
+                  }
+                ],
+                "upgradeIndex": 0
+              }
+            ],
             "steps": {
               "0": {
                 "action_sets": {
-                  "down": [
+                  "500": [
+                    {
+                      "type": "action",
+                      "id": "act_0242_963eb0",
+                      "connectionId": "bibleshow_xl_1",
+                      "definitionId": "tsk_verse_show",
+                      "options": {},
+                      "upgradeIndex": 0
+                    }
+                  ],
+                  "down": [],
+                  "up": [
                     {
                       "type": "action",
                       "id": "act_0241_8024d5",
                       "connectionId": "bibleshow_xl_1",
-                      "definitionId": "font_decrease",
+                      "definitionId": "tsk_verse_next_chunk",
                       "options": {
-                        "step": {
+                        "maxChars": {
                           "isExpression": false,
-                          "value": 0
+                          "value": 55
                         }
                       },
                       "upgradeIndex": 0
                     }
-                  ],
-                  "up": []
+                  ]
                 },
                 "options": {
                   "runWhileHeld": [],
@@ -18027,7 +18326,7 @@
                   },
                   "color": {
                     "isExpression": false,
-                    "value": 3623790
+                    "value": 4271405
                   },
                   "cornerRadius": {
                     "isExpression": false,
@@ -18131,7 +18430,7 @@
                   },
                   "text": {
                     "isExpression": false,
-                    "value": "VERSE\nA+\n$(bibleshow:verse_font_size)"
+                    "value": "↻\nSYNC\n(8282)"
                   },
                   "color": {
                     "isExpression": false,
@@ -18173,22 +18472,50 @@
               ]
             },
             "localVariables": [],
-            "feedbacks": [],
+            "feedbacks": [
+              {
+                "type": "feedback",
+                "id": "fb_0248_eb9a2a",
+                "connectionId": "bibleshow_xl_1",
+                "definitionId": "connected",
+                "options": {},
+                "isInverted": {
+                  "isExpression": false,
+                  "value": false
+                },
+                "styleOverrides": [
+                  {
+                    "overrideId": "ovr_0249_a80198",
+                    "elementId": "box0",
+                    "elementProperty": "color",
+                    "override": {
+                      "isExpression": false,
+                      "value": 29498
+                    }
+                  },
+                  {
+                    "overrideId": "ovr_0250_8d43e5",
+                    "elementId": "text0",
+                    "elementProperty": "color",
+                    "override": {
+                      "isExpression": false,
+                      "value": 16777215
+                    }
+                  }
+                ],
+                "upgradeIndex": 0
+              }
+            ],
             "steps": {
               "0": {
                 "action_sets": {
                   "down": [
                     {
                       "type": "action",
-                      "id": "act_0242_963eb0",
+                      "id": "act_0247_78ec1b",
                       "connectionId": "bibleshow_xl_1",
-                      "definitionId": "font_increase",
-                      "options": {
-                        "step": {
-                          "isExpression": false,
-                          "value": 0
-                        }
-                      },
+                      "definitionId": "refresh",
+                      "options": {},
                       "upgradeIndex": 0
                     }
                   ],
@@ -18416,7 +18743,7 @@
                   "down": [
                     {
                       "type": "action",
-                      "id": "act_0243_19631f",
+                      "id": "act_0251_69841d",
                       "connectionId": "internal",
                       "definitionId": "set_page",
                       "options": {
@@ -18650,13 +18977,21 @@
             "feedbacks": [
               {
                 "type": "feedback",
-                "id": "fb_0246_74a1ba",
+                "id": "fb_0254_f33e7c",
                 "connectionId": "bibleshow_xl_1",
                 "definitionId": "tsk_slot",
                 "options": {
                   "slot": {
                     "isExpression": false,
                     "value": 1
+                  },
+                  "showVerseText": {
+                    "isExpression": false,
+                    "value": true
+                  },
+                  "snippetChars": {
+                    "isExpression": false,
+                    "value": 48
                   }
                 },
                 "isInverted": {
@@ -18665,7 +19000,7 @@
                 },
                 "styleOverrides": [
                   {
-                    "overrideId": "ovr_0247_dbd6f4",
+                    "overrideId": "ovr_0255_b4f286",
                     "elementId": "text0",
                     "elementProperty": "text",
                     "override": {
@@ -18674,7 +19009,7 @@
                     }
                   },
                   {
-                    "overrideId": "ovr_0248_f5e166",
+                    "overrideId": "ovr_0256_a686be",
                     "elementId": "text0",
                     "elementProperty": "color",
                     "override": {
@@ -18683,7 +19018,7 @@
                     }
                   },
                   {
-                    "overrideId": "ovr_0249_a80198",
+                    "overrideId": "ovr_0257_351494",
                     "elementId": "box0",
                     "elementProperty": "color",
                     "override": {
@@ -18701,7 +19036,7 @@
                   "500": [
                     {
                       "type": "action",
-                      "id": "act_0245_2c5031",
+                      "id": "act_0253_c6005f",
                       "connectionId": "bibleshow_xl_1",
                       "definitionId": "tsk_select_slot",
                       "options": {
@@ -18724,7 +19059,7 @@
                   "down": [
                     {
                       "type": "action",
-                      "id": "act_0244_85a7d7",
+                      "id": "act_0252_098fb6",
                       "connectionId": "bibleshow_xl_1",
                       "definitionId": "tsk_select_slot",
                       "options": {
@@ -18964,13 +19299,21 @@
             "feedbacks": [
               {
                 "type": "feedback",
-                "id": "fb_0252_7b1e88",
+                "id": "fb_0260_efd7e9",
                 "connectionId": "bibleshow_xl_1",
                 "definitionId": "tsk_slot",
                 "options": {
                   "slot": {
                     "isExpression": false,
                     "value": 2
+                  },
+                  "showVerseText": {
+                    "isExpression": false,
+                    "value": true
+                  },
+                  "snippetChars": {
+                    "isExpression": false,
+                    "value": 48
                   }
                 },
                 "isInverted": {
@@ -18979,7 +19322,7 @@
                 },
                 "styleOverrides": [
                   {
-                    "overrideId": "ovr_0253_887eae",
+                    "overrideId": "ovr_0261_536c56",
                     "elementId": "text0",
                     "elementProperty": "text",
                     "override": {
@@ -18988,7 +19331,7 @@
                     }
                   },
                   {
-                    "overrideId": "ovr_0254_b52bad",
+                    "overrideId": "ovr_0262_d3434d",
                     "elementId": "text0",
                     "elementProperty": "color",
                     "override": {
@@ -18997,7 +19340,7 @@
                     }
                   },
                   {
-                    "overrideId": "ovr_0255_b4f286",
+                    "overrideId": "ovr_0263_a2ba54",
                     "elementId": "box0",
                     "elementProperty": "color",
                     "override": {
@@ -19015,7 +19358,7 @@
                   "500": [
                     {
                       "type": "action",
-                      "id": "act_0251_69841d",
+                      "id": "act_0259_af8fef",
                       "connectionId": "bibleshow_xl_1",
                       "definitionId": "tsk_select_slot",
                       "options": {
@@ -19038,7 +19381,7 @@
                   "down": [
                     {
                       "type": "action",
-                      "id": "act_0250_3bbacd",
+                      "id": "act_0258_46c73c",
                       "connectionId": "bibleshow_xl_1",
                       "definitionId": "tsk_select_slot",
                       "options": {
@@ -19278,13 +19621,21 @@
             "feedbacks": [
               {
                 "type": "feedback",
-                "id": "fb_0258_f24f06",
+                "id": "fb_0266_563c6d",
                 "connectionId": "bibleshow_xl_1",
                 "definitionId": "tsk_slot",
                 "options": {
                   "slot": {
                     "isExpression": false,
                     "value": 3
+                  },
+                  "showVerseText": {
+                    "isExpression": false,
+                    "value": true
+                  },
+                  "snippetChars": {
+                    "isExpression": false,
+                    "value": 48
                   }
                 },
                 "isInverted": {
@@ -19293,7 +19644,7 @@
                 },
                 "styleOverrides": [
                   {
-                    "overrideId": "ovr_0259_38791a",
+                    "overrideId": "ovr_0267_dabf98",
                     "elementId": "text0",
                     "elementProperty": "text",
                     "override": {
@@ -19302,7 +19653,7 @@
                     }
                   },
                   {
-                    "overrideId": "ovr_0260_9389e6",
+                    "overrideId": "ovr_0268_53652f",
                     "elementId": "text0",
                     "elementProperty": "color",
                     "override": {
@@ -19311,7 +19662,7 @@
                     }
                   },
                   {
-                    "overrideId": "ovr_0261_536c56",
+                    "overrideId": "ovr_0269_de507f",
                     "elementId": "box0",
                     "elementProperty": "color",
                     "override": {
@@ -19329,7 +19680,7 @@
                   "500": [
                     {
                       "type": "action",
-                      "id": "act_0257_88ef02",
+                      "id": "act_0265_88bc4e",
                       "connectionId": "bibleshow_xl_1",
                       "definitionId": "tsk_select_slot",
                       "options": {
@@ -19352,7 +19703,7 @@
                   "down": [
                     {
                       "type": "action",
-                      "id": "act_0256_c288e2",
+                      "id": "act_0264_dc850b",
                       "connectionId": "bibleshow_xl_1",
                       "definitionId": "tsk_select_slot",
                       "options": {
@@ -19592,13 +19943,21 @@
             "feedbacks": [
               {
                 "type": "feedback",
-                "id": "fb_0264_d093f3",
+                "id": "fb_0272_c2d63f",
                 "connectionId": "bibleshow_xl_1",
                 "definitionId": "tsk_slot",
                 "options": {
                   "slot": {
                     "isExpression": false,
                     "value": 4
+                  },
+                  "showVerseText": {
+                    "isExpression": false,
+                    "value": true
+                  },
+                  "snippetChars": {
+                    "isExpression": false,
+                    "value": 48
                   }
                 },
                 "isInverted": {
@@ -19607,7 +19966,7 @@
                 },
                 "styleOverrides": [
                   {
-                    "overrideId": "ovr_0265_115ba7",
+                    "overrideId": "ovr_0273_6619ac",
                     "elementId": "text0",
                     "elementProperty": "text",
                     "override": {
@@ -19616,7 +19975,7 @@
                     }
                   },
                   {
-                    "overrideId": "ovr_0266_dde46f",
+                    "overrideId": "ovr_0274_a147ab",
                     "elementId": "text0",
                     "elementProperty": "color",
                     "override": {
@@ -19625,7 +19984,7 @@
                     }
                   },
                   {
-                    "overrideId": "ovr_0267_dabf98",
+                    "overrideId": "ovr_0275_37e6cd",
                     "elementId": "box0",
                     "elementProperty": "color",
                     "override": {
@@ -19643,7 +20002,7 @@
                   "500": [
                     {
                       "type": "action",
-                      "id": "act_0263_ccfb90",
+                      "id": "act_0271_f2ad93",
                       "connectionId": "bibleshow_xl_1",
                       "definitionId": "tsk_select_slot",
                       "options": {
@@ -19666,7 +20025,7 @@
                   "down": [
                     {
                       "type": "action",
-                      "id": "act_0262_15c719",
+                      "id": "act_0270_75a2d2",
                       "connectionId": "bibleshow_xl_1",
                       "definitionId": "tsk_select_slot",
                       "options": {
@@ -19906,13 +20265,21 @@
             "feedbacks": [
               {
                 "type": "feedback",
-                "id": "fb_0270_e87b42",
+                "id": "fb_0278_1ebeff",
                 "connectionId": "bibleshow_xl_1",
                 "definitionId": "tsk_slot",
                 "options": {
                   "slot": {
                     "isExpression": false,
                     "value": 5
+                  },
+                  "showVerseText": {
+                    "isExpression": false,
+                    "value": true
+                  },
+                  "snippetChars": {
+                    "isExpression": false,
+                    "value": 48
                   }
                 },
                 "isInverted": {
@@ -19921,7 +20288,7 @@
                 },
                 "styleOverrides": [
                   {
-                    "overrideId": "ovr_0271_ddb1c2",
+                    "overrideId": "ovr_0279_84f977",
                     "elementId": "text0",
                     "elementProperty": "text",
                     "override": {
@@ -19930,7 +20297,7 @@
                     }
                   },
                   {
-                    "overrideId": "ovr_0272_846856",
+                    "overrideId": "ovr_0280_e802e9",
                     "elementId": "text0",
                     "elementProperty": "color",
                     "override": {
@@ -19939,7 +20306,7 @@
                     }
                   },
                   {
-                    "overrideId": "ovr_0273_6619ac",
+                    "overrideId": "ovr_0281_88cb81",
                     "elementId": "box0",
                     "elementProperty": "color",
                     "override": {
@@ -19957,7 +20324,7 @@
                   "500": [
                     {
                       "type": "action",
-                      "id": "act_0269_d23ed6",
+                      "id": "act_0277_965c9b",
                       "connectionId": "bibleshow_xl_1",
                       "definitionId": "tsk_select_slot",
                       "options": {
@@ -19980,7 +20347,7 @@
                   "down": [
                     {
                       "type": "action",
-                      "id": "act_0268_fbc011",
+                      "id": "act_0276_65679d",
                       "connectionId": "bibleshow_xl_1",
                       "definitionId": "tsk_select_slot",
                       "options": {
@@ -20220,13 +20587,21 @@
             "feedbacks": [
               {
                 "type": "feedback",
-                "id": "fb_0276_128ec9",
+                "id": "fb_0284_d09a10",
                 "connectionId": "bibleshow_xl_1",
                 "definitionId": "tsk_slot",
                 "options": {
                   "slot": {
                     "isExpression": false,
                     "value": 6
+                  },
+                  "showVerseText": {
+                    "isExpression": false,
+                    "value": true
+                  },
+                  "snippetChars": {
+                    "isExpression": false,
+                    "value": 48
                   }
                 },
                 "isInverted": {
@@ -20235,7 +20610,7 @@
                 },
                 "styleOverrides": [
                   {
-                    "overrideId": "ovr_0277_20ea28",
+                    "overrideId": "ovr_0285_162483",
                     "elementId": "text0",
                     "elementProperty": "text",
                     "override": {
@@ -20244,7 +20619,7 @@
                     }
                   },
                   {
-                    "overrideId": "ovr_0278_65f8af",
+                    "overrideId": "ovr_0286_671d7b",
                     "elementId": "text0",
                     "elementProperty": "color",
                     "override": {
@@ -20253,7 +20628,7 @@
                     }
                   },
                   {
-                    "overrideId": "ovr_0279_84f977",
+                    "overrideId": "ovr_0287_6c87cb",
                     "elementId": "box0",
                     "elementProperty": "color",
                     "override": {
@@ -20271,7 +20646,7 @@
                   "500": [
                     {
                       "type": "action",
-                      "id": "act_0275_becdfd",
+                      "id": "act_0283_b95040",
                       "connectionId": "bibleshow_xl_1",
                       "definitionId": "tsk_select_slot",
                       "options": {
@@ -20294,7 +20669,7 @@
                   "down": [
                     {
                       "type": "action",
-                      "id": "act_0274_662117",
+                      "id": "act_0282_df4acd",
                       "connectionId": "bibleshow_xl_1",
                       "definitionId": "tsk_select_slot",
                       "options": {
@@ -20534,13 +20909,21 @@
             "feedbacks": [
               {
                 "type": "feedback",
-                "id": "fb_0282_3f6c85",
+                "id": "fb_0290_e9f005",
                 "connectionId": "bibleshow_xl_1",
                 "definitionId": "tsk_slot",
                 "options": {
                   "slot": {
                     "isExpression": false,
                     "value": 7
+                  },
+                  "showVerseText": {
+                    "isExpression": false,
+                    "value": true
+                  },
+                  "snippetChars": {
+                    "isExpression": false,
+                    "value": 48
                   }
                 },
                 "isInverted": {
@@ -20549,7 +20932,7 @@
                 },
                 "styleOverrides": [
                   {
-                    "overrideId": "ovr_0283_11d719",
+                    "overrideId": "ovr_0291_e3283a",
                     "elementId": "text0",
                     "elementProperty": "text",
                     "override": {
@@ -20558,7 +20941,7 @@
                     }
                   },
                   {
-                    "overrideId": "ovr_0284_f3baef",
+                    "overrideId": "ovr_0292_250b8e",
                     "elementId": "text0",
                     "elementProperty": "color",
                     "override": {
@@ -20567,7 +20950,7 @@
                     }
                   },
                   {
-                    "overrideId": "ovr_0285_162483",
+                    "overrideId": "ovr_0293_a772ad",
                     "elementId": "box0",
                     "elementProperty": "color",
                     "override": {
@@ -20585,7 +20968,7 @@
                   "500": [
                     {
                       "type": "action",
-                      "id": "act_0281_20a0ff",
+                      "id": "act_0289_497874",
                       "connectionId": "bibleshow_xl_1",
                       "definitionId": "tsk_select_slot",
                       "options": {
@@ -20608,7 +20991,7 @@
                   "down": [
                     {
                       "type": "action",
-                      "id": "act_0280_c325cc",
+                      "id": "act_0288_468560",
                       "connectionId": "bibleshow_xl_1",
                       "definitionId": "tsk_select_slot",
                       "options": {
@@ -20854,7 +21237,7 @@
                   "down": [
                     {
                       "type": "action",
-                      "id": "act_0286_045a6b",
+                      "id": "act_0294_6fd2e0",
                       "connectionId": "internal",
                       "definitionId": "set_page",
                       "options": {
@@ -21088,13 +21471,21 @@
             "feedbacks": [
               {
                 "type": "feedback",
-                "id": "fb_0289_d7c656",
+                "id": "fb_0297_2bbc47",
                 "connectionId": "bibleshow_xl_1",
                 "definitionId": "tsk_slot",
                 "options": {
                   "slot": {
                     "isExpression": false,
                     "value": 8
+                  },
+                  "showVerseText": {
+                    "isExpression": false,
+                    "value": true
+                  },
+                  "snippetChars": {
+                    "isExpression": false,
+                    "value": 48
                   }
                 },
                 "isInverted": {
@@ -21103,7 +21494,7 @@
                 },
                 "styleOverrides": [
                   {
-                    "overrideId": "ovr_0290_c4915e",
+                    "overrideId": "ovr_0298_b41993",
                     "elementId": "text0",
                     "elementProperty": "text",
                     "override": {
@@ -21112,7 +21503,7 @@
                     }
                   },
                   {
-                    "overrideId": "ovr_0291_e3283a",
+                    "overrideId": "ovr_0299_a6ab0e",
                     "elementId": "text0",
                     "elementProperty": "color",
                     "override": {
@@ -21121,7 +21512,7 @@
                     }
                   },
                   {
-                    "overrideId": "ovr_0292_250b8e",
+                    "overrideId": "ovr_0300_31d78c",
                     "elementId": "box0",
                     "elementProperty": "color",
                     "override": {
@@ -21139,7 +21530,7 @@
                   "500": [
                     {
                       "type": "action",
-                      "id": "act_0288_468560",
+                      "id": "act_0296_399c74",
                       "connectionId": "bibleshow_xl_1",
                       "definitionId": "tsk_select_slot",
                       "options": {
@@ -21162,7 +21553,7 @@
                   "down": [
                     {
                       "type": "action",
-                      "id": "act_0287_358120",
+                      "id": "act_0295_a9f693",
                       "connectionId": "bibleshow_xl_1",
                       "definitionId": "tsk_select_slot",
                       "options": {
@@ -21402,13 +21793,21 @@
             "feedbacks": [
               {
                 "type": "feedback",
-                "id": "fb_0295_a63678",
+                "id": "fb_0303_edee43",
                 "connectionId": "bibleshow_xl_1",
                 "definitionId": "tsk_slot",
                 "options": {
                   "slot": {
                     "isExpression": false,
                     "value": 9
+                  },
+                  "showVerseText": {
+                    "isExpression": false,
+                    "value": true
+                  },
+                  "snippetChars": {
+                    "isExpression": false,
+                    "value": 48
                   }
                 },
                 "isInverted": {
@@ -21417,7 +21816,7 @@
                 },
                 "styleOverrides": [
                   {
-                    "overrideId": "ovr_0296_a489a7",
+                    "overrideId": "ovr_0304_296968",
                     "elementId": "text0",
                     "elementProperty": "text",
                     "override": {
@@ -21426,7 +21825,7 @@
                     }
                   },
                   {
-                    "overrideId": "ovr_0297_d0f1cd",
+                    "overrideId": "ovr_0305_97cacd",
                     "elementId": "text0",
                     "elementProperty": "color",
                     "override": {
@@ -21435,7 +21834,7 @@
                     }
                   },
                   {
-                    "overrideId": "ovr_0298_b41993",
+                    "overrideId": "ovr_0306_b0189f",
                     "elementId": "box0",
                     "elementProperty": "color",
                     "override": {
@@ -21453,7 +21852,7 @@
                   "500": [
                     {
                       "type": "action",
-                      "id": "act_0294_6fd2e0",
+                      "id": "act_0302_7cc8e0",
                       "connectionId": "bibleshow_xl_1",
                       "definitionId": "tsk_select_slot",
                       "options": {
@@ -21476,7 +21875,7 @@
                   "down": [
                     {
                       "type": "action",
-                      "id": "act_0293_d8426c",
+                      "id": "act_0301_0ac2c4",
                       "connectionId": "bibleshow_xl_1",
                       "definitionId": "tsk_select_slot",
                       "options": {
@@ -21716,13 +22115,21 @@
             "feedbacks": [
               {
                 "type": "feedback",
-                "id": "fb_0301_a96b73",
+                "id": "fb_0309_8baac3",
                 "connectionId": "bibleshow_xl_1",
                 "definitionId": "tsk_slot",
                 "options": {
                   "slot": {
                     "isExpression": false,
                     "value": 10
+                  },
+                  "showVerseText": {
+                    "isExpression": false,
+                    "value": true
+                  },
+                  "snippetChars": {
+                    "isExpression": false,
+                    "value": 48
                   }
                 },
                 "isInverted": {
@@ -21731,7 +22138,7 @@
                 },
                 "styleOverrides": [
                   {
-                    "overrideId": "ovr_0302_a754d8",
+                    "overrideId": "ovr_0310_721056",
                     "elementId": "text0",
                     "elementProperty": "text",
                     "override": {
@@ -21740,7 +22147,7 @@
                     }
                   },
                   {
-                    "overrideId": "ovr_0303_b76643",
+                    "overrideId": "ovr_0311_e7b9fd",
                     "elementId": "text0",
                     "elementProperty": "color",
                     "override": {
@@ -21749,7 +22156,7 @@
                     }
                   },
                   {
-                    "overrideId": "ovr_0304_296968",
+                    "overrideId": "ovr_0312_612580",
                     "elementId": "box0",
                     "elementProperty": "color",
                     "override": {
@@ -21767,7 +22174,7 @@
                   "500": [
                     {
                       "type": "action",
-                      "id": "act_0300_984da9",
+                      "id": "act_0308_4700b2",
                       "connectionId": "bibleshow_xl_1",
                       "definitionId": "tsk_select_slot",
                       "options": {
@@ -21790,7 +22197,7 @@
                   "down": [
                     {
                       "type": "action",
-                      "id": "act_0299_68bba2",
+                      "id": "act_0307_9b0812",
                       "connectionId": "bibleshow_xl_1",
                       "definitionId": "tsk_select_slot",
                       "options": {
@@ -22030,13 +22437,21 @@
             "feedbacks": [
               {
                 "type": "feedback",
-                "id": "fb_0307_256ad5",
+                "id": "fb_0315_75658b",
                 "connectionId": "bibleshow_xl_1",
                 "definitionId": "tsk_slot",
                 "options": {
                   "slot": {
                     "isExpression": false,
                     "value": 11
+                  },
+                  "showVerseText": {
+                    "isExpression": false,
+                    "value": true
+                  },
+                  "snippetChars": {
+                    "isExpression": false,
+                    "value": 48
                   }
                 },
                 "isInverted": {
@@ -22045,7 +22460,7 @@
                 },
                 "styleOverrides": [
                   {
-                    "overrideId": "ovr_0308_e72711",
+                    "overrideId": "ovr_0316_219450",
                     "elementId": "text0",
                     "elementProperty": "text",
                     "override": {
@@ -22054,7 +22469,7 @@
                     }
                   },
                   {
-                    "overrideId": "ovr_0309_39859c",
+                    "overrideId": "ovr_0317_07b720",
                     "elementId": "text0",
                     "elementProperty": "color",
                     "override": {
@@ -22063,7 +22478,7 @@
                     }
                   },
                   {
-                    "overrideId": "ovr_0310_721056",
+                    "overrideId": "ovr_0318_fd0723",
                     "elementId": "box0",
                     "elementProperty": "color",
                     "override": {
@@ -22081,7 +22496,7 @@
                   "500": [
                     {
                       "type": "action",
-                      "id": "act_0306_666b78",
+                      "id": "act_0314_935605",
                       "connectionId": "bibleshow_xl_1",
                       "definitionId": "tsk_select_slot",
                       "options": {
@@ -22104,7 +22519,7 @@
                   "down": [
                     {
                       "type": "action",
-                      "id": "act_0305_4e4787",
+                      "id": "act_0313_07949c",
                       "connectionId": "bibleshow_xl_1",
                       "definitionId": "tsk_select_slot",
                       "options": {
@@ -22344,13 +22759,21 @@
             "feedbacks": [
               {
                 "type": "feedback",
-                "id": "fb_0313_5ad14a",
+                "id": "fb_0321_e8bb7f",
                 "connectionId": "bibleshow_xl_1",
                 "definitionId": "tsk_slot",
                 "options": {
                   "slot": {
                     "isExpression": false,
                     "value": 12
+                  },
+                  "showVerseText": {
+                    "isExpression": false,
+                    "value": true
+                  },
+                  "snippetChars": {
+                    "isExpression": false,
+                    "value": 48
                   }
                 },
                 "isInverted": {
@@ -22359,7 +22782,7 @@
                 },
                 "styleOverrides": [
                   {
-                    "overrideId": "ovr_0314_8ca325",
+                    "overrideId": "ovr_0322_9050fe",
                     "elementId": "text0",
                     "elementProperty": "text",
                     "override": {
@@ -22368,7 +22791,7 @@
                     }
                   },
                   {
-                    "overrideId": "ovr_0315_75b58b",
+                    "overrideId": "ovr_0323_6a9de2",
                     "elementId": "text0",
                     "elementProperty": "color",
                     "override": {
@@ -22377,7 +22800,7 @@
                     }
                   },
                   {
-                    "overrideId": "ovr_0316_219450",
+                    "overrideId": "ovr_0324_333f29",
                     "elementId": "box0",
                     "elementProperty": "color",
                     "override": {
@@ -22395,7 +22818,7 @@
                   "500": [
                     {
                       "type": "action",
-                      "id": "act_0312_9c1227",
+                      "id": "act_0320_eba2f7",
                       "connectionId": "bibleshow_xl_1",
                       "definitionId": "tsk_select_slot",
                       "options": {
@@ -22418,7 +22841,7 @@
                   "down": [
                     {
                       "type": "action",
-                      "id": "act_0311_d32876",
+                      "id": "act_0319_b7a054",
                       "connectionId": "bibleshow_xl_1",
                       "definitionId": "tsk_select_slot",
                       "options": {
@@ -22658,13 +23081,21 @@
             "feedbacks": [
               {
                 "type": "feedback",
-                "id": "fb_0319_89230f",
+                "id": "fb_0327_139e2a",
                 "connectionId": "bibleshow_xl_1",
                 "definitionId": "tsk_slot",
                 "options": {
                   "slot": {
                     "isExpression": false,
                     "value": 13
+                  },
+                  "showVerseText": {
+                    "isExpression": false,
+                    "value": true
+                  },
+                  "snippetChars": {
+                    "isExpression": false,
+                    "value": 48
                   }
                 },
                 "isInverted": {
@@ -22673,7 +23104,7 @@
                 },
                 "styleOverrides": [
                   {
-                    "overrideId": "ovr_0320_55913b",
+                    "overrideId": "ovr_0328_0b44f8",
                     "elementId": "text0",
                     "elementProperty": "text",
                     "override": {
@@ -22682,7 +23113,7 @@
                     }
                   },
                   {
-                    "overrideId": "ovr_0321_13eb17",
+                    "overrideId": "ovr_0329_95c89f",
                     "elementId": "text0",
                     "elementProperty": "color",
                     "override": {
@@ -22691,7 +23122,7 @@
                     }
                   },
                   {
-                    "overrideId": "ovr_0322_9050fe",
+                    "overrideId": "ovr_0330_757cba",
                     "elementId": "box0",
                     "elementProperty": "color",
                     "override": {
@@ -22709,7 +23140,7 @@
                   "500": [
                     {
                       "type": "action",
-                      "id": "act_0318_f882c7",
+                      "id": "act_0326_82086d",
                       "connectionId": "bibleshow_xl_1",
                       "definitionId": "tsk_select_slot",
                       "options": {
@@ -22732,7 +23163,7 @@
                   "down": [
                     {
                       "type": "action",
-                      "id": "act_0317_3d8a1d",
+                      "id": "act_0325_4dc332",
                       "connectionId": "bibleshow_xl_1",
                       "definitionId": "tsk_select_slot",
                       "options": {
@@ -22972,13 +23403,21 @@
             "feedbacks": [
               {
                 "type": "feedback",
-                "id": "fb_0325_8683b1",
+                "id": "fb_0333_babe13",
                 "connectionId": "bibleshow_xl_1",
                 "definitionId": "tsk_slot",
                 "options": {
                   "slot": {
                     "isExpression": false,
                     "value": 14
+                  },
+                  "showVerseText": {
+                    "isExpression": false,
+                    "value": true
+                  },
+                  "snippetChars": {
+                    "isExpression": false,
+                    "value": 48
                   }
                 },
                 "isInverted": {
@@ -22987,7 +23426,7 @@
                 },
                 "styleOverrides": [
                   {
-                    "overrideId": "ovr_0326_8bf69b",
+                    "overrideId": "ovr_0334_9edc9e",
                     "elementId": "text0",
                     "elementProperty": "text",
                     "override": {
@@ -22996,7 +23435,7 @@
                     }
                   },
                   {
-                    "overrideId": "ovr_0327_b48d09",
+                    "overrideId": "ovr_0335_db83f3",
                     "elementId": "text0",
                     "elementProperty": "color",
                     "override": {
@@ -23005,7 +23444,7 @@
                     }
                   },
                   {
-                    "overrideId": "ovr_0328_0b44f8",
+                    "overrideId": "ovr_0336_96ffd5",
                     "elementId": "box0",
                     "elementProperty": "color",
                     "override": {
@@ -23023,7 +23462,7 @@
                   "500": [
                     {
                       "type": "action",
-                      "id": "act_0324_21259b",
+                      "id": "act_0332_89b5f3",
                       "connectionId": "bibleshow_xl_1",
                       "definitionId": "tsk_select_slot",
                       "options": {
@@ -23046,7 +23485,7 @@
                   "down": [
                     {
                       "type": "action",
-                      "id": "act_0323_8045e2",
+                      "id": "act_0331_69eef1",
                       "connectionId": "bibleshow_xl_1",
                       "definitionId": "tsk_select_slot",
                       "options": {
@@ -23292,7 +23731,7 @@
                   "500": [
                     {
                       "type": "action",
-                      "id": "act_0330_d0acd0",
+                      "id": "act_0338_169c81",
                       "connectionId": "bibleshow_xl_1",
                       "definitionId": "cycle_version",
                       "options": {
@@ -23308,7 +23747,7 @@
                   "up": [
                     {
                       "type": "action",
-                      "id": "act_0329_c7b188",
+                      "id": "act_0337_a73811",
                       "connectionId": "internal",
                       "definitionId": "set_page",
                       "options": {
@@ -23541,7 +23980,7 @@
             "feedbacks": [
               {
                 "type": "feedback",
-                "id": "fb_0332_3166f2",
+                "id": "fb_0340_302e89",
                 "connectionId": "bibleshow_xl_1",
                 "definitionId": "is_showing",
                 "options": {},
@@ -23551,7 +23990,7 @@
                 },
                 "styleOverrides": [
                   {
-                    "overrideId": "ovr_0333_d4bce6",
+                    "overrideId": "ovr_0341_d06d65",
                     "elementId": "box0",
                     "elementProperty": "color",
                     "override": {
@@ -23560,7 +23999,7 @@
                     }
                   },
                   {
-                    "overrideId": "ovr_0334_9edc9e",
+                    "overrideId": "ovr_0342_d00c27",
                     "elementId": "text0",
                     "elementProperty": "color",
                     "override": {
@@ -23573,7 +24012,7 @@
               },
               {
                 "type": "feedback",
-                "id": "fb_0335_596ae0",
+                "id": "fb_0343_053b42",
                 "connectionId": "bibleshow_xl_1",
                 "definitionId": "is_frozen",
                 "options": {},
@@ -23583,7 +24022,7 @@
                 },
                 "styleOverrides": [
                   {
-                    "overrideId": "ovr_0336_96ffd5",
+                    "overrideId": "ovr_0344_29a3ac",
                     "elementId": "box0",
                     "elementProperty": "color",
                     "override": {
@@ -23592,7 +24031,7 @@
                     }
                   },
                   {
-                    "overrideId": "ovr_0337_fee20d",
+                    "overrideId": "ovr_0345_2d4493",
                     "elementId": "text0",
                     "elementProperty": "color",
                     "override": {
@@ -23605,7 +24044,7 @@
               },
               {
                 "type": "feedback",
-                "id": "fb_0338_badb82",
+                "id": "fb_0346_db5833",
                 "connectionId": "bibleshow_xl_1",
                 "definitionId": "is_preview",
                 "options": {},
@@ -23615,7 +24054,7 @@
                 },
                 "styleOverrides": [
                   {
-                    "overrideId": "ovr_0339_cafa39",
+                    "overrideId": "ovr_0347_95ed9b",
                     "elementId": "box0",
                     "elementProperty": "color",
                     "override": {
@@ -23624,7 +24063,7 @@
                     }
                   },
                   {
-                    "overrideId": "ovr_0340_10edc6",
+                    "overrideId": "ovr_0348_b8d9e7",
                     "elementId": "text0",
                     "elementProperty": "color",
                     "override": {
@@ -23637,7 +24076,7 @@
               },
               {
                 "type": "feedback",
-                "id": "fb_0341_018fa9",
+                "id": "fb_0349_96747f",
                 "connectionId": "bibleshow_xl_1",
                 "definitionId": "is_playing",
                 "options": {},
@@ -23647,7 +24086,7 @@
                 },
                 "styleOverrides": [
                   {
-                    "overrideId": "ovr_0342_d00c27",
+                    "overrideId": "ovr_0350_63464e",
                     "elementId": "box0",
                     "elementProperty": "color",
                     "override": {
@@ -23656,7 +24095,7 @@
                     }
                   },
                   {
-                    "overrideId": "ovr_0343_289ad2",
+                    "overrideId": "ovr_0351_b5d2ba",
                     "elementId": "text0",
                     "elementProperty": "color",
                     "override": {
@@ -23674,7 +24113,7 @@
                   "down": [
                     {
                       "type": "action",
-                      "id": "act_0331_69eef1",
+                      "id": "act_0339_806c2b",
                       "connectionId": "bibleshow_xl_1",
                       "definitionId": "toggle_show_hide",
                       "options": {},
@@ -23899,7 +24338,7 @@
             "feedbacks": [
               {
                 "type": "feedback",
-                "id": "fb_0345_24d7b1",
+                "id": "fb_0353_b527cf",
                 "connectionId": "bibleshow_xl_1",
                 "definitionId": "is_frozen",
                 "options": {},
@@ -23909,7 +24348,7 @@
                 },
                 "styleOverrides": [
                   {
-                    "overrideId": "ovr_0346_71f1de",
+                    "overrideId": "ovr_0354_7a58df",
                     "elementId": "box0",
                     "elementProperty": "color",
                     "override": {
@@ -23918,7 +24357,7 @@
                     }
                   },
                   {
-                    "overrideId": "ovr_0347_95ed9b",
+                    "overrideId": "ovr_0355_93bfa1",
                     "elementId": "text0",
                     "elementProperty": "color",
                     "override": {
@@ -23936,7 +24375,7 @@
                   "down": [
                     {
                       "type": "action",
-                      "id": "act_0344_73992d",
+                      "id": "act_0352_01d087",
                       "connectionId": "bibleshow_xl_1",
                       "definitionId": "freeze_current",
                       "options": {},
@@ -24165,7 +24604,7 @@
                   "down": [
                     {
                       "type": "action",
-                      "id": "act_0348_1b7bab",
+                      "id": "act_0356_2c85cb",
                       "connectionId": "bibleshow_xl_1",
                       "definitionId": "hide",
                       "options": {},
@@ -24394,7 +24833,7 @@
                   "down": [
                     {
                       "type": "action",
-                      "id": "act_0349_bc6d30",
+                      "id": "act_0357_599cb5",
                       "connectionId": "bibleshow_xl_1",
                       "definitionId": "prev_chapter",
                       "options": {},
@@ -24623,7 +25062,7 @@
                   "down": [
                     {
                       "type": "action",
-                      "id": "act_0350_5508c0",
+                      "id": "act_0358_11d668",
                       "connectionId": "bibleshow_xl_1",
                       "definitionId": "next_chapter",
                       "options": {},
@@ -24852,7 +25291,7 @@
                   "down": [
                     {
                       "type": "action",
-                      "id": "act_0351_dba556",
+                      "id": "act_0359_a48e23",
                       "connectionId": "bibleshow_xl_1",
                       "definitionId": "prev_verse",
                       "options": {},
@@ -25081,7 +25520,7 @@
                   "down": [
                     {
                       "type": "action",
-                      "id": "act_0352_01d087",
+                      "id": "act_0360_ec34c4",
                       "connectionId": "bibleshow_xl_1",
                       "definitionId": "next_verse",
                       "options": {},
@@ -25122,7 +25561,7 @@
         "labelLanguage": "auto",
         "autoHistory": true,
         "showVerseText": true,
-        "snippetLength": 24,
+        "snippetLength": 40,
         "historyFile": ""
       },
       "isFirstInit": false,

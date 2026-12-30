@@ -4,7 +4,8 @@ const fs = require('fs')
 const os = require('os')
 const path = require('path')
 const { combineRgb } = require('@companion-module/base')
-const { formatSnippet, wrapSnippetLines, shouldShowVerseText, getSnippetLength } = require('./picker')
+const { shouldShowVerseText, getSnippetLength } = require('./picker')
+const { formatVerseSnippet } = require('./tsk')
 
 const HISTORY_SLOTS = 14
 const MAX_HISTORY_ITEMS = 140 // 10 full Stream Deck XL pages
@@ -101,7 +102,7 @@ function getHistoryTotalPages(history) {
 	return Math.max(1, Math.ceil((history ? history.length : 0) / HISTORY_SLOTS))
 }
 
-function getHistorySlotInfo(instance, slotIndex, formatBookLabel, adjustFontSize) {
+function getHistorySlotInfo(instance, slotIndex, formatBookLabel, adjustFontSize, opts = {}) {
 	const items = instance.history || []
 	const idx = (instance.historyPage || 0) * HISTORY_SLOTS + (Number(slotIndex) - 1)
 	if (idx < 0 || idx >= items.length) {
@@ -117,11 +118,15 @@ function getHistorySlotInfo(instance, slotIndex, formatBookLabel, adjustFontSize
 
 	const item = items[idx]
 	const label = formatBookLabel(instance, item.book, item.version)
-	const rawText = shouldShowVerseText(instance) ? item.text || '' : ''
-	const snippet = rawText ? formatSnippet(rawText, getSnippetLength(instance)) : ''
-	const wrapped = snippet ? wrapSnippetLines(snippet, /[\u0B80-\u0BFF]/.test(snippet) ? 9 : 12) : ''
+	const showVerseText =
+		opts.showVerseText !== undefined
+			? Boolean(opts.showVerseText)
+			: shouldShowVerseText(instance)
+	const snippetChars = Math.max(16, Math.min(120, Number(opts.snippetChars) || getSnippetLength(instance) || 48))
+	const rawText = showVerseText ? item.text || '' : ''
+	const snippet = rawText ? formatVerseSnippet(rawText, snippetChars) : ''
 	const verTag = item.version ? `\n${item.version}` : ''
-	const text = wrapped ? `${label} ${item.chapter}:${item.verse}\n${wrapped}` : `${label}\n${item.chapter}:${item.verse}${verTag}`
+	const text = snippet ? `${label} ${item.chapter}:${item.verse}\n${snippet}` : `${label}\n${item.chapter}:${item.verse}${verTag}`
 
 	const isLiveMatch =
 		instance.state.book === item.book &&
@@ -142,7 +147,7 @@ function getHistorySlotInfo(instance, slotIndex, formatBookLabel, adjustFontSize
 		empty: false,
 		item,
 		text,
-		size: wrapped ? 'auto' : adjustFontSize(instance, '14'),
+		size: snippet ? 'auto' : adjustFontSize(instance, '14'),
 		bgcolor,
 		color,
 	}

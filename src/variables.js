@@ -2,7 +2,14 @@
 
 const { PICKER_SLOTS, formatBookLabel, formatSnippet, getSnippetLength, getPickerVariables } = require('./picker')
 const { HISTORY_SLOTS, getHistoryTotalPages, getHistorySlotInfo } = require('./history')
-const { TSK_SLOTS, getTskTotalPages, getTskSlotInfo } = require('./tsk')
+const {
+	TSK_SLOTS,
+	TSK_VERSE_CHUNK_SLOTS,
+	getTskTotalPages,
+	getTskSlotInfo,
+	getTskVerseDisplayInfo,
+	getTskVerseChunkSlotInfo,
+} = require('./tsk')
 const { adjustFontSize } = require('./picker')
 
 const VARIABLE_DEFINITIONS = [
@@ -57,7 +64,17 @@ const VARIABLE_DEFINITIONS = [
 	{ variableId: 'tsk_count', name: 'TSK Cross-Reference Count for Current Verse' },
 	{ variableId: 'tsk_page', name: 'TSK Page (e.g. 1/2)' },
 	{ variableId: 'tsk_source_ref', name: 'TSK Source Verse Reference (stays locked while browsing refs)' },
-	{ variableId: 'tsk_pinned', name: 'TSK Source Pinned State (PIN / LIVE)' },
+	{ variableId: 'tsk_source_text', name: 'TSK Pinned Source Verse Text' },
+	{ variableId: 'tsk_verse_ref', name: 'Selected TSK Verse Reference' },
+	{ variableId: 'tsk_verse_text', name: 'Selected TSK Verse Full Text' },
+	{ variableId: 'tsk_verse_chunk', name: 'Selected TSK Verse Current Page Text' },
+	{ variableId: 'tsk_verse_page', name: 'Selected TSK Verse Page (e.g. 1/3)' },
+	{ variableId: 'tsk_strip_page', name: 'TSK Multi-Button Strip Page (e.g. 1/2)' },
+	...Array.from({ length: TSK_VERSE_CHUNK_SLOTS }, (_, i) => ({
+		variableId: `tsk_verse_chunk_${i + 1}`,
+		name: `TSK Verse Strip Slot ${i + 1} Text`,
+	})),
+	{ variableId: 'tsk_pinned', name: 'TSK Source Pinned State (PIN / AUTO)' },
 	...Array.from({ length: TSK_SLOTS }, (_, i) => ({
 		variableId: `tsk_slot_${i + 1}`,
 		name: `TSK Cross-Reference Slot ${i + 1} Label`,
@@ -109,15 +126,43 @@ function getVariableValues(instance) {
 		history_count: history.length,
 		history_page: `${(instance.historyPage || 0) + 1}/${getHistoryTotalPages(history)}`,
 		tsk_count: tskRefs.length,
-		tsk_page: `${((instance.tsk && instance.tsk.page) || 0) + 1}/${getTskTotalPages(tskRefs)}`,
+		tsk_page: `${((instance.tsk && instance.tsk.page) || 0) + 1}/${getTskTotalPages(tskRefs, (instance.tsk && instance.tsk.pageSize) || TSK_SLOTS)}`,
 		tsk_source_ref:
 			instance.tsk && instance.tsk.sourceBook
 				? `${formatBookLabel(instance, instance.tsk.sourceBook)} ${instance.tsk.sourceChapter}:${instance.tsk.sourceVerse}`
 				: s.book
 					? `${formatBookLabel(instance, s.book)} ${s.chapter}:${s.verse}`
 					: '',
+		tsk_source_text: (instance.tsk && instance.tsk.sourceText) || s.verseText || '',
+		tsk_verse_ref: '',
+		tsk_verse_text: (instance.tsk && instance.tsk.selectedText) || s.verseText || '',
+		tsk_verse_chunk: '',
+		tsk_verse_page: '1/1',
+		tsk_strip_page: '1/1',
 		tsk_pinned: instance.tsk && instance.tsk.pinned ? 'PIN' : 'AUTO',
 	}
+
+	const tskVerseInfo = getTskVerseDisplayInfo(instance, formatBookLabel, {
+		mode: 'chunk',
+		source: 'selected',
+		maxChars: 55,
+	})
+	values.tsk_verse_ref = tskVerseInfo.refLabel
+	values.tsk_verse_chunk = tskVerseInfo.chunkText
+	values.tsk_verse_page = `${tskVerseInfo.page}/${tskVerseInfo.totalPages}`
+
+	let stripPageText = '1/1'
+	for (let i = 1; i <= TSK_VERSE_CHUNK_SLOTS; i++) {
+		const chunkInfo = getTskVerseChunkSlotInfo(instance, i, formatBookLabel, {
+			slotsPerPage: TSK_VERSE_CHUNK_SLOTS,
+			maxChars: 38,
+			source: 'selected',
+			showRefOnFirst: true,
+		})
+		values[`tsk_verse_chunk_${i}`] = chunkInfo.text
+		if (i === 1) stripPageText = `${chunkInfo.stripPage}/${chunkInfo.totalStripPages}`
+	}
+	values.tsk_strip_page = stripPageText
 
 	for (let i = 1; i <= HISTORY_SLOTS; i++) {
 		values[`history_slot_${i}`] = getHistorySlotInfo(instance, i, formatBookLabel, adjustFontSize).text

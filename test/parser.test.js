@@ -279,4 +279,30 @@ assert.strictEqual('size' in fbs1.picker_slot.callback({ options: { slot: 1 } })
 assert.strictEqual('size' in fbs1.history_slot.callback({ options: { slot: 1 } }), true)
 assert.strictEqual('size' in fbs1.tsk_slot.callback({ options: { slot: 1 } }), true)
 
+// 15. Verify Beta-ported Tamil visualLength, TSK Verse Display & Reader Strip, is_hidden, connected
+const { visualLength, formatVerseSnippet, splitVerseIntoChunks, getTskVerseDisplayInfo, getTskVerseChunkSlotInfo } = require('../src/tsk')
+const tamilSample = 'ஆதியிலே தேவன் வானத்தையும் பூமியையும் சிருஷ்டித்தார் பூமியானது ஒழுங்கின்மையும் வெறுமையுமாய் இருந்தது'
+assert.ok(visualLength(tamilSample) < tamilSample.length, 'Expected visualLength to ignore Tamil combining marks')
+const tamSnip = formatVerseSnippet(tamilSample, 30)
+assert.ok(tamSnip.endsWith('…'))
+assert.ok(visualLength(tamSnip) <= 30)
+const chunks = splitVerseIntoChunks('For God so loved the world that he gave his only begotten Son that whosoever believeth in him should not perish', 38)
+assert.ok(chunks.length >= 3)
+const readerInst = {
+	config: { labelLanguage: 'english' },
+	state: { version: 'KJV', book: 43, chapter: 3, verse: 16, state: 'showing', display: 'live', verseText: chunks.join(' ') },
+	tsk: { selectedBook: 43, selectedChapter: 3, selectedVerse: 16, selectedText: chunks.join(' '), textChunk: 0, stripPage: 0 },
+	connected: true,
+	fontOffset: 0,
+}
+const vd = getTskVerseDisplayInfo(readerInst, formatBookLabel, { mode: 'chunk', source: 'selected', maxChars: 38 })
+assert.ok(vd.text.includes('John 3:16 (1/'))
+const strip1 = getTskVerseChunkSlotInfo(readerInst, 1, formatBookLabel, { slotsPerPage: 7, maxChars: 38, source: 'selected', showRefOnFirst: true })
+assert.ok(strip1.text.startsWith('John 3:16\n'))
+const fbs2 = getFeedbacks({ ...fbInst, connected: true, state: { ...fbInst.state, display: 'hidden' }, fontOffset: 0 })
+assert.strictEqual(fbs2.is_hidden.callback(), true)
+assert.strictEqual(fbs2.connected.callback(), true)
+assert.strictEqual('size' in fbs2.tsk_verse_display.callback({ options: { mode: 'chunk', source: 'selected', maxChars: 55 } }), false)
+assert.strictEqual('size' in fbs2.tsk_verse_chunk_slot.callback({ options: { slot: 1, slotsPerPage: 7, maxChars: 38, source: 'selected', showRefOnFirst: true } }), false)
+
 console.log('All BibleShow parser tests passed!')
