@@ -464,11 +464,12 @@ function getActions(instance) {
 
 		refresh: {
 			name: 'Refresh State & Versions',
-			description: 'Immediately poll BibleShow for current state, installed versions, and book labels',
+			description: 'Immediately poll BibleShow for current state, installed versions, book labels, and verse font size',
 			options: [],
 			callback: async () => {
 				await instance.refreshCatalog()
 				await instance.refreshState()
+				await instance.refreshVerseFontSize()
 			},
 		},
 
@@ -719,9 +720,93 @@ function getActions(instance) {
 			},
 		},
 
-		// --- Stream Deck Button Font Size Actions ---
+		// --- BibleShow Displayed Verse Font Size Actions (via Font Bridge port 8283) ---
 		font_increase: {
-			name: 'Button Font: Increase Size (A+)',
+			name: 'Verse Font: Increase Displayed Size (A+)',
+			description: 'Increase BibleShow 5 Verse Maximum Size slider via the Windows Font Bridge (port 8283)',
+			options: [
+				{
+					type: 'number',
+					id: 'step',
+					label: 'Step (0 = use config default)',
+					default: 0,
+					min: 0,
+					max: 50,
+				},
+			],
+			callback: async (event) => {
+				const step = Number(event.options.step) || Number(instance.config.verseFontStep) || 4
+				await instance.adjustVerseFont('increase', step)
+			},
+		},
+
+		font_decrease: {
+			name: 'Verse Font: Decrease Displayed Size (A-)',
+			description: 'Decrease BibleShow 5 Verse Maximum Size slider via the Windows Font Bridge (port 8283)',
+			options: [
+				{
+					type: 'number',
+					id: 'step',
+					label: 'Step (0 = use config default)',
+					default: 0,
+					min: 0,
+					max: 50,
+				},
+			],
+			callback: async (event) => {
+				const step = Number(event.options.step) || Number(instance.config.verseFontStep) || 4
+				await instance.adjustVerseFont('decrease', step)
+			},
+		},
+
+		font_set: {
+			name: 'Verse Font: Set Exact Size',
+			description: 'Set BibleShow 5 Verse Maximum Size slider to an exact value via the Windows Font Bridge',
+			options: [
+				{
+					type: 'number',
+					id: 'size',
+					label: 'Font Maximum Size',
+					default: 76,
+					min: 10,
+					max: 200,
+				},
+			],
+			callback: async (event) => {
+				await instance.adjustVerseFont('set', Number(event.options.size) || 76)
+			},
+		},
+
+		ref_font_increase: {
+			name: 'Reference Font: Increase Displayed Size',
+			description: 'Increase BibleShow 5 Reference Maximum Size slider via the Windows Font Bridge',
+			options: [],
+			callback: async () => {
+				await instance.adjustRefFont('increase', Number(instance.config.verseFontStep) || 4)
+			},
+		},
+
+		ref_font_decrease: {
+			name: 'Reference Font: Decrease Displayed Size',
+			description: 'Decrease BibleShow 5 Reference Maximum Size slider via the Windows Font Bridge',
+			options: [],
+			callback: async () => {
+				await instance.adjustRefFont('decrease', Number(instance.config.verseFontStep) || 4)
+			},
+		},
+
+		font_reset: {
+			name: 'Verse Font: Reset to Default (76)',
+			description: 'Reset BibleShow 5 Verse Maximum Size to 76 via the Windows Font Bridge',
+			options: [],
+			callback: async () => {
+				await instance.adjustVerseFont('set', 76)
+			},
+		},
+
+		// --- Optional Stream Deck Button Text Size Actions ---
+		btn_font_increase: {
+			name: 'Button Text: Increase Size',
 			description: 'Increase text size on dynamic Picker / History / TSK Stream Deck buttons',
 			options: [],
 			callback: async () => {
@@ -729,21 +814,12 @@ function getActions(instance) {
 			},
 		},
 
-		font_decrease: {
-			name: 'Button Font: Decrease Size (A-)',
+		btn_font_decrease: {
+			name: 'Button Text: Decrease Size',
 			description: 'Decrease text size on dynamic Picker / History / TSK Stream Deck buttons',
 			options: [],
 			callback: async () => {
 				instance.stepFontSize(-1)
-			},
-		},
-
-		font_reset: {
-			name: 'Button Font: Reset Size',
-			description: 'Reset dynamic button font size to default',
-			options: [],
-			callback: async () => {
-				instance.resetFontSize()
 			},
 		},
 	}

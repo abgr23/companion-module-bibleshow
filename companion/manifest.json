@@ -3,7 +3,7 @@
 	"name": "BibleShow",
 	"shortname": "bibleshow",
 	"description": "Control BibleShow 5 scripture presentation software via its built-in HTTP remote server (default port 8282)",
-	"version": "1.2.0",
+	"version": "1.3.0",
 	"license": "MIT",
 	"repository": "git+https://github.com/bitfocus/companion-module-bibleshow.git",
 	"bugs": "https://github.com/bitfocus/companion-module-bibleshow/issues",

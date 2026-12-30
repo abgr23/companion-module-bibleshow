@@ -214,16 +214,75 @@ function buildCommandPath({ version = '', book = '', chapter = '', verse = '', a
  * Lightweight zero-dependency HTTP client for BibleShow5 Remote Access server.
  */
 class BibleShowClient {
-	constructor({ host = '127.0.0.1', port = 8282, timeoutMs = 3000 } = {}) {
+	constructor({ host = '127.0.0.1', port = 8282, fontPort = 8283, timeoutMs = 3000 } = {}) {
 		this.host = host
 		this.port = Number(port) || 8282
+		this.fontPort = Number(fontPort) || 8283
 		this.timeoutMs = Number(timeoutMs) || 3000
 	}
 
-	updateConnection({ host, port, timeoutMs }) {
+	updateConnection({ host, port, fontPort, timeoutMs }) {
 		if (host !== undefined) this.host = String(host).trim() || '127.0.0.1'
 		if (port !== undefined) this.port = Number(port) || 8282
+		if (fontPort !== undefined) this.fontPort = Number(fontPort) || 8283
 		if (timeoutMs !== undefined) this.timeoutMs = Number(timeoutMs) || 3000
+	}
+
+	requestJson(path, portOverride) {
+		const normalizedPath = path.startsWith('/') ? path : `/${path}`
+		const targetPort = Number(portOverride) || this.fontPort || 8283
+		return new Promise((resolve, reject) => {
+			const req = http.request(
+				{
+					hostname: this.host,
+					port: targetPort,
+					path: normalizedPath,
+					method: 'GET',
+					headers: { Connection: 'close' },
+					timeout: this.timeoutMs,
+				},
+				(res) => {
+					const chunks = []
+					res.on('data', (chunk) => chunks.push(chunk))
+					res.on('end', () => {
+						const body = Buffer.concat(chunks).toString('utf8')
+						try {
+							const data = JSON.parse(body || '{}')
+							if (res.statusCode && res.statusCode >= 400 && !data.error) {
+								reject(new Error(`HTTP ${res.statusCode} for ${normalizedPath}`))
+								return
+							}
+							resolve(data)
+						} catch (err) {
+							reject(new Error(`Invalid JSON from font bridge (${normalizedPath}): ${err.message}`))
+						}
+					})
+				}
+			)
+			req.on('timeout', () => {
+				req.destroy(new Error(`Font bridge timed out after ${this.timeoutMs}ms (${normalizedPath})`))
+			})
+			req.on('error', (err) => reject(err))
+			req.end()
+		})
+	}
+
+	async getVerseFontSize() {
+		return this.requestJson('/font')
+	}
+
+	async changeVerseFontSize(op, value) {
+		if (op === 'increase') return this.requestJson(`/font/increase?step=${encodeURIComponent(value || 4)}`)
+		if (op === 'decrease') return this.requestJson(`/font/decrease?step=${encodeURIComponent(value || 4)}`)
+		if (op === 'set') return this.requestJson(`/font/set?size=${encodeURIComponent(value)}`)
+		return this.getVerseFontSize()
+	}
+
+	async changeRefFontSize(op, value) {
+		if (op === 'increase') return this.requestJson(`/ref-font/increase?step=${encodeURIComponent(value || 4)}`)
+		if (op === 'decrease') return this.requestJson(`/ref-font/decrease?step=${encodeURIComponent(value || 4)}`)
+		if (op === 'set') return this.requestJson(`/ref-font/set?size=${encodeURIComponent(value)}`)
+		return this.requestJson('/ref-font')
 	}
 
 	/**

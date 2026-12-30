@@ -43,6 +43,8 @@ class BibleShowInstance extends InstanceBase {
 		this.availableVersions = []
 		this.discoveredBooks = []
 		this.fontOffset = 0
+		this.verseFontSize = ''
+		this.refFontSize = ''
 		this.history = []
 		this.historyPage = 0
 		this.historySavedFlash = false
@@ -91,6 +93,7 @@ class BibleShowInstance extends InstanceBase {
 		this.updateStatus(InstanceStatus.Connecting)
 		await this.refreshCatalog()
 		await this.refreshState()
+		await this.refreshVerseFontSize()
 		this.startPolling()
 	}
 
@@ -107,6 +110,7 @@ class BibleShowInstance extends InstanceBase {
 		this.updateStatus(InstanceStatus.Connecting)
 		await this.refreshCatalog()
 		await this.refreshState()
+		await this.refreshVerseFontSize()
 		this.startPolling()
 	}
 
@@ -127,6 +131,7 @@ class BibleShowInstance extends InstanceBase {
 		this.client.updateConnection({
 			host: this.config.host || '127.0.0.1',
 			port: Number(this.config.port) || 8282,
+			fontPort: Number(this.config.fontBridgePort) || 8283,
 			timeoutMs: Number(this.config.timeout) || 3000,
 		})
 	}
@@ -241,6 +246,56 @@ class BibleShowInstance extends InstanceBase {
 			'tsk_slot',
 			'history_saved'
 		)
+	}
+
+	// --- BibleShow Displayed Verse Font Size (via Windows Font Bridge port 8283) ---
+	async refreshVerseFontSize() {
+		try {
+			const res = await this.client.getVerseFontSize()
+			if (res && res.ok && res.size !== undefined) {
+				this.verseFontSize = String(res.size)
+				this.setVariableValues(getVariableValues(this))
+			}
+		} catch (err) {
+			// Font bridge is optional; log only at debug level during background sync
+			this.log('debug', `Verse font bridge unreachable: ${err.message}`)
+		}
+	}
+
+	async adjustVerseFont(op, value) {
+		try {
+			const res = await this.client.changeVerseFontSize(op, value)
+			if (res && res.ok) {
+				this.verseFontSize = String(res.size)
+				this.setVariableValues(getVariableValues(this))
+				this.log('info', `BibleShow Verse Maximum Size set to ${res.size}`)
+			} else {
+				this.log('warn', `Verse font change failed: ${(res && res.error) || 'unknown error'}`)
+			}
+		} catch (err) {
+			this.log(
+				'error',
+				`Verse font bridge error (${this.client.host}:${this.client.fontPort}): ${err.message}. Run bridge/Start-FontBridge.bat on the BibleShow PC.`
+			)
+		}
+	}
+
+	async adjustRefFont(op, value) {
+		try {
+			const res = await this.client.changeRefFontSize(op, value)
+			if (res && res.ok) {
+				this.refFontSize = String(res.size)
+				this.setVariableValues(getVariableValues(this))
+				this.log('info', `BibleShow Reference Maximum Size set to ${res.size}`)
+			} else {
+				this.log('warn', `Reference font change failed: ${(res && res.error) || 'unknown error'}`)
+			}
+		} catch (err) {
+			this.log(
+				'error',
+				`Reference font bridge error (${this.client.host}:${this.client.fontPort}): ${err.message}`
+			)
+		}
 	}
 
 	// --- Font Size Controls (Stream Deck button font size) ---

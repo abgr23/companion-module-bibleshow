@@ -2,6 +2,22 @@
 
 All notable changes to **companion-module-bibleshow** are documented here.
 
+## [1.3.0] - 2026-12-30
+
+### Changed
+- **Real BibleShow 5 Displayed Verse Font Size Control** (`bridge/BibleShow-FontBridge.ps1`, `bridge/Start-FontBridge.bat`):
+  - Reassigned `font_increase` (`A+`), `font_decrease` (`A-`), `font_set`, and `font_reset` to adjust **BibleShow 5's actual Scripture Verse `Maximum Size:` slider** (`Options → Configure → Text → Verse`, WPF AutomationId `TxtVerFntMaxSld`) via the lightweight Windows PowerShell HTTP bridge on port `8283`!
+  - Also added `ref_font_increase` / `ref_font_decrease` for Reference text (`TxtRefFntMaxSld`).
+  - Added variables `$(bibleshow:verse_font_size)` and `$(bibleshow:ref_font_size)`, and config options `fontBridgePort` (default `8283`) and `verseFontStep` (default `4`).
+  - Kept Stream Deck button text sizing available as `btn_font_increase` / `btn_font_decrease`.
+- **Stream Deck XL Column 0 Navigation (Pages 31, 32, 33)**:
+  - Replaced generic `Page Up` / `Page Num` / `Page Down` with exact direct page buttons matching the user's Companion setup (`abgr23/companion-git-tracker`):
+    - `(0,0)` **`2nd Home`** → Page `2`
+    - `(1,0)` **`Bible Picker`** → Page `31`
+    - `(2,0)` **`History & Font`** → Page `32`
+    - `(3,0)` **`TSK Refs`** → Page `33`
+  - Moved `VER: TAM/KJV` cycle button cleanly into Row 3 on all 3 pages.
+
 ## [1.2.0] - 2026-12-30
 
 ### Added

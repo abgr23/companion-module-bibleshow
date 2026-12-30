@@ -481,17 +481,17 @@ function getPresets(instance) {
 	presets.font_increase = {
 		type: 'button',
 		category: 'History & Font',
-		name: 'Button Font +',
-		style: { text: 'A+\nFONT+\n$(bibleshow:font_size)', size: '14', color: combineRgb(255, 255, 255), bgcolor: combineRgb(55, 75, 110) },
-		steps: [{ down: [{ actionId: 'font_increase', options: {} }], up: [] }],
+		name: 'Verse Font + (Displayed Text)',
+		style: { text: 'VERSE\nA+\n$(bibleshow:verse_font_size)', size: '14', color: combineRgb(255, 255, 255), bgcolor: combineRgb(55, 75, 110) },
+		steps: [{ down: [{ actionId: 'font_increase', options: { step: 0 } }], up: [] }],
 		feedbacks: [],
 	}
 	presets.font_decrease = {
 		type: 'button',
 		category: 'History & Font',
-		name: 'Button Font -',
-		style: { text: 'A-\nFONT-\n$(bibleshow:font_size)', size: '14', color: combineRgb(255, 255, 255), bgcolor: combineRgb(55, 75, 110) },
-		steps: [{ down: [{ actionId: 'font_decrease', options: {} }], up: [] }],
+		name: 'Verse Font - (Displayed Text)',
+		style: { text: 'VERSE\nA-\n$(bibleshow:verse_font_size)', size: '14', color: combineRgb(255, 255, 255), bgcolor: combineRgb(55, 75, 110) },
+		steps: [{ down: [{ actionId: 'font_decrease', options: { step: 0 } }], up: [] }],
 		feedbacks: [],
 	}
 	for (let slot = 1; slot <= HISTORY_SLOTS; slot++) {
