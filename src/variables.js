@@ -41,6 +41,8 @@ const VARIABLE_DEFINITIONS = [
 	})),
 	{ variableId: 'tsk_count', name: 'TSK Cross-Reference Count for Current Verse' },
 	{ variableId: 'tsk_page', name: 'TSK Page (e.g. 1/2)' },
+	{ variableId: 'tsk_source_ref', name: 'TSK Source Verse Reference (stays locked while browsing refs)' },
+	{ variableId: 'tsk_pinned', name: 'TSK Source Pinned State (PIN / LIVE)' },
 	...Array.from({ length: TSK_SLOTS }, (_, i) => ({
 		variableId: `tsk_slot_${i + 1}`,
 		name: `TSK Cross-Reference Slot ${i + 1} Label`,
@@ -73,6 +75,13 @@ function getVariableValues(instance) {
 		history_page: `${(instance.historyPage || 0) + 1}/${getHistoryTotalPages(history)}`,
 		tsk_count: tskRefs.length,
 		tsk_page: `${((instance.tsk && instance.tsk.page) || 0) + 1}/${getTskTotalPages(tskRefs)}`,
+		tsk_source_ref:
+			instance.tsk && instance.tsk.sourceBook
+				? `${formatBookLabel(instance, instance.tsk.sourceBook)} ${instance.tsk.sourceChapter}:${instance.tsk.sourceVerse}`
+				: s.book
+					? `${formatBookLabel(instance, s.book)} ${s.chapter}:${s.verse}`
+					: '',
+		tsk_pinned: instance.tsk && instance.tsk.pinned ? 'PIN' : 'AUTO',
 	}
 
 	for (let i = 1; i <= HISTORY_SLOTS; i++) {

@@ -526,9 +526,15 @@ function getPresets(instance) {
 		presets[`tsk_slot_${slot}`] = {
 			type: 'button',
 			category: 'TSK Cross-References',
-			name: `TSK Slot ${slot}`,
+			name: `TSK Slot ${slot} (Tap=Preview, Hold=Live)`,
 			style: { text: `$(bibleshow:tsk_slot_${slot})`, size: '14', color: combineRgb(255, 255, 255), bgcolor: combineRgb(24, 28, 42) },
-			steps: [{ down: [{ actionId: 'tsk_select_slot', options: { slot, verseAction: 'picker' } }], up: [] }],
+			steps: [
+				{
+					down: [{ actionId: 'tsk_select_slot', options: { slot, verseAction: 'prv', lockSource: true } }],
+					up: [],
+					500: [{ actionId: 'tsk_select_slot', options: { slot, verseAction: 'shw', lockSource: true } }],
+				},
+			],
 			feedbacks: [{ feedbackId: 'tsk_slot', options: { slot } }],
 		}
 	}

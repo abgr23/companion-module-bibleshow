@@ -175,4 +175,11 @@ const tInfo = getTskSlotInfo(
 assert.ok(tInfo.text.includes('Rom'))
 assert.ok(tInfo.text.includes('5:8'))
 
+// 11. Test TSK source pinning for Gen 1:1 -> John 1:1-3
+const genRefs = getCrossReferences(1, 1, 1) // Gen 1:1
+assert.ok(genRefs.length > 5)
+assert.strictEqual(genRefs[0].book, 43) // John 1:1-3
+assert.strictEqual(genRefs[0].chapter, 1)
+assert.strictEqual(genRefs[0].verse, 1)
+
 console.log('All BibleShow parser tests passed!')

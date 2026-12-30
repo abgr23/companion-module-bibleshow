@@ -52,6 +52,10 @@ class BibleShowInstance extends InstanceBase {
 		this.tsk = {
 			page: 0,
 			lastKey: '',
+			pinned: false,
+			sourceBook: 0,
+			sourceChapter: 0,
+			sourceVerse: 0,
 		}
 		this.currentTskRefs = []
 		this.picker = {
@@ -211,17 +215,16 @@ class BibleShowInstance extends InstanceBase {
 					verse: this.state.verse,
 				})
 			}
-			// Refresh TSK cross-references when current verse changes
+			// Refresh TSK cross-references when current verse changes (unless pinned to a source verse!)
 			const tskKey = `${this.state.book}:${this.state.chapter}:${this.state.verse}`
-			if (this.state.book > 0 && this.state.chapter > 0 && this.state.verse > 0 && tskKey !== this.tsk.lastKey) {
-				this.tsk.lastKey = tskKey
-				this.tsk.page = 0
-				this.currentTskRefs = getCrossReferences(
-					this.state.book,
-					this.state.chapter,
-					this.state.verse,
-					(lvl, msg) => this.log(lvl, msg)
-				)
+			if (
+				!this.tsk.pinned &&
+				this.state.book > 0 &&
+				this.state.chapter > 0 &&
+				this.state.verse > 0 &&
+				tskKey !== this.tsk.lastKey
+			) {
+				this.setTskSource(this.state.book, this.state.chapter, this.state.verse, false)
 			}
 		} else if (parsed.version) {
 			this.state = {
@@ -244,6 +247,7 @@ class BibleShowInstance extends InstanceBase {
 			'picker_tap_mode_live',
 			'history_slot',
 			'tsk_slot',
+			'tsk_pinned',
 			'history_saved'
 		)
 	}
@@ -360,6 +364,7 @@ class BibleShowInstance extends InstanceBase {
 	async handleHistorySlot(slotIndex, overrideAction) {
 		const info = getHistorySlotInfo(this, slotIndex, formatBookLabel, adjustFontSize)
 		if (info.empty || !info.item) return
+		this.tsk.pinned = false
 		const version =
 			info.item.version ||
 			(this.config.defaultVersion && this.config.defaultVersion.trim()) ||
@@ -379,6 +384,40 @@ class BibleShowInstance extends InstanceBase {
 	}
 
 	// --- TSK Cross-Reference Controls ---
+	setTskSource(book, chapter, verse, pinned = false) {
+		const b = Number(book) || 0
+		const c = Number(chapter) || 0
+		const v = Number(verse) || 0
+		if (!b || !c || !v) return
+		const key = `${b}:${c}:${v}`
+		this.tsk.sourceBook = b
+		this.tsk.sourceChapter = c
+		this.tsk.sourceVerse = v
+		this.tsk.pinned = Boolean(pinned)
+		if (key !== this.tsk.lastKey) {
+			this.tsk.lastKey = key
+			this.tsk.page = 0
+			this.currentTskRefs = getCrossReferences(b, c, v, (lvl, msg) => this.log(lvl, msg))
+		}
+	}
+
+	syncTskToLive() {
+		this.tsk.pinned = false
+		if (this.state.book > 0 && this.state.chapter > 0 && this.state.verse > 0) {
+			this.setTskSource(this.state.book, this.state.chapter, this.state.verse, false)
+		}
+		this.updatePickerUI()
+	}
+
+	toggleTskPin() {
+		if (this.tsk.pinned) {
+			this.syncTskToLive()
+		} else if (this.state.book > 0 && this.state.chapter > 0 && this.state.verse > 0) {
+			this.setTskSource(this.state.book, this.state.chapter, this.state.verse, true)
+			this.updatePickerUI()
+		}
+	}
+
 	stepTskPage(delta) {
 		const total = getTskTotalPages(this.currentTskRefs)
 		let next = (this.tsk.page || 0) + delta
@@ -388,9 +427,16 @@ class BibleShowInstance extends InstanceBase {
 		this.updatePickerUI()
 	}
 
-	async handleTskSlot(slotIndex, overrideAction) {
+	async handleTskSlot(slotIndex, overrideAction, lockSource = true) {
 		const info = getTskSlotInfo(this, slotIndex, formatBookLabel, adjustFontSize)
 		if (info.empty || !info.ref) return
+
+		// Anchor/pin TSK to the current source verse BEFORE navigating to the cross-ref
+		// so clicking/holding Gen 1:1's cross-refs keeps showing Gen 1:1's cross-refs!
+		if (lockSource && !this.tsk.pinned && this.state.book > 0 && this.state.chapter > 0 && this.state.verse > 0) {
+			this.setTskSource(this.state.book, this.state.chapter, this.state.verse, true)
+		}
+
 		const version =
 			(this.config.defaultVersion && this.config.defaultVersion.trim()) ||
 			this.state.version ||
@@ -398,7 +444,7 @@ class BibleShowInstance extends InstanceBase {
 		const action =
 			overrideAction === 'shw' || overrideAction === 'prv' || overrideAction === 'frz' || overrideAction === 'add'
 				? overrideAction
-				: this.picker.tapMode || 'shw'
+				: 'prv'
 		await this.executeCommand({
 			version,
 			book: info.ref.book,
@@ -476,7 +522,8 @@ class BibleShowInstance extends InstanceBase {
 			return
 		}
 
-		// verses mode: send atomic command directly without disrupting browsing
+		// verses mode: unpin TSK so it follows the newly selected main verse
+		this.tsk.pinned = false
 		const version =
 			(this.config.defaultVersion && this.config.defaultVersion.trim()) ||
 			this.state.version ||

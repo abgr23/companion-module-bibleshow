@@ -2,6 +2,16 @@
 
 All notable changes to **companion-module-bibleshow** are documented here.
 
+## [1.4.0] - 2026-12-30
+
+### Changed
+- **TSK Cross-Reference Short Press / Long Press & Source Verse Pinning** (Page 33):
+  - **Short press** on any TSK slot (`1..14`) now sends **Preview (`prv`)** immediately.
+  - **Long press (500 ms held)** on any TSK slot sends **Program / Show Live (`shw`)**.
+  - **Auto-pins the TSK source verse** (e.g. `Gen 1:1`) whenever you tap/hold a cross-reference so browsing `John 1:1-3`, `Heb 11:3`, etc. **keeps displaying `Gen 1:1`'s cross-references** instead of switching to the target verse's cross-references!
+  - Added `tsk_toggle_pin`, `tsk_sync_to_live`, `tsk_pinned` feedback (amber highlight when pinned), and variables `$(bibleshow:tsk_source_ref)` & `$(bibleshow:tsk_pinned)`.
+  - Navigating via Picker, History, Next/Prev Verse, Chapter, or `show_verse`/`preview_verse`/`go_to_reference` automatically unpins TSK to follow the new main verse.
+
 ## [1.3.1] - 2026-12-30
 
 ### Changed

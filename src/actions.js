@@ -112,6 +112,7 @@ function getActions(instance) {
 			description: 'Display the specified verse live on BibleShow output',
 			options: getVerseOptions(instance),
 			callback: async (event) => {
+				instance.tsk.pinned = false
 				const version = await instance.parseVariablesInString(getEffectiveVersion(instance, event.options.version))
 				const book = Number(event.options.book) || 1
 				const chapter = parsePositiveInt(await instance.parseVariablesInString(String(event.options.chapter)), 1)
@@ -125,6 +126,7 @@ function getActions(instance) {
 			description: 'Select and preview a verse without showing it live',
 			options: getVerseOptions(instance),
 			callback: async (event) => {
+				instance.tsk.pinned = false
 				const version = await instance.parseVariablesInString(getEffectiveVersion(instance, event.options.version))
 				const book = Number(event.options.book) || 1
 				const chapter = parsePositiveInt(await instance.parseVariablesInString(String(event.options.chapter)), 1)
@@ -138,6 +140,7 @@ function getActions(instance) {
 			description: 'Navigate BibleShow to the specified verse without changing live output state',
 			options: getVerseOptions(instance),
 			callback: async (event) => {
+				instance.tsk.pinned = false
 				const version = await instance.parseVariablesInString(getEffectiveVersion(instance, event.options.version))
 				const book = Number(event.options.book) || 1
 				const chapter = parsePositiveInt(await instance.parseVariablesInString(String(event.options.chapter)), 1)
@@ -303,6 +306,7 @@ function getActions(instance) {
 			description: 'Advance to the next verse (keeps live/preview state)',
 			options: [],
 			callback: async () => {
+				instance.tsk.pinned = false
 				await instance.executeCommand('/::::next')
 			},
 		},
@@ -312,6 +316,7 @@ function getActions(instance) {
 			description: 'Go back to the previous verse (keeps live/preview state)',
 			options: [],
 			callback: async () => {
+				instance.tsk.pinned = false
 				await instance.executeCommand('/::::back')
 			},
 		},
@@ -321,6 +326,7 @@ function getActions(instance) {
 			description: 'Advance to the next chapter',
 			options: [],
 			callback: async () => {
+				instance.tsk.pinned = false
 				await instance.executeCommand('/::::ahead')
 			},
 		},
@@ -330,6 +336,7 @@ function getActions(instance) {
 			description: 'Go back to the previous chapter',
 			options: [],
 			callback: async () => {
+				instance.tsk.pinned = false
 				await instance.executeCommand('/::::behind')
 			},
 		},
@@ -452,6 +459,7 @@ function getActions(instance) {
 				}
 				const explicitVer = await instance.parseVariablesInString(String(event.options.version || '').trim())
 				const version = explicitVer || parsed.version || getEffectiveVersion(instance, '')
+				instance.tsk.pinned = false
 				await instance.executeCommand({
 					version,
 					book: parsed.book,
@@ -689,7 +697,7 @@ function getActions(instance) {
 
 		tsk_select_slot: {
 			name: 'TSK: Select Cross-Reference Slot (1-14)',
-			description: 'Display or preview the cross-reference shown in TSK slot 1-14',
+			description: 'Preview or show the cross-reference in TSK slot 1-14 while keeping the source verse pinned',
 			options: [
 				{
 					type: 'number',
@@ -702,21 +710,45 @@ function getActions(instance) {
 				{
 					type: 'dropdown',
 					id: 'verseAction',
-					label: 'Verse Action Override',
-					default: 'picker',
+					label: 'Action',
+					default: 'prv',
 					choices: [
-						{ id: 'picker', label: 'Use Picker Tap Mode (Live / Preview)' },
-						{ id: 'shw', label: 'Always Show Live' },
-						{ id: 'prv', label: 'Always Preview' },
-						{ id: 'frz', label: 'Always Freeze' },
-						{ id: 'add', label: 'Always Add to Program' },
+						{ id: 'prv', label: 'Preview (Short Press Default)' },
+						{ id: 'shw', label: 'Show Live / Program (Long Press Default)' },
+						{ id: 'frz', label: 'Freeze' },
+						{ id: 'add', label: 'Add to Program' },
 					],
+				},
+				{
+					type: 'checkbox',
+					id: 'lockSource',
+					label: 'Keep Current TSK Source Verse Pinned',
+					default: true,
 				},
 			],
 			callback: async (event) => {
 				const slot = Math.max(1, Math.min(TSK_SLOTS, Number(event.options.slot) || 1))
-				const override = event.options.verseAction === 'picker' ? undefined : event.options.verseAction
-				await instance.handleTskSlot(slot, override)
+				const action = event.options.verseAction || 'prv'
+				const lockSource = event.options.lockSource !== false
+				await instance.handleTskSlot(slot, action, lockSource)
+			},
+		},
+
+		tsk_toggle_pin: {
+			name: 'TSK: Toggle Pin / Follow Live Verse',
+			description: 'Pin TSK to its current source verse or unpin to follow the current live verse',
+			options: [],
+			callback: async () => {
+				instance.toggleTskPin()
+			},
+		},
+
+		tsk_sync_to_live: {
+			name: 'TSK: Update Source to Current Live Verse',
+			description: 'Unpin TSK and load cross-references for whichever verse is currently active in BibleShow',
+			options: [],
+			callback: async () => {
+				instance.syncTskToLive()
 			},
 		},
 

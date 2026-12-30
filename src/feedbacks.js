@@ -291,6 +291,16 @@ function getFeedbacks(instance) {
 				}
 			},
 		},
+		tsk_pinned: {
+			name: 'TSK: Source Verse Is Pinned',
+			type: 'boolean',
+			defaultStyle: {
+				bgcolor: combineRgb(220, 150, 0),
+				color: combineRgb(0, 0, 0),
+			},
+			options: [],
+			callback: () => Boolean(instance.tsk && instance.tsk.pinned),
+		},
 	}
 }
 
