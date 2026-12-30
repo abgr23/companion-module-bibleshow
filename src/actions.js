@@ -1,0 +1,591 @@
+'use strict'
+
+const { STANDARD_BOOKS, parseReference } = require('./books')
+const { PICKER_SLOTS } = require('./picker')
+
+function buildVersionChoices(instance) {
+	const choices = [{ id: '', label: 'Active / Default Version' }]
+	for (const ver of instance.availableVersions) {
+		choices.push({ id: ver, label: ver })
+	}
+	return choices
+}
+
+function buildBookChoices(instance) {
+	const discoveredMap = new Map(instance.discoveredBooks.map((b) => [b.num, b.label]))
+	return STANDARD_BOOKS.map((b) => {
+		const localLabel = discoveredMap.get(b.num)
+		const label =
+			localLabel && localLabel.toLowerCase() !== b.name.toLowerCase()
+				? `${b.num}. ${b.name} (${localLabel})`
+				: `${b.num}. ${b.name}`
+		return { id: b.num, label }
+	})
+}
+
+function getVerseOptions(instance, includeVersion = true) {
+	const opts = []
+	if (includeVersion) {
+		opts.push({
+			type: 'dropdown',
+			id: 'version',
+			label: 'Bible Version',
+			default: '',
+			choices: buildVersionChoices(instance),
+			allowCustom: true,
+			tooltip: 'Leave as Active / Default, pick an installed version, or type a version code (e.g. TAM, KJV).',
+		})
+	}
+	opts.push(
+		{
+			type: 'dropdown',
+			id: 'book',
+			label: 'Book',
+			default: 43,
+			choices: buildBookChoices(instance),
+		},
+		{
+			type: 'textinput',
+			id: 'chapter',
+			label: 'Chapter',
+			default: '3',
+			useVariables: true,
+		},
+		{
+			type: 'textinput',
+			id: 'verse',
+			label: 'Verse',
+			default: '16',
+			useVariables: true,
+		}
+	)
+	return opts
+}
+
+function getEffectiveVersion(instance, requestedVersion) {
+	const v = String(requestedVersion || '').trim()
+	if (v) return v
+	if (instance.config.defaultVersion && instance.config.defaultVersion.trim()) {
+		return instance.config.defaultVersion.trim()
+	}
+	if (instance.state.version) return instance.state.version
+	if (instance.availableVersions.length > 0) return instance.availableVersions[0]
+	return ''
+}
+
+function getModeSuffix(mode, currentState) {
+	if (mode === 'keep') {
+		if (currentState === 'showing') return 'shw'
+		if (currentState === 'frozen') return 'frz'
+		if (currentState === 'preview') return 'prv'
+		return ''
+	}
+	if (mode === 'shw' || mode === 'prv' || mode === 'frz' || mode === 'add') return mode
+	return ''
+}
+
+function parsePositiveInt(str, fallback = 1) {
+	const n = parseInt(String(str || '').trim(), 10)
+	return Number.isFinite(n) && n >= 1 ? n : fallback
+}
+
+function getActions(instance) {
+	const versionChoices = buildVersionChoices(instance)
+	const discoveredVersionChoices =
+		instance.availableVersions.length > 0
+			? instance.availableVersions.map((v) => ({ id: v, label: v }))
+			: [{ id: 'KJV', label: 'KJV' }, { id: 'TAM', label: 'TAM' }]
+
+	const modeChoices = [
+		{ id: 'shw', label: 'Show Live' },
+		{ id: 'prv', label: 'Preview' },
+		{ id: 'frz', label: 'Freeze' },
+		{ id: 'add', label: 'Add to Program' },
+		{ id: '', label: 'Select Only' },
+	]
+
+	return {
+		show_verse: {
+			name: 'Show Verse (Go Live)',
+			description: 'Display the specified verse live on BibleShow output',
+			options: getVerseOptions(instance),
+			callback: async (event) => {
+				const version = await instance.parseVariablesInString(getEffectiveVersion(instance, event.options.version))
+				const book = Number(event.options.book) || 1
+				const chapter = parsePositiveInt(await instance.parseVariablesInString(String(event.options.chapter)), 1)
+				const verse = parsePositiveInt(await instance.parseVariablesInString(String(event.options.verse)), 1)
+				await instance.executeCommand({ version, book, chapter, verse, action: 'shw' })
+			},
+		},
+
+		preview_verse: {
+			name: 'Preview Verse',
+			description: 'Select and preview a verse without showing it live',
+			options: getVerseOptions(instance),
+			callback: async (event) => {
+				const version = await instance.parseVariablesInString(getEffectiveVersion(instance, event.options.version))
+				const book = Number(event.options.book) || 1
+				const chapter = parsePositiveInt(await instance.parseVariablesInString(String(event.options.chapter)), 1)
+				const verse = parsePositiveInt(await instance.parseVariablesInString(String(event.options.verse)), 1)
+				await instance.executeCommand({ version, book, chapter, verse, action: 'prv' })
+			},
+		},
+
+		select_verse: {
+			name: 'Select / Jump to Verse',
+			description: 'Navigate BibleShow to the specified verse without changing live output state',
+			options: getVerseOptions(instance),
+			callback: async (event) => {
+				const version = await instance.parseVariablesInString(getEffectiveVersion(instance, event.options.version))
+				const book = Number(event.options.book) || 1
+				const chapter = parsePositiveInt(await instance.parseVariablesInString(String(event.options.chapter)), 1)
+				const verse = parsePositiveInt(await instance.parseVariablesInString(String(event.options.verse)), 1)
+				await instance.executeCommand({ version, book, chapter, verse, action: '' })
+			},
+		},
+
+		freeze_verse: {
+			name: 'Freeze Verse',
+			description: 'Freeze the specified verse on screen',
+			options: getVerseOptions(instance),
+			callback: async (event) => {
+				const version = await instance.parseVariablesInString(getEffectiveVersion(instance, event.options.version))
+				const book = Number(event.options.book) || 1
+				const chapter = parsePositiveInt(await instance.parseVariablesInString(String(event.options.chapter)), 1)
+				const verse = parsePositiveInt(await instance.parseVariablesInString(String(event.options.verse)), 1)
+				await instance.executeCommand({ version, book, chapter, verse, action: 'frz' })
+			},
+		},
+
+		add_verse: {
+			name: 'Add Verse to Program',
+			description: 'Add the specified verse (or the current verse) to the BibleShow Program list',
+			options: [
+				{
+					type: 'checkbox',
+					id: 'useCurrent',
+					label: 'Use Current Active Verse',
+					default: true,
+				},
+				...getVerseOptions(instance).map((opt) => ({
+					...opt,
+					isVisible: (options) => !options.useCurrent,
+				})),
+			],
+			callback: async (event) => {
+				if (event.options.useCurrent) {
+					if (!instance.state.book || !instance.state.chapter || !instance.state.verse) {
+						instance.log('warn', 'No active verse to add to program')
+						return
+					}
+					await instance.executeCommand({
+						version: getEffectiveVersion(instance, instance.state.version),
+						book: instance.state.book,
+						chapter: instance.state.chapter,
+						verse: instance.state.verse,
+						action: 'add',
+					})
+					return
+				}
+				const version = await instance.parseVariablesInString(getEffectiveVersion(instance, event.options.version))
+				const book = Number(event.options.book) || 1
+				const chapter = parsePositiveInt(await instance.parseVariablesInString(String(event.options.chapter)), 1)
+				const verse = parsePositiveInt(await instance.parseVariablesInString(String(event.options.verse)), 1)
+				await instance.executeCommand({ version, book, chapter, verse, action: 'add' })
+			},
+		},
+
+		show_current: {
+			name: 'Show Current Verse',
+			description: 'Push the currently selected/previewed verse live',
+			options: [],
+			callback: async () => {
+				if (!instance.state.book || !instance.state.chapter) {
+					await instance.refreshState()
+				}
+				if (!instance.state.book || !instance.state.chapter) {
+					instance.log('warn', 'No active verse available to show')
+					return
+				}
+				await instance.executeCommand({
+					version: getEffectiveVersion(instance, instance.state.version),
+					book: instance.state.book,
+					chapter: instance.state.chapter,
+					verse: instance.state.verse || 1,
+					action: 'shw',
+				})
+			},
+		},
+
+		preview_current: {
+			name: 'Preview Current Verse',
+			description: 'Switch the currently active verse to preview mode',
+			options: [],
+			callback: async () => {
+				if (!instance.state.book || !instance.state.chapter) {
+					await instance.refreshState()
+				}
+				if (!instance.state.book || !instance.state.chapter) {
+					instance.log('warn', 'No active verse available to preview')
+					return
+				}
+				await instance.executeCommand({
+					version: getEffectiveVersion(instance, instance.state.version),
+					book: instance.state.book,
+					chapter: instance.state.chapter,
+					verse: instance.state.verse || 1,
+					action: 'prv',
+				})
+			},
+		},
+
+		freeze_current: {
+			name: 'Freeze Current Verse',
+			description: 'Freeze the currently active verse on screen',
+			options: [],
+			callback: async () => {
+				if (!instance.state.book || !instance.state.chapter) {
+					await instance.refreshState()
+				}
+				if (!instance.state.book || !instance.state.chapter) {
+					instance.log('warn', 'No active verse available to freeze')
+					return
+				}
+				await instance.executeCommand({
+					version: getEffectiveVersion(instance, instance.state.version),
+					book: instance.state.book,
+					chapter: instance.state.chapter,
+					verse: instance.state.verse || 1,
+					action: 'frz',
+				})
+			},
+		},
+
+		hide: {
+			name: 'Hide / Clear Live Display',
+			description: 'Hide the currently displayed verse on BibleShow output',
+			options: [],
+			callback: async () => {
+				await instance.executeCommand('/::::hid')
+			},
+		},
+
+		toggle_show_hide: {
+			name: 'Toggle Show / Hide',
+			description: 'Hide if currently showing live; otherwise show the current active verse',
+			options: [],
+			callback: async () => {
+				if (instance.state.state === 'showing' || instance.state.state === 'frozen') {
+					await instance.executeCommand('/::::hid')
+				} else {
+					if (!instance.state.book || !instance.state.chapter) {
+						await instance.refreshState()
+					}
+					if (!instance.state.book || !instance.state.chapter) {
+						instance.log('warn', 'No active verse available to show')
+						return
+					}
+					await instance.executeCommand({
+						version: getEffectiveVersion(instance, instance.state.version),
+						book: instance.state.book,
+						chapter: instance.state.chapter,
+						verse: instance.state.verse || 1,
+						action: 'shw',
+					})
+				}
+			},
+		},
+
+		next_verse: {
+			name: 'Next Verse',
+			description: 'Advance to the next verse (keeps live/preview state)',
+			options: [],
+			callback: async () => {
+				await instance.executeCommand('/::::next')
+			},
+		},
+
+		prev_verse: {
+			name: 'Previous Verse',
+			description: 'Go back to the previous verse (keeps live/preview state)',
+			options: [],
+			callback: async () => {
+				await instance.executeCommand('/::::back')
+			},
+		},
+
+		next_chapter: {
+			name: 'Next Chapter',
+			description: 'Advance to the next chapter',
+			options: [],
+			callback: async () => {
+				await instance.executeCommand('/::::ahead')
+			},
+		},
+
+		prev_chapter: {
+			name: 'Previous Chapter',
+			description: 'Go back to the previous chapter',
+			options: [],
+			callback: async () => {
+				await instance.executeCommand('/::::behind')
+			},
+		},
+
+		set_version: {
+			name: 'Switch Bible Version',
+			description: 'Switch Bible version (e.g. TAM ↔ KJV) on the current verse',
+			options: [
+				{
+					type: 'dropdown',
+					id: 'version',
+					label: 'Bible Version',
+					default: discoveredVersionChoices[0].id,
+					choices: discoveredVersionChoices,
+					allowCustom: true,
+				},
+				{
+					type: 'dropdown',
+					id: 'mode',
+					label: 'Display Mode',
+					default: 'keep',
+					choices: [{ id: 'keep', label: 'Keep Current State' }, ...modeChoices],
+				},
+			],
+			callback: async (event) => {
+				const version = await instance.parseVariablesInString(String(event.options.version || '').trim())
+				if (!version) return
+
+				if (!instance.state.book || !instance.state.chapter) {
+					await instance.executeCommand(`/${encodeURIComponent(version)}::::kb1`)
+					await instance.refreshCatalog()
+					return
+				}
+
+				const action = getModeSuffix(event.options.mode, instance.state.state)
+				await instance.executeCommand({
+					version,
+					book: instance.state.book,
+					chapter: instance.state.chapter,
+					verse: instance.state.verse || 1,
+					action,
+				})
+				await instance.refreshCatalog()
+			},
+		},
+
+		cycle_version: {
+			name: 'Cycle Next Bible Version',
+			description: 'Rotate through installed Bible versions (e.g. KJV → TAM → KJV) on the current verse',
+			options: [
+				{
+					type: 'dropdown',
+					id: 'mode',
+					label: 'Display Mode',
+					default: 'keep',
+					choices: [{ id: 'keep', label: 'Keep Current State' }, ...modeChoices],
+				},
+			],
+			callback: async (event) => {
+				if (instance.availableVersions.length === 0) {
+					await instance.refreshCatalog()
+				}
+				const versions = instance.availableVersions
+				if (versions.length === 0) {
+					instance.log('warn', 'No Bible versions discovered from BibleShow')
+					return
+				}
+				const currentIdx = versions.findIndex(
+					(v) => v.toLowerCase() === String(instance.state.version || '').toLowerCase()
+				)
+				const nextVersion = versions[(currentIdx + 1) % versions.length]
+				if (!instance.state.book || !instance.state.chapter) {
+					await instance.executeCommand(`/${encodeURIComponent(nextVersion)}::::kb1`)
+					return
+				}
+				const action = getModeSuffix(event.options.mode, instance.state.state)
+				await instance.executeCommand({
+					version: nextVersion,
+					book: instance.state.book,
+					chapter: instance.state.chapter,
+					verse: instance.state.verse || 1,
+					action,
+				})
+			},
+		},
+
+		go_to_reference: {
+			name: 'Go to Reference (Text)',
+			description: 'Parse a reference like "John 3:16", "Ps 23:1", "43:3:16", or "TAM:42:17:1"',
+			options: [
+				{
+					type: 'textinput',
+					id: 'reference',
+					label: 'Reference',
+					default: 'John 3:16',
+					useVariables: true,
+				},
+				{
+					type: 'dropdown',
+					id: 'version',
+					label: 'Override Version (optional)',
+					default: '',
+					choices: versionChoices,
+					allowCustom: true,
+				},
+				{
+					type: 'dropdown',
+					id: 'mode',
+					label: 'Action',
+					default: 'shw',
+					choices: modeChoices,
+				},
+			],
+			callback: async (event) => {
+				const rawRef = await instance.parseVariablesInString(String(event.options.reference || ''))
+				const parsed = parseReference(rawRef, instance.discoveredBooks, instance.availableVersions)
+				if (!parsed) {
+					instance.log('warn', `Could not parse Bible reference: "${rawRef}"`)
+					return
+				}
+				const explicitVer = await instance.parseVariablesInString(String(event.options.version || '').trim())
+				const version = explicitVer || parsed.version || getEffectiveVersion(instance, '')
+				await instance.executeCommand({
+					version,
+					book: parsed.book,
+					chapter: parsed.chapter,
+					verse: parsed.verse,
+					action: event.options.mode || '',
+				})
+			},
+		},
+
+		refresh: {
+			name: 'Refresh State & Versions',
+			description: 'Immediately poll BibleShow for current state, installed versions, and book labels',
+			options: [],
+			callback: async () => {
+				await instance.refreshCatalog()
+				await instance.refreshState()
+			},
+		},
+
+		custom_command: {
+			name: 'Send Custom HTTP Path',
+			description: 'Send a raw BibleShow remote path (e.g. /TAM:43:3:16:shw)',
+			options: [
+				{
+					type: 'textinput',
+					id: 'path',
+					label: 'Command Path',
+					default: '/::::hid',
+					useVariables: true,
+				},
+			],
+			callback: async (event) => {
+				const rawPath = await instance.parseVariablesInString(String(event.options.path || '').trim())
+				if (!rawPath) return
+				await instance.executeCommand(rawPath)
+			},
+		},
+
+		// --- Dynamic Book → Chapter → Verse Picker Actions ---
+		picker_set_mode: {
+			name: 'Picker: Switch Mode (Books / Chapters / Verses)',
+			description: 'Switch the Stream Deck XL picker grid between Books, Chapters, and Verses',
+			options: [
+				{
+					type: 'dropdown',
+					id: 'mode',
+					label: 'Picker Mode',
+					default: 'books',
+					choices: [
+						{ id: 'books', label: 'Books' },
+						{ id: 'chapters', label: 'Chapters' },
+						{ id: 'verses', label: 'Verses' },
+					],
+				},
+				{
+					type: 'checkbox',
+					id: 'syncToLive',
+					label: 'Sync Book/Chapter to Currently Live Verse',
+					default: false,
+				},
+			],
+			callback: async (event) => {
+				instance.setPickerMode(event.options.mode, Boolean(event.options.syncToLive))
+			},
+		},
+
+		picker_prev_page: {
+			name: 'Picker: Previous Page',
+			description: 'Go to the previous page of books, chapters, or verses',
+			options: [],
+			callback: async () => {
+				instance.stepPickerPage(-1)
+			},
+		},
+
+		picker_next_page: {
+			name: 'Picker: Next Page',
+			description: 'Go to the next page of books, chapters, or verses',
+			options: [],
+			callback: async () => {
+				instance.stepPickerPage(1)
+			},
+		},
+
+		picker_select_slot: {
+			name: 'Picker: Select Slot (1-14)',
+			description: 'Select the book, chapter, or verse shown on dynamic picker slot 1-14',
+			options: [
+				{
+					type: 'number',
+					id: 'slot',
+					label: 'Slot Number (1-14)',
+					default: 1,
+					min: 1,
+					max: PICKER_SLOTS,
+				},
+				{
+					type: 'dropdown',
+					id: 'verseAction',
+					label: 'Verse Action Override',
+					default: 'picker',
+					choices: [
+						{ id: 'picker', label: 'Use Picker Tap Mode (Live / Preview)' },
+						{ id: 'shw', label: 'Always Show Live' },
+						{ id: 'prv', label: 'Always Preview' },
+						{ id: 'frz', label: 'Always Freeze' },
+						{ id: 'add', label: 'Always Add to Program' },
+					],
+				},
+			],
+			callback: async (event) => {
+				const slot = Math.max(1, Math.min(PICKER_SLOTS, Number(event.options.slot) || 1))
+				const override = event.options.verseAction === 'picker' ? undefined : event.options.verseAction
+				await instance.handlePickerSlot(slot, override)
+			},
+		},
+
+		picker_toggle_tap_mode: {
+			name: 'Picker: Toggle Verse Tap Mode (Live / Preview)',
+			description: 'Toggle whether tapping a verse in the picker shows it Live immediately or Previews it first',
+			options: [],
+			callback: async () => {
+				instance.togglePickerTapMode()
+			},
+		},
+
+		picker_sync_to_live: {
+			name: 'Picker: Sync to Current Live Verse',
+			description: 'Jump the picker grid directly to the currently active book, chapter, and verse',
+			options: [],
+			callback: async () => {
+				instance.syncPickerToLive()
+			},
+		},
+	}
+}
+
+module.exports = { getActions }

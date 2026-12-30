@@ -1,0 +1,270 @@
+'use strict'
+
+const { combineRgb } = require('@companion-module/base')
+const { STANDARD_BOOKS, getBookByNum } = require('./books')
+const { getChapterCount, getVerseCount } = require('./verse_counts')
+
+const PICKER_SLOTS = 14 // 2 rows × 7 columns on Stream Deck XL
+
+// BibleShow-inspired book category colors tuned for high readability on Stream Deck LCDs
+function getBookColor(bookNum) {
+	if (bookNum <= 5) return { bgcolor: combineRgb(130, 100, 0), color: combineRgb(255, 255, 255) } // Law
+	if (bookNum <= 17) return { bgcolor: combineRgb(150, 72, 10), color: combineRgb(255, 255, 255) } // History
+	if (bookNum <= 22) return { bgcolor: combineRgb(25, 105, 48), color: combineRgb(255, 255, 255) } // Wisdom
+	if (bookNum <= 27) return { bgcolor: combineRgb(120, 40, 120), color: combineRgb(255, 255, 255) } // Major Prophets
+	if (bookNum <= 39) return { bgcolor: combineRgb(14, 108, 120), color: combineRgb(255, 255, 255) } // Minor Prophets
+	if (bookNum <= 44) return { bgcolor: combineRgb(28, 76, 148), color: combineRgb(255, 255, 255) } // Gospels & Acts
+	if (bookNum <= 58) return { bgcolor: combineRgb(64, 58, 138), color: combineRgb(255, 255, 255) } // Pauline & Hebrews
+	if (bookNum <= 65) return { bgcolor: combineRgb(140, 44, 44), color: combineRgb(255, 255, 255) } // General Epistles
+	return { bgcolor: combineRgb(105, 28, 118), color: combineRgb(255, 255, 255) } // Revelation
+}
+
+function getPickerShortBookLabel(book) {
+	// Crisp Stream Deck XL friendly labels (short & unambiguous across all fonts)
+	const map = {
+		1: 'Gen',
+		2: 'Exo',
+		3: 'Lev',
+		4: 'Num',
+		5: 'Deut',
+		6: 'Josh',
+		7: 'Judg',
+		8: 'Ruth',
+		9: '1 Sam',
+		10: '2 Sam',
+		11: '1 Kin',
+		12: '2 Kin',
+		13: '1 Chr',
+		14: '2 Chr',
+		15: 'Ezra',
+		16: 'Neh',
+		17: 'Esth',
+		18: 'Job',
+		19: 'Psa',
+		20: 'Prov',
+		21: 'Eccl',
+		22: 'Song',
+		23: 'Isa',
+		24: 'Jer',
+		25: 'Lam',
+		26: 'Ezek',
+		27: 'Dan',
+		28: 'Hos',
+		29: 'Joel',
+		30: 'Amos',
+		31: 'Obad',
+		32: 'Jonah',
+		33: 'Mic',
+		34: 'Nah',
+		35: 'Hab',
+		36: 'Zeph',
+		37: 'Hag',
+		38: 'Zech',
+		39: 'Mal',
+		40: 'Matt',
+		41: 'Mark',
+		42: 'Luke',
+		43: 'John',
+		44: 'Acts',
+		45: 'Rom',
+		46: '1 Cor',
+		47: '2 Cor',
+		48: 'Gal',
+		49: 'Eph',
+		50: 'Phil',
+		51: 'Col',
+		52: '1 Th',
+		53: '2 Th',
+		54: '1 Tim',
+		55: '2 Tim',
+		56: 'Titus',
+		57: 'Phlm',
+		58: 'Heb',
+		59: 'Jas',
+		60: '1 Pet',
+		61: '2 Pet',
+		62: '1 Jn',
+		63: '2 Jn',
+		64: '3 Jn',
+		65: 'Jude',
+		66: 'Rev',
+	}
+	return map[book.num] || book.abbr
+}
+
+function getEffectiveVerseCount(instance, book, chapter) {
+	// Prefer live chapter verse count reported by BibleShow if currently viewing that exact chapter
+	if (
+		instance.state &&
+		instance.state.book === Number(book) &&
+		instance.state.chapter === Number(chapter) &&
+		instance.state.verseCount > 0
+	) {
+		return instance.state.verseCount
+	}
+	return getVerseCount(book, chapter) || 1
+}
+
+function getPickerTotalItems(instance) {
+	const p = instance.picker
+	if (p.mode === 'chapters') return getChapterCount(p.selectedBook) || 1
+	if (p.mode === 'verses') return getEffectiveVerseCount(instance, p.selectedBook, p.selectedChapter)
+	return STANDARD_BOOKS.length // 66
+}
+
+function getPickerTotalPages(instance) {
+	return Math.max(1, Math.ceil(getPickerTotalItems(instance) / PICKER_SLOTS))
+}
+
+function clampPickerPage(instance) {
+	const total = getPickerTotalPages(instance)
+	if (instance.picker.page < 0) instance.picker.page = 0
+	if (instance.picker.page >= total) instance.picker.page = total - 1
+}
+
+function ensurePickerFocusPage(instance, itemNumber) {
+	const idx = Math.max(0, Number(itemNumber || 1) - 1)
+	instance.picker.page = Math.floor(idx / PICKER_SLOTS)
+	clampPickerPage(instance)
+}
+
+/**
+ * Compute label, value, and colors for a single dynamic picker slot (1..14).
+ */
+function getSlotInfo(instance, slotIndex) {
+	const p = instance.picker
+	const idx = p.page * PICKER_SLOTS + (Number(slotIndex) - 1)
+	const total = getPickerTotalItems(instance)
+
+	if (idx < 0 || idx >= total) {
+		return {
+			empty: true,
+			value: 0,
+			text: '',
+			size: '14',
+			bgcolor: combineRgb(18, 18, 22),
+			color: combineRgb(90, 90, 90),
+		}
+	}
+
+	const liveBook = instance.state.book || 0
+	const liveChapter = instance.state.chapter || 0
+	const liveVerse = instance.state.verse || 0
+	const liveState = instance.state.state || 'idle'
+
+	if (p.mode === 'books') {
+		const book = STANDARD_BOOKS[idx]
+		const baseColor = getBookColor(book.num)
+		const isCurrentLiveBook = book.num === liveBook
+		const isSelected = book.num === p.selectedBook
+
+		let bgcolor = baseColor.bgcolor
+		let color = baseColor.color
+		if (isCurrentLiveBook && liveState === 'showing') {
+			bgcolor = combineRgb(200, 0, 0)
+			color = combineRgb(255, 255, 255)
+		} else if (isCurrentLiveBook && liveState === 'frozen') {
+			bgcolor = combineRgb(0, 145, 185)
+			color = combineRgb(255, 255, 255)
+		} else if (isSelected) {
+			bgcolor = combineRgb(255, 200, 40)
+			color = combineRgb(0, 0, 0)
+		}
+
+		return {
+			empty: false,
+			value: book.num,
+			text: getPickerShortBookLabel(book),
+			size: '18',
+			bgcolor,
+			color,
+		}
+	}
+
+	if (p.mode === 'chapters') {
+		const chapter = idx + 1
+		const isLiveCh = p.selectedBook === liveBook && chapter === liveChapter
+		const isSelected = chapter === p.selectedChapter
+
+		let bgcolor = combineRgb(88, 28, 108)
+		let color = combineRgb(255, 255, 255)
+		if (isLiveCh && liveState === 'showing') {
+			bgcolor = combineRgb(200, 0, 0)
+		} else if (isLiveCh && liveState === 'frozen') {
+			bgcolor = combineRgb(0, 145, 185)
+		} else if (isLiveCh && liveState === 'preview') {
+			bgcolor = combineRgb(0, 125, 55)
+		} else if (isSelected) {
+			bgcolor = combineRgb(175, 90, 210)
+		}
+
+		return {
+			empty: false,
+			value: chapter,
+			text: String(chapter),
+			size: '24',
+			bgcolor,
+			color,
+		}
+	}
+
+	// verses mode
+	const verse = idx + 1
+	const isThisVerse =
+		p.selectedBook === liveBook && p.selectedChapter === liveChapter && verse === liveVerse
+
+	let bgcolor = combineRgb(14, 92, 92)
+	let color = combineRgb(255, 255, 255)
+	if (isThisVerse && liveState === 'showing') {
+		bgcolor = combineRgb(200, 0, 0)
+	} else if (isThisVerse && liveState === 'frozen') {
+		bgcolor = combineRgb(0, 150, 195)
+	} else if (isThisVerse && liveState === 'preview') {
+		bgcolor = combineRgb(0, 130, 55)
+	} else if (isThisVerse && liveState === 'playing') {
+		bgcolor = combineRgb(140, 0, 160)
+	}
+
+	return {
+		empty: false,
+		value: verse,
+		text: String(verse),
+		size: '24',
+		bgcolor,
+		color,
+	}
+}
+
+function getPickerVariables(instance) {
+	const p = instance.picker
+	const book = getBookByNum(p.selectedBook)
+	const modeLabel = p.mode === 'books' ? 'BOOKS' : p.mode === 'chapters' ? 'CHAPTER' : 'VERSE'
+	const totalPages = getPickerTotalPages(instance)
+
+	const vars = {
+		picker_mode: modeLabel,
+		picker_page: `${p.page + 1}/${totalPages}`,
+		picker_book: book ? book.name : '',
+		picker_book_abbr: book ? getPickerShortBookLabel(book) : '',
+		picker_chapter: p.selectedChapter || 1,
+		picker_tap_mode: p.tapMode === 'prv' ? 'PRV' : 'LIVE',
+	}
+
+	for (let i = 1; i <= PICKER_SLOTS; i++) {
+		vars[`picker_slot_${i}`] = getSlotInfo(instance, i).text
+	}
+
+	return vars
+}
+
+module.exports = {
+	PICKER_SLOTS,
+	getBookColor,
+	getPickerShortBookLabel,
+	getPickerTotalItems,
+	getPickerTotalPages,
+	clampPickerPage,
+	ensurePickerFocusPage,
+	getSlotInfo,
+	getPickerVariables,
+}

@@ -1,0 +1,26 @@
+{
+	"id": "bibleshow",
+	"name": "BibleShow",
+	"shortname": "bibleshow",
+	"description": "Control BibleShow 5 scripture presentation software via its built-in HTTP remote server (default port 8282)",
+	"version": "1.1.0",
+	"license": "MIT",
+	"repository": "git+https://github.com/bitfocus/companion-module-bibleshow.git",
+	"bugs": "https://github.com/bitfocus/companion-module-bibleshow/issues",
+	"maintainers": [
+		{
+			"name": "BPT Church Media",
+			"email": "media@bptchurch.local"
+		}
+	],
+	"legacyIds": [],
+	"runtime": {
+		"type": "node22",
+		"api": "nodejs-ipc",
+		"apiVersion": "1.11.0",
+		"entrypoint": "../main.js"
+	},
+	"manufacturer": "BibleShow",
+	"products": ["BibleShow 5"],
+	"keywords": ["bible", "scripture", "church", "presentation", "worship", "bibleshow"]
+}
